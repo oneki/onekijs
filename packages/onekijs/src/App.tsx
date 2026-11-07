@@ -24,8 +24,8 @@ const hasDataRouterProvider = (children: React.ReactNode): boolean => {
   return found;
 };
 
-const AppRouter: FCC<AppRouterProps> = ({ basename, children }) => {
-  if (hasDataRouterProvider(children)) {
+const AppRouter: FCC<AppRouterProps & { dataRouter: boolean }> = ({ basename, dataRouter, children }) => {
+  if (dataRouter) {
     return <>{children}</>;
   }
   return (
@@ -42,7 +42,8 @@ const FCCApp: FCC<AppProps> = ({ LoadingComponent = DefaultLoadingComponent, chi
   });
   return (
     <AppState {...props} router={router.current}>
-      <AppRouter basename={props.basename}>
+      {/* look for the DataRouterProvider in the children of <App>, before they are wrapped in the Suspense */}
+      <AppRouter basename={props.basename} dataRouter={hasDataRouterProvider(children)}>
         <Suspense fallback={<LoadingComponent />}>{children}</Suspense>
       </AppRouter>
     </AppState>

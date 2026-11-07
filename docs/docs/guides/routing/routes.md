@@ -161,12 +161,6 @@ Rules:
 - Don't render JSX `<Routes>` next to a `DataRouterProvider`: choose one style per application.
 - The `basename` prop of `<App>` is ignored: pass it to `createBrowserRouter(routes, { basename: '/admin' })`.
 
-:::caution Known issue
-In the current version, `<App>` of `onekijs` wraps its children in a `<Suspense>` before looking for the
-`DataRouterProvider`: it does not find it and still creates a `BrowserRouter`, and React Router fails with
-"You cannot render a `<Router>` inside another `<Router>`". Until this is fixed, declare the routes in JSX.
-:::
-
 ## Next.js
 
 With `onekijs-next`, Next.js routes the application: a page is a `page.tsx` file in a folder of `src/app`, a layout is a
