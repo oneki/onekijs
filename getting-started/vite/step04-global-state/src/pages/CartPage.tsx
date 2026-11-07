@@ -1,0 +1,59 @@
+import { Link, useGlobalState } from 'onekijs';
+import { Button, Table } from 'onekijs-ui';
+import styled from 'styled-components';
+import PageTitle from '../components/PageTitle';
+import { CART_KEY, type CartItem } from '../data/cart';
+import { formatPrice } from '../utils/format';
+
+const Summary = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+`;
+
+export default function CartPage() {
+  const [cart, setCart] = useGlobalState<CartItem[]>(CART_KEY, []);
+
+  if (cart.length === 0) {
+    return (
+      <>
+        <PageTitle>Cart</PageTitle>
+        <p>
+          Your cart is empty. <Link href="/products">Browse the products</Link>
+        </p>
+      </>
+    );
+  }
+
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  // The rows of the table, with the prices formatted
+  const rows = cart.map((item) => ({
+    ...item,
+    price: formatPrice(item.price),
+    total: formatPrice(item.price * item.quantity),
+  }));
+
+  return (
+    <>
+      <PageTitle>Cart</PageTitle>
+      <Table
+        dataSource={rows}
+        filterable={false}
+        sortable={false}
+        columns={[
+          { id: 'name', title: 'Product' },
+          { id: 'price', title: 'Price' },
+          { id: 'quantity', title: 'Quantity' },
+          { id: 'total', title: 'Total' },
+        ]}
+      />
+      <Summary>
+        <Button kind="danger" pattern="outline" onClick={() => setCart([])}>
+          Empty the cart
+        </Button>
+        <strong>Total: {formatPrice(total)}</strong>
+      </Summary>
+    </>
+  );
+}

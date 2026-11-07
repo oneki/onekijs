@@ -4,16 +4,18 @@ on:
   push:
     branches:
       - master
-      - refactoring/getting-started
     paths:
-      - 'getting-started/cra/**'
+      - 'getting-started/vite/**'
       - 'getting-started/next/**'
+  pull_request:
+    paths:
+      - 'getting-started/vite/**'
 
 jobs:
   Build:
 
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - uses: actions/checkout@v4
@@ -27,17 +29,10 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm --workspace next-step09-form run build
+      # Type checks and builds every step of the Vite tutorial
       - run: |
-          concurrently "cd getting-started/cra/step01-react-app && npm run deploy" \
-          "cd getting-started/cra/step02-navigation && npm run deploy" \
-          "cd getting-started/cra/step03-global-state && npm run deploy" \
-          "cd getting-started/cra/step04-authentication && npm run deploy" \
-          "cd getting-started/cra/step05-data && npm run deploy" \
-          "cd getting-started/cra/step06-notification && npm run deploy" \
-          "cd getting-started/cra/step07-error-handling && npm run deploy" \
-          "cd getting-started/cra/step08-i18n && npm run deploy" \
-          "cd getting-started/cra/step09-form && npm run deploy" \
-          "cd getting-started/cra/step10-service && npm run deploy"
-        env:
-          SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
-          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+          for step in getting-started/vite/*/; do
+            echo "::group::$step"
+            (cd "$step" && npm run build) || exit 1
+            echo "::endgroup::"
+          done

@@ -1,0 +1,19 @@
+import { App } from 'onekijs';
+import { ClarityTheme } from 'onekijs-theme-clarity';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { worker } from './mocks/browser';
+import AppRoutes from './routes';
+
+// Starts the fake backend before the application sends its first request
+await worker.start({ onUnhandledRequest: 'bypass' });
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App>
+      <ClarityTheme>
+        <AppRoutes />
+      </ClarityTheme>
+    </App>
+  </StrictMode>,
+);

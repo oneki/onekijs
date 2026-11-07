@@ -24,7 +24,7 @@
   "workspaces": [
     "./packages/*",
     "./examples/*",
-    "./getting-started/cra/*",
+    "./getting-started/vite/*",
     "./getting-started/next/*"
   ],
   "devDependencies": {
