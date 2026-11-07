@@ -18,7 +18,6 @@ Les chemins sont relatifs à `packages/`.
 | 13 | `onekijs-framework/src/fetch/useFetchOptions.ts:17` | `useLazyRef` capture le token au premier rendu : les `useSecure*` n'utilisent pas un token chargé ou rafraîchi plus tard. |
 | 14 | `onekijs-next/src/router/NextRouter.tsx:130-147` | `goto` ignore les options de `push` (state, locale) et retire le préfixe de locale : `changeLocale`, les redirections de `secure()` et après login vont vers des pages inexistantes en mode « path ». |
 | 15 | `onekijs-next/src/router/NextRouter.tsx:126` | `useParams` renvoie les paramètres de la query string, pas les segments dynamiques de la route. |
-| 18 | helpers CSS d'onekijs-ui | Mauvaise propriété écrite : `flexBasis` → `flex-basic`, `gridColumnEnd` → `grid-column-start`, `outlineWidth` → `outline`, `fontStretch` → `font-stetch`, `textIdent` → `text-ident`, `textEmphasisColor` → `text-emphasis`, `borderBottomOpacity` → `-border-bottom-opacity`, `container` (guillemet en trop). |
 | 19 | `onekijs-ui/src/components/input/components/InputComponent.tsx:65`, `TextareaComponent.tsx:58` | Un `Input`/`Textarea` non contrôlé n'appelle jamais `onChange`. |
 | 20 | `onekijs-framework/src/core/Service.ts:200` | `@saga(SagaEffect.Debounce\|Throttle)` sans délai (ou `debounce(fn)`) ne démarre pas correctement la saga. |
 

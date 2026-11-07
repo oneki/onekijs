@@ -35,7 +35,7 @@ export const gridAutoRows = cssProperty<Property.GridAutoRows<TLength>>('grid-au
 
 export const gridColumn = cssProperty<Property.GridColumn>('grid-column');
 
-export const gridColumnEnd = cssProperty<Property.GridColumnEnd>('grid-column-start');
+export const gridColumnEnd = cssProperty<Property.GridColumnEnd>('grid-column-end');
 
 export const gridColumnGap = columnGap;
 

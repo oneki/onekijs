@@ -21,7 +21,7 @@ export const outlineOffset = cssProperty<Property.OutlineOffset<TLength>>('outli
 
 export const outlineStyle = cssProperty<Property.OutlineStyle>('outline-style');
 
-export const outlineWidth = cssProperty<Property.OutlineWidth<TLength>>('outline', pxFormatter);
+export const outlineWidth = cssProperty<Property.OutlineWidth<TLength>>('outline-width', pxFormatter);
 
 export const pointerEvents = cssProperty<Property.PointerEvents>('pointer-events');
 

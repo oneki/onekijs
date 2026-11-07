@@ -14,7 +14,7 @@ const flexFormatter = enumFormatter<Property.Flex<TLength>>(flexValues);
 export const flex = cssProperty<Property.Flex<TLength>>('flex', flexFormatter);
 
 // row; row-reverse; column; column-reverse
-export const flexBasis = cssProperty<Property.FlexBasis<TLength>>('flex-basic');
+export const flexBasis = cssProperty<Property.FlexBasis<TLength>>('flex-basis');
 
 // row; row-reverse; column; column-reverse
 export const flexDirection = cssProperty<Property.FlexDirection>('flex-direction');

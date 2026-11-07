@@ -144,7 +144,7 @@ the value is looked up in. Without a theme value, the value is written as is.
 | ------ | --- | ------------ |
 | `border`, `borderTop`, `borderRight`, `borderBottom`, `borderLeft` | `border*` (shorthand) | |
 | `borderColor`, `borderTopColor`, `borderRightColor`, `borderBottomColor`, `borderLeftColor` | `border*-color` | `colors`, `palette.colors` |
-| `borderOpacity`, `borderTopOpacity`, `borderRightOpacity`, `borderLeftOpacity` | `--border*-opacity` | |
+| `borderOpacity`, `borderTopOpacity`, `borderRightOpacity`, `borderBottomOpacity`, `borderLeftOpacity` | `--border*-opacity` | |
 | `borderWidth`, `borderTopWidth`, `borderRightWidth`, `borderBottomWidth`, `borderLeftWidth` | `border*-width` | a number is in px |
 | `borderStyle`, `borderTopStyle`, `borderRightStyle`, `borderBottomStyle`, `borderLeftStyle` | `border*-style` | |
 | `borderRadius`, `borderTopLeftRadius`, `borderTopRightRadius`, `borderBottomLeftRadius`, `borderBottomRightRadius` | `border*-radius` | `radius` |
@@ -160,10 +160,10 @@ the value is looked up in. Without a theme value, the value is written as is.
 | `fontWeight` | `font-weight` | `font.weights` |
 | `lineHeight` | `line-height` | `font.lineHeights` |
 | `letterSpacing` | `letter-spacing` | `font.spacings` |
-| `textDecorationColor` | `text-decoration-color` | `colors`, `palette.colors` |
+| `textDecorationColor`, `textEmphasisColor` | `text-decoration-color`, `text-emphasis-color` | `colors`, `palette.colors` |
 | `wordBreak` | `word-break` | `normal`, `words` (`overflow-wrap: break-word`), `all` (`break-all`), `truncate` (ellipsis on one line) |
-| `font`, `fontStyle`, `fontVariant`, `fontVariantCaps`, `fontVariantNumeric`, `fontVariantLigatures`, `fontVariantEastAsian`, `fontVariantAlternates`, `fontVariantPosition`, `fontVariationSettings`, `fontFeatureSettings`, `fontKerning`, `fontLanguageOverride`, `fontOpticalSizing`, `fontSizeAdjust`, `fontSynthesis` | `font*` | |
-| `textAlign`, `textDecoration`, `textDecorationLine`, `textDecorationStyle`, `textDecorationThickness`, `textOverflow`, `textTransform`, `textShadow`, `textJustify`, `textUnderlineOffset`, `textUnderlinePosition`, `textEmphasis`, `textEmphasisPosition`, `textEmphasisStyle` | `text-*` | |
+| `font`, `fontStyle`, `fontVariant`, `fontVariantCaps`, `fontVariantNumeric`, `fontVariantLigatures`, `fontVariantEastAsian`, `fontVariantAlternates`, `fontVariantPosition`, `fontVariationSettings`, `fontFeatureSettings`, `fontKerning`, `fontLanguageOverride`, `fontOpticalSizing`, `fontSizeAdjust`, `fontStretch`, `fontSynthesis` | `font*` | |
+| `textAlign`, `textDecoration`, `textDecorationLine`, `textDecorationStyle`, `textDecorationThickness`, `textOverflow`, `textTransform`, `textShadow`, `textJustify`, `textUnderlineOffset`, `textUnderlinePosition`, `textEmphasis`, `textEmphasisPosition`, `textEmphasisStyle`, `textIndent` | `text-*` | |
 | `whiteSpace`, `wordSpacing`, `overflowWrap`, `hyphens`, `lineHeightStep` | idem | |
 | `verticalAlign` | `vertical-align` | |
 
@@ -172,6 +172,7 @@ the value is looked up in. Without a theme value, the value is written as is.
 | Helper | CSS | Theme values |
 | ------ | --- | ------------ |
 | `display` | `display` | |
+| `container()` | `width: 100%` and, from each breakpoint, `max-width` set to the breakpoint | `breakpoints` |
 | `visibility` | `visibility` | `true` (visible) or `false` (hidden) |
 | `zoom` | `zoom` | |
 | `position`, `top`, `right`, `bottom`, `left`, `zIndex`, `float`, `clear` | idem | |
@@ -182,11 +183,11 @@ the value is looked up in. Without a theme value, the value is written as is.
 | Helper | CSS | Theme values |
 | ------ | --- | ------------ |
 | `flex` | `flex` | `1` (`1 1 0%`), `auto` (`1 1 auto`), `initial` (`0 1 auto`), `none` |
-| `flexDirection`, `flexWrap`, `flexGrow`, `flexShrink` | `flex-*` | |
+| `flexBasis`, `flexDirection`, `flexWrap`, `flexGrow`, `flexShrink` | `flex-*` | |
 | `order` | `order` | `first` (-9999), `last` (9999), `none` (0), a number |
 | `gap`, `rowGap`, `columnGap` (alias `gridGap`, `gridRowGap`, `gridColumnGap`) | `gap` + `grid-gap`, ... | `spacings` |
 | `alignContent`, `alignItems`, `alignSelf`, `justifyContent`, `justifySelf`, `placeContent`, `placeItems`, `placeSelf` | idem | |
-| `grid`, `gridTemplate`, `gridTemplateColumns`, `gridTemplateRows`, `gridTemplateAreas`, `gridAutoColumns`, `gridAutoRows`, `gridAutoFlow`, `gridColumn`, `gridColumnStart`, `gridRow`, `gridRowStart`, `gridRowEnd` | `grid*` | |
+| `grid`, `gridTemplate`, `gridTemplateColumns`, `gridTemplateRows`, `gridTemplateAreas`, `gridAutoColumns`, `gridAutoRows`, `gridAutoFlow`, `gridColumn`, `gridColumnStart`, `gridColumnEnd`, `gridRow`, `gridRowStart`, `gridRowEnd` | `grid*` | |
 | `columns`, `columnCount`, `columnFill`, `columnSpan`, `columnRule`, `columnRuleStyle` | `column*` | |
 | `columnRuleColor` | `column-rule-color` | `colors`, `palette.colors` |
 | `columnWidth`, `columnRuleWidth` | idem | a number is in px |
@@ -197,6 +198,7 @@ the value is looked up in. Without a theme value, the value is written as is.
 | ------ | --- | ------------ |
 | `cursor`, `pointerEvents`, `userSelect`, `touchAction`, `resize`, `appearance`, `boxSizing`, `aspectRatio` | idem | |
 | `outline`, `outlineStyle`, `outlineOffset` | idem | |
+| `outlineWidth` | `outline-width` | a number is in px |
 | `outlineColor`, `caretColor` | idem | `colors`, `palette.colors` |
 
 ### Transitions, animations and transforms
@@ -219,13 +221,6 @@ the value is looked up in. Without a theme value, the value is written as is.
 | `borderCollapse`, `captionSide`, `emptyCells`, `tableLayout` | idem | |
 | `borderSpacing` | `border-spacing` | a number is in px |
 | `breakAfter`, `breakBefore`, `breakInside`, `orphans`, `widows` | idem | |
-
-:::caution Helpers with a bug
-A few helpers write a wrong CSS property: `flexBasis` (`flex-basic`), `gridColumnEnd` (`grid-column-start`),
-`outlineWidth` (`outline`), `fontStretch` (`font-stetch`), `textIdent` (`text-ident`), `textEmphasisColor`
-(`text-emphasis`) and `borderBottomOpacity` (`-border-bottom-opacity`). `container` generates an invalid declaration.
-Write these properties with plain CSS until they are fixed.
-:::
 
 ### Your own helper
 
@@ -401,7 +396,7 @@ the default part (`o-card-title-container`, `o-card-title`) keeps its style.
 
 | Export | Description |
 | ------ | ----------- |
-| `<helper>(value, variants?)` | The 237 CSS helpers listed above. `variants` is an object `{ [pseudoOrBreakpoint]: value }`. |
+| `<helper>(value, variants?)` | The 238 CSS helpers listed above. `variants` is an object `{ [pseudoOrBreakpoint]: value }`. |
 | `cssProperty(property, formatter?)` | Creates a helper. `property` is `null` when the formatter writes the whole declaration (as `colorFormatter`). |
 | `toCss(property, formatter, value, variants)` | Writes one declaration with its variants, without creating a helper. |
 | `themeFormatter(path)` | A formatter that looks the value up in a scale of the theme (`'spacings'`, `'font.sizes'`, ...). |

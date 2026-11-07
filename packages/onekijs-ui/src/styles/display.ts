@@ -6,7 +6,7 @@ import { BreakpointKeys, CssProperty, Formatter } from './typings';
 // row; row-reverse; column; column-reverse
 export const container: CssProperty<never> = () => {
   let result = css`
-    width: 100%';
+    width: 100%;
     ${(props) =>
       (['sm', 'md', 'lg', 'xl'] as BreakpointKeys[])
         .map((media) => {

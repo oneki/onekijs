@@ -39,7 +39,7 @@ export const borderImageWidth = cssProperty<Property.BorderImageWidth<TLength>>(
 
 export const borderOpacity = cssProperty<Property.Opacity>('--border-opacity');
 export const borderTopOpacity = cssProperty<Property.Opacity>('--border-top-opacity');
-export const borderBottomOpacity = cssProperty<Property.Opacity>('-border-bottom-opacity');
+export const borderBottomOpacity = cssProperty<Property.Opacity>('--border-bottom-opacity');
 export const borderLeftOpacity = cssProperty<Property.Opacity>('--border-left-opacity');
 export const borderRightOpacity = cssProperty<Property.Opacity>('--border-right-opacity');
 

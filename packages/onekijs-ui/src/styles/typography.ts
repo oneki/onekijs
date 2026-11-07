@@ -36,7 +36,7 @@ export const fontSize = cssProperty<FontSizePropertyTheme | Property.FontSize<TL
 
 export const fontSizeAdjust = cssProperty<Property.FontSizeAdjust>('font-size-adjust');
 
-export const fontStretch = cssProperty<Property.FontStretch>('font-stetch');
+export const fontStretch = cssProperty<Property.FontStretch>('font-stretch');
 
 // normal; italic; oblique; oblique XXdeg;
 export const fontStyle = cssProperty<Property.FontStyle>('font-style');
@@ -97,13 +97,18 @@ export const textDecorationThickness =
 
 export const textEmphasis = cssProperty<Property.TextEmphasis>('text-emphasis');
 
-export const textEmphasisColor = cssProperty<Property.TextEmphasisColor>(null, colorFormatter('text-emphasis'));
+export const textEmphasisColor = cssProperty<Property.TextEmphasisColor>(null, colorFormatter('text-emphasis-color'));
 
 export const textEmphasisPosition = cssProperty<Property.TextEmphasisPosition>('text-emphasis-position');
 
 export const textEmphasisStyle = cssProperty<Property.TextEmphasisStyle>('text-emphasis-style');
 
-export const textIdent = cssProperty<Property.TextIndent<TLength>>('text-ident');
+export const textIndent = cssProperty<Property.TextIndent<TLength>>('text-indent');
+
+/**
+ * @deprecated misspelled name of {@link textIndent}, kept for compatibility
+ */
+export const textIdent = textIndent;
 
 export const textJustify = cssProperty<Property.TextJustify>('text-justify');
 
