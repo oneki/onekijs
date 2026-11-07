@@ -53,6 +53,10 @@ export const createReduxStore = (
                 }, 0);
               }
             } catch (e) {
+              // the draft is revoked once produce throws: give the previous state back to the services
+              Object.keys(reducers).forEach((key) => {
+                reducers[key].bind.state = state;
+              });
               if (action.reject) {
                 action.reject(e);
               }

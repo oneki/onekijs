@@ -232,16 +232,18 @@ export default class DefaultService<S extends State = AnyState> implements Servi
   [run](): void {
     this[combinedReducers] = (state: S, action: any) => {
       this[inReducer] = true;
+      let nextState = state;
       try {
-        const nextState = produce(state, (draftState: S) => {
+        nextState = produce(state, (draftState: S) => {
           this.state = draftState;
           if (this[reducers][action.type]) {
             this[reducers][action.type].apply(this, fromPayload(action.payload));
           }
         });
-        this.state = nextState;
         return nextState;
       } finally {
+        // the draft is revoked once produce returns or throws: never keep it (the previous state if the reducer threw)
+        this.state = nextState;
         this[inReducer] = false;
       }
     };
