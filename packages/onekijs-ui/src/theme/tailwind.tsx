@@ -108,5 +108,5 @@ export const tailwindTheme = (customTheme: Partial<Theme> = {}): Theme => {
 };
 
 export const TailwindTheme: FCC<ThemeProps> = (props) => {
-  return <BaseTheme theme={tailwindTheme()} {...props} />;
+  return <BaseTheme {...props} theme={tailwindTheme(props.theme)} />;
 };

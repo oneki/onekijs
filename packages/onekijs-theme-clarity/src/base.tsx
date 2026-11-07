@@ -373,5 +373,5 @@ export const clarityTheme = (customTheme: Partial<Theme> = {}): Theme => {
 };
 
 export const ClarityTheme: FCC<ThemeProps> = (props) => {
-  return <BaseTheme theme={clarityTheme(props.theme)} {...props} />;
+  return <BaseTheme {...props} theme={clarityTheme(props.theme)} />;
 };
