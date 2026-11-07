@@ -60,6 +60,11 @@ expires: it sends a `POST` to the `tokenEndpoint` (`application/x-www-form-urlen
 | `refresh_token` | The refresh token. |
 | `client_secret` | Only with a `clientSecret` and `clientAuth: 'body'`. |
 
+With a `clientSecret` and `clientAuth: 'basic'` (the default), the secret is sent in an
+`Authorization: Basic <base64(clientId:clientSecret)>` header instead, the client ID and the secret being form-urlencoded
+first (`client_secret_basic`, [RFC 6749 §2.3.1](https://www.rfc-editor.org/rfc/rfc6749#section-2.3.1)). The login
+callback authenticates the same way when it exchanges the authorization code for a token.
+
 The new token keeps the current refresh token and replaces the old one. If the token endpoint answers with a `4xx` status (the
 refresh token expired or was revoked), the token and the security context are cleared: the user must log in again.
 

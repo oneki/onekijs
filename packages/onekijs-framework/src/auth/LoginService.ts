@@ -15,6 +15,7 @@ import { absoluteUrl } from '../utils/router';
 import AuthService from './AuthService';
 import { Idp, LoginState, Mfa } from './typings';
 import {
+  clientBasicAuth,
   generateCodeChallenge,
   generateCodeVerifier,
   generateNonce,
@@ -284,16 +285,13 @@ export default class LoginService extends DefaultLocalService<LoginState> {
               code: params.code,
               scope: idp.scope,
             };
+            let auth: AnonymousObject | undefined;
             if (idp.clientSecret) {
               if (idp.clientAuth === 'body') {
                 body.client_secret = idp.clientSecret;
               } else {
-                headers.auth = {
-                  basic: {
-                    user: idp.clientId,
-                    password: idp.clientSecret,
-                  },
-                };
+                // client_secret_basic (RFC 6749 §2.3.1): the auth option adds the Authorization header
+                auth = clientBasicAuth(idp);
               }
             }
 
@@ -303,7 +301,7 @@ export default class LoginService extends DefaultLocalService<LoginState> {
             }
 
             // get the token from the tokenEndpoint
-            token = yield asyncPost(idp.tokenEndpoint, body, { headers });
+            token = yield asyncPost(idp.tokenEndpoint, body, { headers, auth });
           } else {
             throw new DefaultBasicError(`Cannot find a valid tokenEndpoint for IDP ${idp.name}`);
           }

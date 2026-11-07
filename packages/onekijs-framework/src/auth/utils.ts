@@ -11,6 +11,21 @@ import { Idp, IdpSettings, IdpType } from './typings';
 
 export const oauth2Keys = ['access_token', 'id_token', 'refresh_token', 'expires_in', 'expires_at', 'token_type'];
 
+/**
+ * The `auth` fetch option that authenticates the client with HTTP Basic (`client_secret_basic`) on the token
+ * endpoint. RFC 6749 §2.3.1: the client id and the client secret are encoded with the
+ * `application/x-www-form-urlencoded` algorithm before being used as the user and the password.
+ */
+export function clientBasicAuth(idp: Idp): AnonymousObject {
+  const formEncode = (value?: string) => new URLSearchParams({ v: value ?? '' }).toString().slice(2);
+  return {
+    basic: {
+      user: formEncode(idp.clientId),
+      password: formEncode(idp.clientSecret),
+    },
+  };
+}
+
 export async function generateCodeChallenge(codeVerifier: string): Promise<string> {
   return hex2b64(await sha256(codeVerifier))
     .replace(/=/g, '')

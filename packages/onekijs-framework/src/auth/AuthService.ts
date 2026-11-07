@@ -12,7 +12,7 @@ import { del, get, isNull, set } from '../utils/object';
 import { absoluteUrl } from '../utils/router';
 import { getItem, onStorageChange, removeItem, setItem } from '../utils/storage';
 import { Idp } from './typings';
-import { getIdp, getIdpName, oauth2Keys, parseJwt, validateToken } from './utils';
+import { clientBasicAuth, getIdp, getIdpName, oauth2Keys, parseJwt, validateToken } from './utils';
 
 @service
 export default class AuthService extends DefaultGlobalService {
@@ -428,22 +428,19 @@ export default class AuthService extends DefaultGlobalService {
         const headers: AnonymousObject = {
           'Content-Type': 'application/x-www-form-urlencoded',
         };
-
+        let auth: AnonymousObject | undefined;
         if (idp.clientSecret) {
           if (idp.clientAuth === 'body') {
             body.client_secret = idp.clientSecret;
           } else {
-            headers.auth = {
-              basic: {
-                user: idp.clientId,
-                password: idp.clientSecret,
-              },
-            };
+            // client_secret_basic (RFC 6749 §2.3.1): the auth option adds the Authorization header
+            auth = clientBasicAuth(idp);
           }
         }
         if (idp.tokenEndpoint) {
           nextToken = yield asyncPost(idp.tokenEndpoint, body, {
             headers,
+            auth,
           });
         }
       }

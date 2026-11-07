@@ -102,7 +102,8 @@ export interface IdpSettings extends AnonymousObject {
   callback?: 'token' | 'securityContext' | ((response: any, idp: Idp, context: AppContext) => [any?, AnonymousObject?]);
   /**
    * OAuth2 / OIDC: how the `clientSecret` is sent to the `tokenEndpoint`. `body`: in the `client_secret` field of
-   * the request. `basic`: in a basic authentication header.
+   * the request. `basic`: in an `Authorization: Basic` header with the `clientId` as user and the `clientSecret` as
+   * password, both form-urlencoded (`client_secret_basic`, RFC 6749 §2.3.1).
    */
   clientAuth?: IdpClientAuth;
   /** OAuth2 / OIDC: the client ID of the application, given by the identity provider. Required for these types. */
