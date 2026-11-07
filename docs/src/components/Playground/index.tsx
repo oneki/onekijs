@@ -65,8 +65,49 @@ const useSharedTheme = (): [PlaygroundTheme, (theme: PlaygroundTheme) => void] =
   return [theme, changeTheme];
 };
 
+/** The example as a module: a single JSX expression is wrapped in a component (as the runtime does) */
+const toModule = (code: string): string =>
+  /^\s*export\s+default\s/m.test(code)
+    ? `${code.trim()}\n`
+    : `export default function Example() {\n  return (\n${code.trim().replace(/;$/, '')}\n  );\n}\n`;
+
+/** Opens the example in a new StackBlitz project (Vite + Oneki.js + the fake API of the playground) */
+const openInStackBlitz = async (templateUrl: string, code: string, theme: PlaygroundTheme) => {
+  const template: Record<string, string> = await (await fetch(templateUrl)).json();
+  const [themeComponent, themePackage] =
+    theme === 'tailwind' ? ['TailwindTheme', 'onekijs-ui'] : ['ClarityTheme', 'onekijs-theme-clarity'];
+  const files = {
+    ...template,
+    'src/main.tsx': template['src/main.tsx']
+      .replaceAll('__THEME__', themeComponent)
+      .replace('__THEME_PACKAGE__', themePackage),
+    'src/Example.tsx': toModule(code),
+  };
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = 'https://stackblitz.com/run?file=src/Example.tsx';
+  form.target = '_blank';
+  const fields: Record<string, string> = {
+    'project[title]': 'Oneki.js example',
+    'project[description]': `Example of the Oneki.js documentation (${window.location.href})`,
+    'project[template]': 'node',
+  };
+  Object.entries(files).forEach(([file, content]) => (fields[`project[files][${file}]`] = content));
+  Object.entries(fields).forEach(([name, value]) => {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = name;
+    input.value = value;
+    form.appendChild(input);
+  });
+  document.body.appendChild(form);
+  form.submit();
+  form.remove();
+};
+
 const LivePlayground = ({ initialCode, options }: { initialCode: string; options: PlaygroundOptions }) => {
   const frameUrl = useBaseUrl('/playground/frame.html');
+  const stackblitzUrl = useBaseUrl('/playground/stackblitz.json');
   const prismTheme = usePrismTheme();
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [code, setCode] = useState(initialCode);
@@ -149,6 +190,14 @@ const LivePlayground = ({ initialCode, options }: { initialCode: string; options
             disabled={code === initialCode}
           >
             Reset
+          </button>
+          <button
+            type="button"
+            className={styles.action}
+            title="Open this example in a new StackBlitz project"
+            onClick={() => openInStackBlitz(stackblitzUrl, code, theme)}
+          >
+            StackBlitz
           </button>
           <button type="button" className={styles.action} onClick={() => setShowCode(!showCode)}>
             {showCode ? 'Hide code' : 'Show code'}

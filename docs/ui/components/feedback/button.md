@@ -1,4 +1,5 @@
 ---
+slug: /components/button
 title: Button
 description: A button with a color, a pattern (solid, outline, flat), a size, an icon and a loading state.
 ---
@@ -189,16 +190,29 @@ export default function Example() {
 
 ## Props
 
+### Button
+
+<!-- props:start ButtonProps -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `kind` | color of the theme | `'primary'` | The color of the button. |
-| `pattern` | `'solid' \| 'outline' \| 'flat'` | `'solid'` | The emphasis of the button. |
-| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | The size of the button. |
-| `loading` | `boolean` | `false` | Displays a spinner in place of the icon. |
-| `IconComponent` | `React.FC<ButtonProps>` | | An icon displayed before the label. |
-| `disabled` | `boolean` | `false` | Disables the button. |
-| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | The native type of the button. |
-| ... | `ButtonHTMLAttributes` | | All the attributes of a native `<button>`. |
+| `IconComponent` | `React.FC<ButtonProps>` |  | An icon displayed before the label. It receives the props of the button |
+| `kind` | `ColorPropertyTheme` | `'primary'` | The color of the button: the name of a color of the theme (`primary`, `success`, `danger`, ...) |
+| `loading` | `boolean` | `false` | Displays a spinner in place of the icon, for example while a request is pending |
+| `pattern` | `'solid' \| 'outline' \| 'flat'` | `'solid'` | The emphasis of the button: `solid` for the main action, `outline` for a secondary action, `flat` for a discreet one |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | The size of the button |
+
+Also accepts the attributes of the native element (`ButtonHTMLAttributes`).
+<!-- props:end -->
+
+### SubmitButton
+
+<!-- props:start SubmitButtonProps only=showErrors -->
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `showErrors` | `boolean` | `false` | Displays a tooltip that explains why the form cannot be submitted (fields in error) when the button is hovered |
+<!-- props:end -->
+
+`SubmitButton` also accepts all the props of `Button`. Its `type` is `submit`.
 
 ## Related
 

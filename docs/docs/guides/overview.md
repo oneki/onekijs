@@ -1,5 +1,6 @@
 ---
 title: Overview
+sidebar_position: 0
 description: The features of the Oneki.js framework and where to find their guide.
 ---
 

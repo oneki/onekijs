@@ -1,0 +1,31 @@
+.actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.8rem;
+}
+
+.action {
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #475569 !important;
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.action:hover {
+  color: var(--ifm-color-primary) !important;
+  border-color: var(--ifm-color-primary);
+}
+
+[data-theme='dark'] .action {
+  color: #94a3b8 !important;
+  border-color: #30363d;
+}

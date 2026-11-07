@@ -1,4 +1,5 @@
 ---
+sidebar_position: 1
 title: Introduction
 description: Install Oneki UI, choose a theme and render your first component.
 slug: /introduction

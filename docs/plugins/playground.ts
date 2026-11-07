@@ -2,43 +2,33 @@ import fs from 'fs';
 import path from 'path';
 import * as esbuild from 'esbuild';
 import type { LoadContext, Plugin } from '@docusaurus/types';
+import { checkPackagesBuilt, docsDir, esbuildOptions, frameHtml } from './playground-esbuild.mjs';
 
-const docsDir = path.resolve(__dirname, '..');
 const outDir = path.join(docsDir, 'static/playground');
-const packagesDir = path.resolve(docsDir, '../packages');
-
-// One copy of these packages in the bundle: the Oneki packages are resolved from the monorepo and would
-// otherwise import the copy of the monorepo root.
-const singletons = /^(react|react-dom|styled-components)(\/.*)?$/;
-
-const dedupe: esbuild.Plugin = {
-  name: 'dedupe',
-  setup(build) {
-    build.onResolve({ filter: singletons }, (args) => {
-      if (args.pluginData === 'dedupe') return undefined;
-      return build.resolve(args.path, { kind: args.kind, resolveDir: docsDir, pluginData: 'dedupe' });
-    });
-  },
-};
-
-const frameHtml = (baseUrl: string) => `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Oneki.js playground</title>
-    <link rel="stylesheet" href="${baseUrl}playground/runtime.css" />
-    <style>html, body { margin: 0; } body { padding: 24px; background: #fff; } #root:empty { min-height: 1px; }</style>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script src="${baseUrl}playground/runtime.js"></script>
-  </body>
-</html>
-`;
 
 let watcher: esbuild.BuildContext | undefined;
+
+/**
+ * The files of the Vite project opened by the "Open in StackBlitz" button of an example (playground/stackblitz),
+ * with the fake API of the playground. The page adds src/Example.tsx and sets the theme.
+ */
+const stackblitzTemplate = (): Record<string, string> => {
+  const templateDir = path.join(docsDir, 'playground/stackblitz');
+  const files: Record<string, string> = {};
+  const walk = (dir: string) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const file = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(file);
+      else files[path.relative(templateDir, file)] = fs.readFileSync(file, 'utf8');
+    }
+  };
+  walk(templateDir);
+  // In an application, everything of the framework is imported from onekijs
+  files['src/mockApi.ts'] = fs
+    .readFileSync(path.join(docsDir, 'playground/mockApi.ts'), 'utf8')
+    .replace("from 'onekijs-framework'", "from 'onekijs'");
+  return files;
+};
 
 /**
  * Bundles the runtime of the live examples (playground/runtime.tsx) into static/playground, next to the
@@ -48,36 +38,16 @@ let watcher: esbuild.BuildContext | undefined;
  * the code of the current branch.
  */
 export default function playground(context: LoadContext): Plugin {
-  const missing = ['onekijs-framework', 'onekijs-ui', 'onekijs-theme-clarity'].filter(
-    (name) => !fs.existsSync(path.join(packagesDir, name, 'dist')),
-  );
-  if (missing.length > 0) {
-    throw new Error(`The packages ${missing.join(', ')} are not built: run \`npm run build\` at the root of the repository`);
-  }
+  checkPackagesBuilt();
   return {
     name: 'oneki-playground',
     async loadContent() {
       fs.mkdirSync(outDir, { recursive: true });
       fs.writeFileSync(path.join(outDir, 'frame.html'), frameHtml(context.baseUrl));
-      const dev = process.env.NODE_ENV !== 'production';
-      const options: esbuild.BuildOptions = {
-        entryPoints: [path.join(docsDir, 'playground/runtime.tsx')],
-        outdir: outDir,
-        entryNames: 'runtime',
-        assetNames: 'fonts/[name]-[hash]',
-        // The Clarity theme imports its font
-        loader: { '.woff': 'file', '.woff2': 'file', '.ttf': 'file', '.eot': 'file', '.svg': 'file' },
-        bundle: true,
-        format: 'iife',
-        target: 'es2020',
-        minify: !dev,
-        sourcemap: dev,
-        jsx: 'automatic',
-        define: { 'process.env.NODE_ENV': JSON.stringify(dev ? 'development' : 'production') },
-        plugins: [dedupe],
-        logLevel: 'warning',
-        logOverride: { 'package.json': 'silent' },
-      };
+      fs.writeFileSync(path.join(outDir, 'stackblitz.json'), JSON.stringify(stackblitzTemplate()));
+      // NODE_ENV is not yet set when the content is loaded by `docusaurus build`
+      const dev = process.env.NODE_ENV !== 'production' && !process.argv.includes('build');
+      const options = esbuildOptions({ outdir: outDir, dev });
       if (!dev) {
         await esbuild.build(options);
       } else if (!watcher) {

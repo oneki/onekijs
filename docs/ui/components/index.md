@@ -1,4 +1,6 @@
 ---
+sidebar_position: 0
+sidebar_label: Overview
 title: Components
 description: All the components of Oneki UI, by category.
 ---
@@ -36,7 +38,7 @@ Every component page has live examples: edit the code, the preview is updated as
 
 | Component | Description |
 | --------- | ----------- |
-| [Table](./table.md) | A virtualized table with sorting, filters and remote data. |
+| [Table](./data-display/table.md) | A virtualized table with sorting, filters and remote data. |
 | List | A virtualized list. |
 | Tree | A tree with lazy loading and keyboard navigation. |
 | Properties | A list of key / value pairs. |
@@ -57,7 +59,7 @@ Every component page has live examples: edit the code, the preview is updated as
 
 | Component | Description |
 | --------- | ----------- |
-| [Button](./button.md) | A button, with colors, patterns, sizes and a loading state. |
+| [Button](./feedback/button.md) | A button, with colors, patterns, sizes and a loading state. |
 | DropdownButton | A button that opens a menu. |
 | Alert | A message with a severity. |
 | Notifications | Displays the notifications of the application. |

@@ -1,0 +1,12 @@
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.row > nav {
+  flex: 1 1 auto;
+  min-width: 0;
+}

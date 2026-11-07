@@ -5,5 +5,5 @@
     "baseUrl": ".",
     "strict": true
   },
-  "exclude": [".docusaurus", "build", "static"]
+  "exclude": [".docusaurus", "build", "static", "playground/stackblitz"]
 }

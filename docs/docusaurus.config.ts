@@ -3,6 +3,9 @@ import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import playground from './plugins/playground';
 
+// BROKEN_LINKS=warn npm run build: to build while pages are being written
+const brokenLinks = process.env.BROKEN_LINKS === 'warn' ? 'warn' : 'throw';
+
 const config: Config = {
   title: 'Oneki.js',
   tagline: 'The batteries-included React framework and UI library',
@@ -22,7 +25,7 @@ const config: Config = {
   projectName: 'oneki.github.io',
   deploymentBranch: 'master',
 
-  onBrokenLinks: 'throw',
+  onBrokenLinks: brokenLinks,
 
   i18n: {
     defaultLocale: 'en',
@@ -30,8 +33,10 @@ const config: Config = {
   },
 
   markdown: {
+    // .md pages are plain CommonMark (readable as is by the LLMs, HTML comments allowed), .mdx pages are MDX
+    format: 'detect',
     hooks: {
-      onBrokenMarkdownLinks: 'throw',
+      onBrokenMarkdownLinks: brokenLinks,
     },
   },
 
@@ -51,6 +56,20 @@ const config: Config = {
           customCss: './src/css/custom.css',
         },
       } satisfies Preset.Options,
+    ],
+  ],
+
+  themes: [
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        hashed: true,
+        docsRouteBasePath: ['docs', 'ui'],
+        docsDir: ['docs', 'ui'],
+        indexBlog: false,
+        highlightSearchTermsOnTargetPage: true,
+        explicitSearchResultPath: true,
+      },
     ],
   ],
 

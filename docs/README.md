@@ -54,6 +54,76 @@ export default function Example() {
 - Options, after `live`: `height=400` (minimal height of the preview), `theme=tailwind` (forces the theme),
   `collapsed` (hides the code by default).
 
+## Tables of props
+
+The tables of props are generated from the TypeScript types and their TSDoc comments:
+
+```md
+<!-- props:start ButtonProps -->
+<!-- props:end -->
+```
+
+`npm run gen-props` (or `node scripts/gen-props.mjs <page.md>`) writes the table between the markers. Options after
+the type name: `only=a,b` (these props, in this order) and `exclude=a,b`. Document a prop where it is declared:
+
+```ts
+export interface ButtonProps {
+  /**
+   * The emphasis of the button: `solid` for the main action, `outline` for a secondary action
+   *
+   * @defaultValue 'solid'
+   */
+  pattern?: 'solid' | 'outline' | 'flat';
+}
+```
+
+## Checking the examples
+
+`npm run check-examples` (or `node scripts/check-examples.mjs <page.md>`) runs every live example in a headless
+Chromium with the runtime of the playground and reports those that fail. `--screenshots <dir>` saves a screenshot of
+each example, `--themes clarity,tailwind` tests several themes.
+
+## Writing conventions
+
+- English, short sentences, second person ("you"). One idea per paragraph.
+- Every page starts with a front matter (`title`, `description` of one sentence, `sidebar_position`), then a `# Title`
+  and one or two sentences that say what the feature is for.
+- Code is always complete: imports, then the code. A reader (or an LLM) must be able to copy an example alone.
+- Prefer live examples for the UI; use static code blocks (with a `title="src/..."` when it is a file) for what the
+  playground cannot run: routing, decorators (`@service`, `@reducer`, `@saga`), settings of `<App>`, server code.
+- `.md` pages are plain CommonMark: no JSX. Admonitions (`:::tip`, `:::note`, `:::caution`) are allowed.
+- Links between pages are relative links to the `.md` file (`../forms/select.md`).
+
+### Component page (ui/components/<category>/<component>.md)
+
+```md
+---
+slug: /components/<name>
+title: <Component>
+description: <one sentence>
+sidebar_position: <n>
+---
+
+# <Component>
+<what it is for, 1-2 sentences>
+<import block>
+## Basic usage            (live)
+## <Feature>              (one section per feature: variants, sizes, states, controlled, in a form, remote data...)
+## Customization          (theme tokens of the component, slots *Component, styled(...))
+## Props                  (generated tables, one per exported component)
+## Related                (links to related components and guides)
+```
+
+### Guide page (docs/guides/<topic>/<page>.md)
+
+```md
+# <Feature>
+<what it is for, when to use it>
+## <Concept or task>      (one section per task, with a complete example)
+## API                    (the hooks / components / options, with tables)
+## Related
+```
+
 ## For the LLMs
 
 The build generates `llms.txt` (an index of the pages), `llms-full.txt` (all the pages in one file) and a Markdown copy
