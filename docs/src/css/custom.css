@@ -1,0 +1,366 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ==========================================================================
+   1. VARIABLES & PALETTE (Style Nextra Épuré)
+   ========================================================================== */
+:root {
+  --ifm-color-primary: #2563eb;
+  --ifm-color-primary-dark: #1d4ed8;
+  --ifm-color-primary-darker: #1e40af;
+  --ifm-color-primary-darkest: #1e3a8a;
+  --ifm-color-primary-light: #3b82f6;
+  --ifm-color-primary-lighter: #60a5fa;
+  --ifm-color-primary-lightest: #93c5fd;
+
+  --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ifm-heading-font-weight: 600;
+  --ifm-line-height-base: 1.7;
+
+  --ifm-background-color: #ffffff;
+  --ifm-navbar-background-color: #ffffff;
+  --ifm-card-background-color: #ffffff;
+
+  --ifm-navbar-height: 4rem;
+  --ifm-spacing-horizontal: 1.5rem;
+  --ifm-border-radius-base: 10px;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #60a5fa;
+  --ifm-color-primary-dark: #3b82f6;
+  --ifm-color-primary-darker: #2563eb;
+  --ifm-color-primary-darkest: #1d4ed8;
+  --ifm-color-primary-light: #93c5fd;
+  --ifm-color-primary-lighter: #bfdbfe;
+  --ifm-color-primary-lightest: #dbeafe;
+
+  --ifm-background-color: #111111;
+  --ifm-navbar-background-color: #111111;
+  --ifm-card-background-color: #161b22;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. STRUCTURATION ET CENTRAGE (Layout)
+   ========================================================================== */
+.main-wrapper {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* PANNEAU SIDEBAR GAUCHE DISTINCT */
+.theme-doc-sidebar-container {
+  background-color: #f8fafc !important; /* Fond gris-bleu très doux */
+  border-right: 1px solid #e2e8f0 !important; /* Ligne de séparation fine */
+  padding-top: 2rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+[data-theme='dark'] .theme-doc-sidebar-container {
+  background-color: #161b22 !important;
+  border-right: 1px solid #21262d !important;
+}
+
+.theme-doc-wrapper {
+  padding-left: 2rem;
+}
+
+/* ==========================================================================
+   3. LA SIDEBAR (Titres moins gras, flèches à droite et lignes de guide)
+   ========================================================================== */
+.menu {
+  padding: 0 !important;
+}
+
+.menu__list-item {
+  margin: 0 !important;
+}
+
+/* Conteneur global du lien */
+.menu__link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  
+  font-size: 0.875rem !important;
+  font-weight: 500 !important; /* TEXTE MOINS GRAS (Style Nextra Medium) */
+  color: #4b5563 !important;
+  padding: 0.4rem 1.5rem 0.4rem 0.8rem !important; /* Marge à droite du caret */
+  margin-bottom: 0.125rem;
+  border-radius: 6px;
+  transition: all 0.1s ease;
+}
+
+/* HOVER & ACTIVE STATS */
+.menu__link:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+.menu__link--active {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+  font-weight: 500 !important; /* Reste élégant et Medium même si actif */
+}
+
+/* Mode Sombre Sidebar */
+[data-theme='dark'] .menu__link { color: #9ca3af !important; }
+[data-theme='dark'] .menu__link:hover { background-color: #21262d !important; color: #fff !important; }
+[data-theme='dark'] .menu__link--active { background-color: #30363d !important; color: #fff !important; }
+
+/* --- GESTION DES FLÈCHES (CARETS) À DROITE --- */
+.menu__link--sublist::after,
+.menu__link--sublist-caret::after {
+  content: "" !important;
+  display: inline-block !important;
+  width: 0.8rem !important;
+  height: 0.8rem !important;
+  margin-left: 0.5rem !important; /* Distance fixe après le texte */
+  flex-shrink: 0 !important;
+  
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>') center / contain no-repeat !important;
+  transform: rotate(0deg) !important;
+  transition: transform 0.15s ease-in-out !important;
+}
+
+[data-theme='dark'] .menu__link--sublist::after,
+[data-theme='dark'] .menu__link--sublist-caret::after {
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%239ca3af" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>') center / contain no-repeat !important;
+}
+
+/* ÉTAT DÉROULÉ (v) */
+.menu__list-item:not(.menu__list-item--collapsed) > .menu__link--sublist::after,
+.menu__list-item:not(.menu__list-item--collapsed) > .menu__link--sublist-caret::after,
+.menu__list-item:not(.menu__list-item--collapsed) > .menu__list-item-collapsible > .menu__link::after {
+  transform: rotate(90deg) !important;
+}
+
+.menu__link--sublist::before,
+.menu__link--sublist-caret::before,
+.menu__caret {
+  display: none !important;
+}
+
+/* --- LIGNES DE GUIDE (Bordures gauches des sous-menus) --- */
+.menu__list .menu__list {
+  padding-left: 0.85rem !important;
+  margin-left: 1.15rem !important; /* Aligné sous le caret du parent */
+  border-left: 1px solid #e2e8f0 !important;
+  margin-top: 0.125rem !important;
+  margin-bottom: 0.25rem !important;
+}
+
+[data-theme='dark'] .menu__list .menu__list {
+  border-left: 1px solid #21262d !important;
+}
+
+/* ==========================================================================
+   4. ZONE DE TEXTE (Contenu central - Titres adoucis)
+   ========================================================================== */
+.container {
+  padding-top: 2rem;
+}
+
+.theme-doc-markdown {
+  max-width: 768px !important;
+  padding: 0 1rem;
+}
+
+/* Pas dans les diagrammes Mermaid : leurs libellés sont des <p> dans un foreignObject,
+   dimensionné par Mermaid avec sa propre hauteur de ligne (sinon le texte est coupé). */
+.theme-doc-markdown p:not(svg p) {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #334155;
+}
+
+[data-theme='dark'] .theme-doc-markdown p:not(svg p) { color: #cbd5e1; }
+
+/* LIENS DANS LE CONTENU — couleur distincte du texte standard */
+.theme-doc-markdown a {
+  color: #2563eb !important;
+  text-decoration: none;
+  transition: color 0.15s ease, border-bottom-color 0.15s ease;
+}
+
+[data-theme='dark'] .theme-doc-markdown a {
+  color: #60a5fa !important;
+}
+
+.theme-doc-markdown a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* FIX DU TITRE PRINCIPAL (Écrase la classe .title_kItE de Docusaurus) */
+.theme-doc-markdown h1,
+.theme-doc-markdown [class*='title_'] {
+  --ifm-h1-font-size: 2.25rem !important; /* On redescend à 2.25rem pour le look Nextra */
+  font-size: 2.25rem !important;
+  font-weight: 700 !important; /* Moins gras */
+  letter-spacing: -0.04em;
+  margin-bottom: 2rem !important;
+  color: var(--ifm-color-primary) !important;
+}
+
+/* Sous-titres h2 et h3 */
+.theme-doc-markdown h2 {
+  font-size: 1.4rem;
+  font-weight: 600; /* Semi-bold épuré */
+  letter-spacing: -0.02em;
+  border-bottom: none;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+}
+
+.theme-doc-markdown h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   5. NAVBAR (Haut de page)
+   ========================================================================== */
+.navbar {
+  box-shadow: none !important;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Centrer le contenu de la navbar sans rogner la barre fixe */
+.navbar__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+[data-theme='dark'] .navbar {
+  border-bottom: 1px solid #21262d;
+}
+
+/* Liens de la navbar : discrets au repos, lisibles au survol */
+.navbar__link {
+  font-weight: 500;
+  color: #475569;
+  transition: color 0.15s ease;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--ifm-color-primary) !important;
+}
+
+[data-theme='dark'] .navbar__link {
+  color: #94a3b8;
+}
+
+[data-theme='dark'] .navbar__link:hover,
+[data-theme='dark'] .navbar__link--active {
+  color: #93c5fd !important;
+}
+
+/* Bouton dans la navbar */
+.navbar__item .button--primary,
+.navbar__items a.button {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+@layer docusaurus.theme-classic {
+  /* On cible exactement le même niveau de priorité que Docusaurus */
+  .theme-doc-markdown h1,
+  [class*='title_'] {
+    --ifm-h1-font-size: 2.25rem !important;
+    font-size: 2.25rem !important;
+    font-weight: 500 !important;
+  }
+}
+
+/* ==========================================================================
+   7. BOUTONS GLOBAUX (look moderne et arrondi)
+   ========================================================================== */
+.button {
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.button--primary {
+  background-color: var(--ifm-color-primary);
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+}
+
+.button--primary:hover {
+  background-color: var(--ifm-color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+}
+
+.button--secondary {
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   8. FOOTER (pied de page)
+   ========================================================================== */
+.footer {
+  background: linear-gradient(180deg, #0f172a 0%, #0b1120 100%);
+}
+
+.footer__title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.footer__link-item {
+  color: #cbd5e1;
+  transition: color 0.15s ease;
+}
+
+.footer__link-item:hover {
+  color: #ffffff;
+}
+
+.footer__copyright {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   9. CARTES & ADMISSIONS (tips, notes, warnings)
+   ========================================================================== */
+.admonition {
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.alert--secondary {
+  border-radius: 12px;
+}
+
+/* Tables plus douces */
+.theme-doc-markdown table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Code inline arrondi */
+.theme-doc-markdown code {
+  border-radius: 6px;
+}

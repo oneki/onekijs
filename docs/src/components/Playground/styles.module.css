@@ -1,0 +1,188 @@
+.playground {
+  margin-bottom: var(--ifm-leading);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ifm-background-color);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme='dark'] .playground {
+  border-color: #30363d;
+}
+
+/* The examples always render on a light surface: the Oneki UI themes are light themes */
+.preview {
+  position: relative;
+  background: #ffffff;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: 120px;
+  border: 0;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  color: #64748b;
+  background: #ffffff;
+}
+
+.error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0;
+  border-top: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+}
+
+[data-theme='dark'] .error {
+  border-top-color: #7f1d1d;
+  background: #2a1215;
+  color: #fca5a5;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+[data-theme='dark'] .toolbar {
+  border-top-color: #30363d;
+  background: #161b22;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ifm-color-primary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.action,
+.themeSelect select {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #334155;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+}
+
+.action:hover:not(:disabled),
+.themeSelect select:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+[data-theme='dark'] .action,
+[data-theme='dark'] .themeSelect select {
+  color: #cbd5e1;
+  background: #0d1117;
+  border-color: #30363d;
+}
+
+.themeSelect {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.editor {
+  border-top: 1px solid #e2e8f0;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: var(--ifm-code-font-size);
+  max-height: 600px;
+  overflow: auto;
+}
+
+[data-theme='dark'] .editor {
+  border-top-color: #30363d;
+}
+
+/* The textarea and the highlighted code must have exactly the same metrics to stay aligned */
+.codeEditor {
+  position: relative;
+  /* grows with the longest line, so the textarea covers the whole code when it scrolls horizontally */
+  display: inline-block;
+  min-width: 100%;
+  vertical-align: top;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: var(--ifm-code-font-size);
+  line-height: var(--ifm-pre-line-height);
+}
+
+.codeHighlight,
+.codeInput {
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+  tab-size: 2;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.codeHighlight {
+  border-radius: 0;
+  background: transparent !important;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.codeInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  overflow: hidden;
+  color: transparent;
+  background: transparent;
+  caret-color: var(--ifm-font-color-base);
+  outline: none;
+}
+
+.codeInput::selection {
+  background: rgba(37, 99, 235, 0.25);
+}
+
+.editor:focus-within {
+  box-shadow: inset 0 0 0 2px rgba(37, 99, 235, 0.35);
+}
