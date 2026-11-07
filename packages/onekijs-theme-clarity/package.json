@@ -2,8 +2,8 @@
   "name": "onekijs-theme-clarity",
   "private": false,
   "version": "1.0.6",
-  "description": "Opiniated React framework built on top of Next.js",
-  "source": "src/index.ts",
+  "description": "Clarity Design System theme for onekijs-ui",
+  "source": "src/index.tsx",
   "main": "dist/index.js",
   "typings": "dist/index.d.ts",
   "type": "module",
@@ -26,7 +26,8 @@
     },
     "./next": {
       "import": "./dist/next.module.js",
-      "require": "./dist/next.js"
+      "require": "./dist/next.js",
+      "types": "./dist/next.d.ts"
     }
   },
   "module": "dist/index.module.js",

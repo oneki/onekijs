@@ -2,7 +2,7 @@
   "name": "onekijs-api",
   "private": true,
   "version": "1.0.3",
-  "description": "Opiniated React framework built on top of Next.js",
+  "description": "Internal tool that generates the Markdown API reference of OnekiJS from TypeDoc JSON output",
   "source": "src/index.ts",
   "main": "dist/index.js",
   "typings": "dist/index.d.ts",

@@ -2,7 +2,7 @@
   "name": "onekijs-framework",
   "author": "Oneki",
   "version": "1.0.6",
-  "description": "Opiniated React framework built on top of Redux and React Router v6",
+  "description": "Router-agnostic core of OnekiJS: application state, services, forms, collections, fetch, authentication and i18n",
   "source": "src/index.ts",
   "main": "dist/index.js",
   "typings": "dist/index.d.ts",
