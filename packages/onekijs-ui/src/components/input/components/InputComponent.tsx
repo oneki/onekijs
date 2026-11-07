@@ -42,7 +42,10 @@ const InputComponent: FC<InputProps> = (props) => {
   const ref = useRef<HTMLInputElement>(null);
   const selectorRef = useRef<number | null | undefined>(undefined);
   const onChange: React.InputHTMLAttributes<HTMLInputElement>['onChange'] = (e) => {
-    selectorRef.current = e.target.selectionStart;
+    // a controlled value is rendered again after the change: keep the caret where it is (see the effect below)
+    if (value !== undefined) {
+      selectorRef.current = e.target.selectionStart;
+    }
     forwardChange && forwardChange(e);
   };
 
@@ -62,7 +65,7 @@ const InputComponent: FC<InputProps> = (props) => {
         ref={ref}
         onFocus={onFocus}
         onBlur={onBlur}
-        onChange={value === undefined ? undefined : onChange}
+        onChange={onChange}
         value={value}
       />
       {SuffixComponent && <SuffixComponent {...props} className="o-input-suffix" />}

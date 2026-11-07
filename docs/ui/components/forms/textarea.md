@@ -17,7 +17,8 @@ import { FormTextarea, Textarea } from 'onekijs-ui';
 ## Basic usage
 
 `Textarea` renders a native `<textarea>` and accepts all its attributes (`placeholder`, `rows`, `disabled`, ...).
-Control it with `value` and `onChange`, which receives the native change event.
+Control it with `value` and `onChange`, which receives the native change event. Without `value`, the textarea is
+uncontrolled: it starts at `defaultValue` and `onChange` is still called.
 
 ```tsx live
 import { useState } from 'react';

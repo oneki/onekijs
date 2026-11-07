@@ -17,7 +17,8 @@ import { FormInput, Input } from 'onekijs-ui';
 ## Basic usage
 
 `Input` renders a native `<input>` and accepts all its attributes (`placeholder`, `type`, `autoFocus`, `disabled`,
-...). Control it with `value` and `onChange`, which receives the native change event.
+...). Control it with `value` and `onChange`, which receives the native change event. Without `value`, the input is
+uncontrolled: it starts at `defaultValue` and `onChange` is still called.
 
 ```tsx live
 import { useState } from 'react';
