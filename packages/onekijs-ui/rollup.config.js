@@ -24,11 +24,7 @@ const config = [
       '@popperjs/core',
       'onekijs-framework',
       'react-icons',
-      'react-virtualized-auto-sizer',
-      'react-window',
-      'react-window-infinite-loader',
       'styled-components',
-      '@clr/city',
     ],
     output: [
       {
