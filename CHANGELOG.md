@@ -8,6 +8,8 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 ### Bug Fixes
 
 - **onekijs-ui, onekijs-theme-clarity:** `ClarityTheme` and `TailwindTheme` no longer let the raw `theme` prop override the merged theme; `TailwindTheme` now honours the `theme` prop.
+- **onekijs-ui:** `Button` no longer forwards all its props (`IconComponent`, `className`, `children`, event handlers...) to its `IconComponent`, which leaked them to the DOM ("React does not recognize the `IconComponent` prop on a DOM element") and applied the button classes to the icon. The `IconComponent` now only receives `kind`, `pattern` and `size`. `size` no longer reaches the `<button>` element.
+- **onekijs-ui:** icons no longer render custom props on their `<div>` (`ShowIcon` forwarded `color`/`marginLeft`/`marginRight`; `kind`/`pattern`/`size` are stripped by all icons), `Row` no longer forwards `reverse` to the DOM, and `DropdownButton` forwards `attachToBody`, `fallbackPlacements` and `width` to its dropdown instead of the `<button>`.
 - **onekijs-theme-clarity:** `onekijs-theme-clarity/font.css` now imports `@clr/city/css/index.css` with a standard path (the previous webpack-only `~` import could not be resolved by Vite or Next.js).
 
 ### Features

@@ -9,7 +9,9 @@ import { DropDownButtonProps } from '../typings';
 const DropdownButtonComponent: FC<DropDownButtonProps> = ({
   animationTimeout = 100,
   attachDropdownToBody = false,
+  attachToBody,
   distance = 0,
+  fallbackPlacements,
   placement = 'bottom-start',
   className,
   children,
@@ -26,6 +28,7 @@ const DropdownButtonComponent: FC<DropDownButtonProps> = ({
   onCollapseDone,
   onCollapsing,
   onUpdate,
+  width,
   widthModifier = 'min',
   zIndex = 1000,
   ...buttonProps
@@ -61,7 +64,7 @@ const DropdownButtonComponent: FC<DropDownButtonProps> = ({
         </span>
       </Button>
       <Dropdown
-        attachToBody={attachDropdownToBody}
+        attachToBody={attachToBody ?? attachDropdownToBody}
         skidding={skidding}
         distance={distance}
         onUpdate={onUpdate}
@@ -75,6 +78,8 @@ const DropdownButtonComponent: FC<DropDownButtonProps> = ({
         zIndex={zIndex}
         open={open}
         placement={placement}
+        fallbackPlacements={fallbackPlacements}
+        width={width}
         animationTimeout={animationTimeout}
       >
         <div ref={dropdownRef}>

@@ -23,6 +23,7 @@ const RowComponent: FCC<RowProps> = ({
   marginTop,
   marginX,
   marginY,
+  reverse,
   ...props
 }) => {
   return <div {...props} className={addClassname('o-row', props.className)}></div>;

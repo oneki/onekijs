@@ -4,8 +4,8 @@ import LoadingIcon from '../../icon/LoadingIcon';
 import { ButtonProps } from '../typings';
 
 const ButtonComponent = React.forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { kind, pattern, className, loading, IconComponent, type = 'button', children, ...buttonProps } = props;
+  // kind, pattern and size are only consumed by the button style: they must not reach the <button> element
+  const { kind, pattern, size, className, loading, IconComponent, type = 'button', children, ...buttonProps } = props;
   let classNames = addClassname('o-button', className);
   if (loading) {
     classNames = addClassname('o-button-loading', classNames);
@@ -23,7 +23,9 @@ const ButtonComponent = React.forwardRef<HTMLButtonElement, ButtonProps>((props,
       )}
       {!loading && IconComponent && (
         <span className="o-button-icon">
-          <IconComponent {...props} onClick={undefined} />
+          {/* only forward the visual props of the button: forwarding all of them (className, children,
+              IconComponent, event handlers...) leaked them to the DOM element rendered by the icon */}
+          <IconComponent kind={kind} pattern={pattern} size={size} />
         </span>
       )}
       <span className="o-button-content">{children}</span>
