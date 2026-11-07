@@ -187,9 +187,43 @@ and `clearWarning(field, name?)` remove a validation. An error set this way stay
 
 ## Asynchronous validation
 
-To validate a value with the server (an existing username, a valid voucher), watch the field, mark the validation as
-pending while the request is in progress, then set or clear the error. While a validation is pending, the form waits
-before submitting and the Oneki UI [`SubmitButton`](/ui/components/button#submit-a-form) shows a loading state.
+To validate a value with the server (an existing username, a valid voucher), declare an asynchronous validator: an
+object `{ async: true, validator }` whose `validator` returns a promise of `{ valid, message }`. While the promise is
+pending, the validation of the field is `Loading`: the form waits before submitting and the Oneki UI
+[`SubmitButton`](/ui/components/button#submit-a-form) shows a loading state. When the value changes again, the result of
+the previous call is ignored.
+
+```tsx live height=300
+import { asyncGet, Form, isNullOrEmpty, useFormController, Validator } from 'onekijs';
+import { FormInput, SubmitButton } from 'onekijs-ui';
+
+// the manager must exist on the server
+const userExists: Validator = {
+  async: true,
+  validator: async (managerId) => {
+    if (isNullOrEmpty(managerId)) return { valid: true };
+    try {
+      await asyncGet(`/api/users/${managerId}`);
+      return { valid: true };
+    } catch {
+      return { valid: false, message: `There is no user ${managerId}` };
+    }
+  },
+};
+
+export default function Example() {
+  const form = useFormController();
+  return (
+    <Form controller={form} onSubmit={(values) => alert(JSON.stringify(values))} layout="vertical">
+      <FormInput name="managerId" label="Id of the manager (1 to 250)" required validators={{ userExists }} />
+      <SubmitButton />
+    </Form>
+  );
+}
+```
+
+When the validation needs more than the value of the field (another field, the context of the form), watch the fields,
+mark the validation as pending while the request is in progress, then set or clear the error:
 
 ```tsx live height=300
 import { asyncGet, Form, useFormController, useFormWatcher } from 'onekijs';
@@ -217,11 +251,6 @@ export default function Example() {
   );
 }
 ```
-
-:::caution Asynchronous validator objects
-The validator type also declares an asynchronous form, `{ async: true, validator: async (value) => ({ valid, message }) }`.
-In the current version, a validator declared this way throws an error when the field changes: use the pattern above.
-:::
 
 ## Warnings
 

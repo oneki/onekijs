@@ -10,7 +10,6 @@ Les chemins sont relatifs à `packages/`.
 
 | # | Où | Problème |
 | - | -- | -------- |
-| 2 | `onekijs-framework/src/core/Service.ts:255` | `callSaga` appelle `fn(args)` au lieu de `fn(...args)` : les validateurs asynchrones (`{ async: true }`) échouent toujours (« validator is not a function »), et `FormService.reset()` avec des valeurs initiales asynchrones aussi. |
 | 3 | prop `validators` des champs | Plante en mode dev de React (« Cannot perform 'has' on a proxy that has been revoked »), même avec un validateur synchrone : un brouillon immer révoqué est atteignable depuis les props. Cause exacte non trouvée. |
 | 4 | `onekijs-framework/src/form/useFieldContainer.ts:~68` | `initField` appelle `forceRender()` pendant le rendu du champ enfant : warning React « Cannot update a component (FormCard/FormStep/FormTable) while rendering FormInput » dès qu'un champ est dans un `FormCard`, `FormBlock`, `FormStep` ou `FormTable`. |
 | 7 | `onekijs-framework/src/form/utils.ts:46-51` | `extractValidators` consomme `min`/`max` comme validateurs : `<FormSlider min max>` affiche toujours 0–100. |

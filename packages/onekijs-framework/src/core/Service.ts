@@ -252,6 +252,6 @@ export default class DefaultService<S extends State = AnyState> implements Servi
   }
 
   callSaga(sagaName: string, ...args: any[]): void {
-    return this[sagasFromReducers][sagaName](args);
+    return this[sagasFromReducers][sagaName](...args);
   }
 }
