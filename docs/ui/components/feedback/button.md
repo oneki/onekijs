@@ -195,7 +195,7 @@ export default function Example() {
 <!-- props:start ButtonProps -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `IconComponent` | `React.FC<ButtonProps>` |  | An icon displayed before the label. It receives the props of the button |
+| `IconComponent` | `React.ElementType` |  | An icon displayed before the label, for example one of the icons of Oneki UI (`SearchIcon`, ...). It receives the `kind`, `pattern` and `size` of the button |
 | `kind` | `ColorPropertyTheme` | `'primary'` | The color of the button: the name of a color of the theme (`primary`, `success`, `danger`, ...) |
 | `loading` | `boolean` | `false` | Displays a spinner in place of the icon, for example while a request is pending |
 | `pattern` | `'solid' \| 'outline' \| 'flat'` | `'solid'` | The emphasis of the button: `solid` for the main action, `outline` for a secondary action, `flat` for a discreet one |
@@ -216,4 +216,6 @@ Also accepts the attributes of the native element (`ButtonHTMLAttributes`).
 
 ## Related
 
-- [`DropdownButton`](https://github.com/oneki/onekijs/tree/master/packages/onekijs-ui/src/components/button/DropdownButton.tsx): a button that opens a menu.
+- [`DropdownButton`](./dropdown-button.md): a button that opens a menu.
+- [Icons](./icons.md): the icons to use in `IconComponent`.
+- [Forms](../../foundations/forms.md): the Oneki UI inputs in a form.

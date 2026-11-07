@@ -5,7 +5,13 @@
  * Collections (`GET /api/users`, `/api/products`, `/api/countries`) understand the query parameters sent by
  * the Oneki.js collections (filter, search, sortBy, offset, limit) and answer `{ data, total }`.
  */
-import { defaultComparator, defaultQueryEngine, parseQuery } from 'onekijs-framework';
+import {
+  defaultComparator,
+  defaultQueryEngine,
+  deserializeFilterOrCriteria,
+  formatFilter,
+  parseQuery,
+} from 'onekijs-framework';
 
 type Row = Record<string, unknown> & { id: number | string };
 
@@ -51,10 +57,22 @@ const json = (body: unknown, status = 200) =>
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// Full-text search: a row matches when one of its values contains the searched text
+const searcher = (row: Row, search: unknown): boolean => {
+  const text = String(search ?? '').toLowerCase();
+  return Object.values(row).some((value) => String(value).toLowerCase().includes(text));
+};
+
 const queryCollection = (rows: Row[], params: URLSearchParams) => {
-  const query = parseQuery(params);
+  // The collections send the filter in the text format (`role eq "admin"`), parseQuery expects the format of the
+  // browser URL (base64 JSON): the filter is parsed apart
+  const filter = params.get('filter');
+  const others = new URLSearchParams(params);
+  others.delete('filter');
+  const query = parseQuery(others);
+  if (filter) query.filter = formatFilter(deserializeFilterOrCriteria(filter));
   const items = rows.map((data) => ({ id: data.id, uid: String(data.id), data, loadingStatus: 'loaded' as const }));
-  const result = defaultQueryEngine(items, query, defaultComparator, {}).map((item) => item.data);
+  const result = defaultQueryEngine(items, query, defaultComparator, {}, searcher).map((item) => item.data);
   const offset = query.offset ?? 0;
   const data = query.limit ? result.slice(offset, offset + query.limit) : result.slice(offset);
   return { data, total: result.length };

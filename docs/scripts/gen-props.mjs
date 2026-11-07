@@ -68,9 +68,29 @@ const typeText = (symbol, declaration) => {
   return checker.typeToString(checker.getTypeOfSymbolAtLocation(symbol, declaration));
 };
 
-const tag = (symbol, ...names) => {
-  const found = symbol.getJsDocTags(checker).find((t) => names.includes(t.name));
-  return found ? ts.displayPartsToString(found.text).trim() : undefined;
+const uiDir = path.join(repoDir, 'packages/onekijs-ui');
+
+/**
+ * The declaration that documents a prop. A prop declared by several types (e.g. FieldLayoutProps & FormFieldProps)
+ * would get the comments of all of them: the first documented declaration of onekijs-ui wins, then the framework.
+ */
+const documentedDeclaration = (symbol) => {
+  const declarations = (symbol.declarations ?? []).filter(isOneki);
+  const documented = declarations.filter((d) => ts.getJSDocCommentsAndTags(d).length > 0);
+  const inUi = documented.filter((d) => fs.realpathSync(d.getSourceFile().fileName).startsWith(uiDir));
+  return inUi[0] ?? documented[0] ?? declarations[0];
+};
+
+const docOf = (declaration) => {
+  const own = declaration && declaration.name ? checker.getSymbolAtLocation(declaration.name) : undefined;
+  return own ? ts.displayPartsToString(own.getDocumentationComment(checker)) : '';
+};
+
+const tag = (declaration, ...names) => {
+  if (!declaration) return undefined;
+  const found = ts.getJSDocTags(declaration).find((t) => names.includes(t.tagName.text));
+  if (!found) return undefined;
+  return (typeof found.comment === 'string' ? found.comment : ts.getTextOfJSDocComment(found.comment) ?? '').trim();
 };
 
 /** Props of a type: the properties of an interface, of an intersection, or of the members of a union */
@@ -106,13 +126,13 @@ const renderTable = (typeName, options) => {
   else props.sort((a, b) => a.name.localeCompare(b.name));
 
   const rows = props.map((p) => {
-    const declaration = p.valueDeclaration ?? p.declarations?.[0];
+    const declaration = documentedDeclaration(p) ?? p.valueDeclaration ?? p.declarations?.[0];
     const optional = (p.flags & ts.SymbolFlags.Optional) !== 0;
-    let description = escape(ts.displayPartsToString(p.getDocumentationComment(checker)));
-    const deprecated = tag(p, 'deprecated');
+    let description = escape(docOf(declaration));
+    const deprecated = tag(declaration, 'deprecated');
     if (deprecated !== undefined) description = `**Deprecated.** ${escape(deprecated)} ${description}`.trim();
     if (!optional) description = `**Required.** ${description}`.trim();
-    const defaultValue = tag(p, 'defaultValue', 'default');
+    const defaultValue = tag(declaration, 'defaultValue', 'default');
     return `| \`${p.name}\` | \`${escape(typeText(p, declaration))}\` | ${defaultValue ? `\`${escape(defaultValue)}\`` : ''} | ${description} |`;
   });
   const lines = ['| Prop | Type | Default | Description |', '| ---- | ---- | ------- | ----------- |', ...rows];
