@@ -60,6 +60,9 @@ const FormSlider: FC<FormSliderProps> = React.memo((props) => {
     <FieldLayout {...fieldLayoutProps} required={props.required}>
       <Component
         {...fieldComponentProps}
+        // min and max are also validators (extracted by useFieldLayout): they are the range of the slider too
+        min={props.min}
+        max={props.max}
         value={isNull(fieldComponentProps.value) ? undefined : Number(fieldComponentProps.value)}
       />
     </FieldLayout>

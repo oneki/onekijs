@@ -139,8 +139,10 @@ export default function Example() {
 ## In a form
 
 `FormSlider` is bound to the field `name` of the form. The value is a number; when the initial values of the form do
-not define it, it starts at `defaultValue`. `FormSlider` accepts the props of `Slider` (`step`, `marks`,
-`showValue`, `formatValue`, ...) and the layout props of a field (`label`, `help`, `description`, ...).
+not define it, it starts at `defaultValue` (or at `min`). `FormSlider` accepts the props of `Slider` (`min`, `max`,
+`step`, `marks`, `showValue`, `formatValue`, ...) and the layout props of a field (`label`, `help`, `description`, ...).
+`min` and `max` are also validators: a value set out of the range by the code or by the initial values is in error
+(with the messages `minMessage` and `maxMessage`).
 
 ```tsx live
 import { Form, useFormController } from 'onekijs';
@@ -154,11 +156,13 @@ export default function Example() {
       <FormSlider
         name="discount"
         label="Discount"
+        min={5}
+        max={50}
         step={5}
-        marks={[0, 25, 50, 75, 100]}
+        marks={[5, 20, 35, 50]}
         showValue
         formatValue={(value) => `${value} %`}
-        description="Up to 100%"
+        description="From 5% to 50%"
       />
       <SubmitButton>Create</SubmitButton>
     </Form>

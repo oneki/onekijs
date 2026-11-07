@@ -11,7 +11,6 @@ Les chemins sont relatifs à `packages/`.
 | # | Où | Problème |
 | - | -- | -------- |
 | 4 | `onekijs-framework/src/form/useFieldContainer.ts:~68` | `initField` appelle `forceRender()` pendant le rendu du champ enfant : warning React « Cannot update a component (FormCard/FormStep/FormTable) while rendering FormInput » dès qu'un champ est dans un `FormCard`, `FormBlock`, `FormStep` ou `FormTable`. |
-| 7 | `onekijs-framework/src/form/utils.ts:46-51` | `extractValidators` consomme `min`/`max` comme validateurs : `<FormSlider min max>` affiche toujours 0–100. |
 | 8 | `onekijs-ui/src/components/wizard/components/WizardContainer.tsx:126` | Un `Wizard` hors d'un `<Form>` plante dès que son bouton Submit est rendu (`useSubmit` sans formulaire). |
 | 19 | `onekijs-ui/src/components/input/components/InputComponent.tsx:65`, `TextareaComponent.tsx:58` | Un `Input`/`Textarea` non contrôlé n'appelle jamais `onChange`. |
 
