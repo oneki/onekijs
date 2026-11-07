@@ -1,8 +1,9 @@
-import { FCC } from 'onekijs-framework';
+import { FCC, useForm } from 'onekijs-framework';
 import React, { useCallback, useRef } from 'react';
 import { addClassname } from '../../../utils/style';
 import Button from '../../button';
 import SubmitButton from '../../button/SubmitButton';
+import { ButtonProps } from '../../button/typings';
 import Col from '../../grid/Col';
 import Row from '../../grid/Row';
 import { GridSize } from '../../grid/typings';
@@ -37,6 +38,7 @@ const WizardContainer: FCC<Omit<WizardProps, 'Component'>> = ({
   const classNames = addClassname('o-wizard', className);
   const state = useWizardState();
   const service = useWizardService();
+  const form = useForm();
 
   const lastStepUid = service.getLastStep()?.uid;
 
@@ -55,6 +57,21 @@ const WizardContainer: FCC<Omit<WizardProps, 'Component'>> = ({
 
   const indexRef = useRef(0);
   indexRef.current = 0;
+
+  // called after the titles of the steps: they collect the errors
+  const renderDoneButton = () => {
+    const props: ButtonProps = {
+      kind: errorRef.current.length > 0 ? 'danger' : 'success',
+      pattern: 'solid',
+      className: 'o-wizard-control-button',
+      disabled: errorRef.current.length > 0,
+      onClick: hasSummaryStep && !service.isLastStep() && lastStepUid ? () => service.activate(lastStepUid) : onDone,
+      type: 'button',
+      children: hasSummaryStep && !service.isLastStep() ? reviewLabel : doneLabel,
+    };
+    // outside a <Form>, there is no validation to follow: a plain button
+    return form ? <SubmitButton {...props} showErrors={true} /> : <Button {...props} />;
+  };
 
   return (
     <Row className={classNames}>
@@ -122,21 +139,7 @@ const WizardContainer: FCC<Omit<WizardProps, 'Component'>> = ({
               {nextLabel}
             </Button>
           )}
-          {(service.isLastStep() || !forwardOnly) && (
-            <SubmitButton
-              kind={errorRef.current.length > 0 ? 'danger' : 'success'}
-              pattern="solid"
-              className="o-wizard-control-button"
-              disabled={errorRef.current.length > 0}
-              onClick={
-                hasSummaryStep && !service.isLastStep() && lastStepUid ? () => service.activate(lastStepUid) : onDone
-              }
-              type="button"
-              showErrors={true}
-            >
-              {hasSummaryStep && !service.isLastStep() ? reviewLabel : doneLabel}
-            </SubmitButton>
-          )}
+          {(service.isLastStep() || !forwardOnly) && renderDoneButton()}
         </div>
       </Col>
     </Row>

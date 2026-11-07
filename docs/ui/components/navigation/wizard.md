@@ -47,9 +47,27 @@ export default function Example() {
 Click **Next** without filling the fields: the step turns red and **Next** is disabled until the required fields are
 filled. A completed step turns green. On the last step, **Submit** calls `onDone`.
 
-:::caution
-The **Submit** button of the wizard reads the state of the form: a `Wizard` must always be rendered inside a `<Form>`.
-:::
+### Without a form
+
+A wizard whose steps have no fields (an onboarding, a presentation) does not need a `<Form>`: use `Step` only. The
+**Submit** button of the last step calls `onDone`.
+
+```tsx live
+import { useState } from 'react';
+import { Step, Wizard } from 'onekijs-ui';
+
+export default function Example() {
+  const [done, setDone] = useState(false);
+  if (done) return <p>Welcome aboard!</p>;
+  return (
+    <Wizard onDone={() => setDone(true)} doneLabel="Start">
+      <Step title="Welcome">Oneki.js helps you build business applications with React.</Step>
+      <Step title="Projects">Create a project for each of your applications.</Step>
+      <Step title="Team">Invite your colleagues from the settings of a project.</Step>
+    </Wizard>
+  );
+}
+```
 
 ## Steps
 
