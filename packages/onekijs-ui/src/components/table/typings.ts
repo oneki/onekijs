@@ -318,10 +318,26 @@ export type TableConfig<T = any, I extends TableItem<T> = TableItem<T>> = {
    * Displayed when there is no row. `null` displays nothing
    */
   NotFoundComponent?: React.FC<TableNotFoundProps> | null;
+  /**
+   * Called with the item and the index of a row when the user clicks on it. Without it, a click selects the row
+   * (and unselects the others) and a second click unselects it
+   */
   onRowClick?: TableRowHandler<T, I>;
+  /**
+   * Called when the mouse enters a row (`mouseenter`). Without it, the row is marked as highlighted in the controller
+   */
   onRowEnter?: TableRowHandler<T, I>;
+  /**
+   * Called when the mouse leaves a row (`mouseleave`). Without it, the row is no longer marked as highlighted
+   */
   onRowLeave?: TableRowHandler<T, I>;
+  /**
+   * Called when the mouse moves onto a row or onto one of its elements (`mouseover`: called again for each cell)
+   */
   onRowOver?: TableRowHandler<T, I>;
+  /**
+   * Called when the mouse moves out of a row or out of one of its elements (`mouseout`: called again for each cell)
+   */
   onRowOut?: TableRowHandler<T, I>;
   /**
    * Virtual scrolling: a space in pixels after the last row

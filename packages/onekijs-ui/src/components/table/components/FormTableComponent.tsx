@@ -202,6 +202,11 @@ const FormTableComponent: React.FC<FormTableProps<any, TableItem<any>>> = React.
           FooterComponent={tableService.dataSource ? undefined : FooterComponent}
           footer={tableService.dataSource || !showAddButton || props.disabled ? false : true}
           NotFoundComponent={null}
+          onRowClick={
+            tableService.dataSource
+              ? (item) => formTableContext.current.onSelect(item, !item.selected)
+              : undefined
+          }
           {...props}
         />
       </DefaultFormTableContext.Provider>

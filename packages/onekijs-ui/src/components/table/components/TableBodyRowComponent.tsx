@@ -22,6 +22,9 @@ const TableBodyRowComponent: FC<TableBodyRowProps> = (props) => {
     onCollapse,
     onCollapsing,
     onCollapsed,
+    onClick,
+    onMouseEnter,
+    onMouseLeave,
   } = props;
   const [hover, setHover] = useState(false);
   const {
@@ -29,6 +32,8 @@ const TableBodyRowComponent: FC<TableBodyRowProps> = (props) => {
     stripRows,
     LoadingRowComponent = TableLoadingRowComponent,
     ExpandedComponent,
+    onRowOver,
+    onRowOut,
   } = useTableConfig();
 
   const expandedHeightRef = useRef<number>(0);
@@ -85,8 +90,17 @@ const TableBodyRowComponent: FC<TableBodyRowProps> = (props) => {
     <div className={rowContainerClassName}>
       <div
         className={rowClassName}
-        onMouseEnter={highlightRow ? () => setHover(true) : undefined}
-        onMouseLeave={highlightRow ? () => setHover(false) : undefined}
+        onClick={onClick ? () => onClick(item, index) : undefined}
+        onMouseEnter={() => {
+          highlightRow && setHover(true);
+          onMouseEnter && onMouseEnter(item, index);
+        }}
+        onMouseLeave={() => {
+          highlightRow && setHover(false);
+          onMouseLeave && onMouseLeave(item, index);
+        }}
+        onMouseOver={onRowOver ? () => onRowOver(item, index) : undefined}
+        onMouseOut={onRowOut ? () => onRowOut(item, index) : undefined}
         style={{ display: 'flex' }}
       >
         {columns.map((column, colIndex) => {

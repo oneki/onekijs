@@ -468,6 +468,50 @@ export const Logs = () => (
 The controller starts and stops them by code: `startAutoRefresh(ms)`, `stopAutoRefresh()`, `startFollow(ms)`,
 `stopFollow()`.
 
+## Row events
+
+`onRowClick` is called with the item and the index of a row when the user clicks on it, `onRowEnter` and `onRowLeave`
+when the mouse enters and leaves a row. `onRowOver` and `onRowOut` follow the `mouseover` and `mouseout` events:
+they are called again each time the mouse moves from a cell of the row to another one.
+
+```tsx live
+import { useState } from 'react';
+import { Table } from 'onekijs-ui';
+
+const users = [
+  { id: 1, firstname: 'Emma', lastname: 'Martin' },
+  { id: 2, firstname: 'Liam', lastname: 'Dubois' },
+  { id: 3, firstname: 'Olivia', lastname: 'Smith' },
+  { id: 4, firstname: 'Noah', lastname: 'Janssens' },
+];
+
+export default function Example() {
+  const [clicked, setClicked] = useState<string>();
+  const [hovered, setHovered] = useState<string>();
+  return (
+    <>
+      <Table
+        dataSource={users}
+        highlightRow
+        onRowClick={(item) => setClicked(`${item.data?.firstname} ${item.data?.lastname}`)}
+        onRowEnter={(item) => setHovered(item.data?.firstname)}
+        onRowLeave={() => setHovered(undefined)}
+        columns={[
+          { id: 'firstname', title: 'Firstname' },
+          { id: 'lastname', title: 'Lastname' },
+        ]}
+      />
+      <p>Clicked: {clicked ?? 'nobody'}</p>
+      <p>Under the mouse: {hovered ?? 'nobody'}</p>
+    </>
+  );
+}
+```
+
+`onRowClick` replaces the default behavior of a click, which [selects the row](#selecting-rows). `onRowEnter` and
+`onRowLeave` replace the default behavior of the mouse, which marks the row under it as `highlighted` in the
+controller.
+
 ## Row styles
 
 `stripRows` alternates the background of the rows. `highlightRow` adds the class `o-table-body-row-hover` to the row
@@ -510,9 +554,9 @@ export default function Example() {
 ## Selecting rows
 
 Each item of the table has a `selected` flag, managed by the controller: `setSelected`, `addSelected` and
-`removeSelected` take a target type (`'id'`, `'item'`, `'value'` or `'uid'`) and one target or a list. The table does
-not change the selection on a click: render the selection yourself, for example with a checkbox cell and
-`rowClassName`.
+`removeSelected` take a target type (`'id'`, `'item'`, `'value'` or `'uid'`) and one target or a list. A click on a
+row selects it and unselects the others, a second click unselects it (unless the table has an `onRowClick`). The
+table does not display the selection: render it yourself, for example with a checkbox cell and `rowClassName`.
 
 ```tsx live
 import styled from 'styled-components';
@@ -681,7 +725,7 @@ Every part of the table has a class: `o-table`, `o-table-header`, `o-table-heade
 
 ### Table
 
-<!-- props:start TableProps exclude=fit,onRowClick,onRowEnter,onRowLeave,onRowOver,onRowOut,selected,serializer -->
+<!-- props:start TableProps exclude=fit,selected,serializer -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `adapter` | `TableItemAdapter<T>` |  | Builds the metadata of the item of a row from its data: `id`, `text`, `disabled`, ... By default, the `id` is the `id` property of the row |
@@ -711,6 +755,11 @@ Every part of the table has a class: `o-table`, `o-table-header`, `o-table-heade
 | `LoadingComponent` | `React.FC` |  | Displayed while the first rows are loading |
 | `LoadingRowComponent` | `React.FC` |  | Displayed in place of a row that is loading |
 | `NotFoundComponent` | `React.FC<TableNotFoundProps> \| null` |  | Displayed when there is no row. `null` displays nothing |
+| `onRowClick` | `TableRowHandler<T, I>` |  | Called with the item and the index of a row when the user clicks on it. Without it, a click selects the row (and unselects the others) and a second click unselects it |
+| `onRowEnter` | `TableRowHandler<T, I>` |  | Called when the mouse enters a row (`mouseenter`). Without it, the row is marked as highlighted in the controller |
+| `onRowLeave` | `TableRowHandler<T, I>` |  | Called when the mouse leaves a row (`mouseleave`). Without it, the row is no longer marked as highlighted |
+| `onRowOut` | `TableRowHandler<T, I>` |  | Called when the mouse moves out of a row or out of one of its elements (`mouseout`: called again for each cell) |
+| `onRowOver` | `TableRowHandler<T, I>` |  | Called when the mouse moves onto a row or onto one of its elements (`mouseover`: called again for each cell) |
 | `paddingEnd` | `number` |  | Virtual scrolling: a space in pixels after the last row |
 | `paddingStart` | `number` |  | Virtual scrolling: a space in pixels before the first row |
 | `parentRef` | `React.MutableRefObject<HTMLDivElement \| null>` |  | Virtual scrolling: the element that scrolls, when it is not the table itself (e.g. the page) |

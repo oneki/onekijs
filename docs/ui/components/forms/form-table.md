@@ -197,7 +197,7 @@ export default function Example() {
 ## Selection mode
 
 When the controller has a data source, the `FormTable` lists its rows with a checkbox in front of each one, and the
-value of the field is the list of the checked rows.
+value of the field is the list of the checked rows. A click on a row checks or unchecks it.
 
 `format` sets what is stored: `object` (the rows) or `id` (the `id` of the rows). With `auto` (default), the format is
 `id` when the initial value is a list of primitives, `object` otherwise.

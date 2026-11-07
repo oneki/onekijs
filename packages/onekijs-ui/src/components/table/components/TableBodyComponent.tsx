@@ -98,6 +98,7 @@ const TableBodyComponent: React.FC<TableBodyProps> = ({ className, tableRef, con
       ItemLoadingComponent={LoadingRowComponent as unknown as React.FC}
       items={items}
       onItemSelect={onRowClick}
+      onItemUnselect={onRowClick}
       onItemHighlight={onRowEnter}
       onItemUnhighlight={onRowLeave}
       parentRef={parentRef || tableRef}
