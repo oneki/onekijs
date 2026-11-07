@@ -54,7 +54,8 @@ export interface FetchOptions<R = any> extends Omit<RequestInit, 'method' | 'url
   /**
    * The credentials added to the `Authorization` header: `{ token: { access_token } }` or `{ token: '...' }`
    * for `Bearer <token>`, `{ basic: { user, password } }` for `Basic <base64>`.
-   * The `useSecure*` hooks set it with the token of the logged-in user.
+   * The `useSecure*` hooks set it with the current token of the logged-in user (a token loaded or refreshed after the
+   * first render is sent by the next request).
    */
   auth?: AnonymousObject<any>;
   //headers?: AnonymousObject<string>;

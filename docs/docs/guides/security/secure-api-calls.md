@@ -57,23 +57,9 @@ guide](../data-fetching/requests.md)). They add an `Authorization` header built 
 | A string | `Authorization: Bearer <token>` |
 | No token (session cookie, IDP that doesn't keep the token) | No header. |
 
-The token is read when the component is mounted. If it can change while the component stays mounted (a refresh, a
-login in a modal...), the request keeps the token it read first. Pass the current authentication in the options of
-the call to use the latest token:
-
-```tsx title="src/components/SaveButton.tsx"
-import { useAuth, useSecurePost } from 'onekijs';
-
-export default function SaveButton({ data }: { data: object }) {
-  const auth = useAuth();
-  const [save, loading] = useSecurePost('/api/documents');
-  return (
-    <button disabled={loading} onClick={() => save(data, { auth })}>
-      Save
-    </button>
-  );
-}
-```
+Every request sends the current token: a token loaded or refreshed while the component stays mounted (a refresh, a
+login in a modal...) is used by the next request of the hook (a `refresh()` or a polling of `useSecureGet`, a call of
+the function returned by `useSecurePost`...). A new token doesn't send the request again.
 
 ## Sessions with a cookie
 

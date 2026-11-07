@@ -175,7 +175,7 @@ export default function Example() {
 <!-- props:start FetchOptions -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `auth` | `AnonymousObject<any>` |  | The credentials added to the `Authorization` header: `{ token: { access_token } }` or `{ token: '...' }` for `Bearer <token>`, `{ basic: { user, password } }` for `Basic <base64>`. The `useSecure*` hooks set it with the token of the logged-in user. |
+| `auth` | `AnonymousObject<any>` |  | The credentials added to the `Authorization` header: `{ token: { access_token } }` or `{ token: '...' }` for `Bearer <token>`, `{ basic: { user, password } }` for `Basic <base64>`. The `useSecure*` hooks set it with the current token of the logged-in user (a token loaded or refreshed after the first render is sent by the next request). |
 | `delayLoading` | `number` | `0` | Number of milliseconds to wait before setting the `loading` flag to `true`. A fast response never shows a loading indicator. |
 | `fetcher` | `Fetcher<R>` |  | Replaces the function that sends the request (`asyncHttp` by default). It receives the URL, the method, the body and these options and returns the parsed response. |
 | `onFetchError` | `ErrorCallback` |  | Called with the error when the request fails. Without this callback, the error is thrown. |

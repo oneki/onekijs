@@ -159,9 +159,9 @@ const [post] = usePost('/api/users', {
 ```
 
 :::caution Options are read once
-Like all the data fetching hooks, these hooks read their options at the first render. A callback that uses a state
-variable sees the value of the first render. Use a state setter (`setX((previous) => ...)`), a ref, or pass the
-value in the body.
+Like all the data fetching hooks, these hooks read their options at the first render (except `auth`, always the
+current one: the secure hooks send the current token). A callback that uses a state variable sees the value of the
+first render. Use a state setter (`setX((previous) => ...)`), a ref, or pass the value in the body.
 :::
 
 ## Wait for the result
@@ -194,7 +194,7 @@ the logged-in user (see [Requests](./requests.md#authentication)).
 <!-- props:start AppFetchOptions -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `auth` | `AnonymousObject<any>` |  | The credentials added to the `Authorization` header: `{ token: { access_token } }` or `{ token: '...' }` for `Bearer <token>`, `{ basic: { user, password } }` for `Basic <base64>`. The `useSecure*` hooks set it with the token of the logged-in user. |
+| `auth` | `AnonymousObject<any>` |  | The credentials added to the `Authorization` header: `{ token: { access_token } }` or `{ token: '...' }` for `Bearer <token>`, `{ basic: { user, password } }` for `Basic <base64>`. The `useSecure*` hooks set it with the current token of the logged-in user (a token loaded or refreshed after the first render is sent by the next request). |
 | `delayLoading` | `number` | `0` | Number of milliseconds to wait before setting the `loading` flag to `true`. A fast response never shows a loading indicator. |
 | `fetcher` | `Fetcher<R>` |  | Replaces the function that sends the request (`asyncHttp` by default). It receives the URL, the method, the body and these options and returns the parsed response. |
 | `identity` | `string` | `'default'` | The identity whose token is sent by the `useSecure*` hooks, for an application with several identity providers. |

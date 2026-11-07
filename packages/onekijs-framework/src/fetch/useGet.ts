@@ -11,7 +11,7 @@ import { useFetchOptions } from './useFetchOptions';
  * No request is sent while `url` is `undefined`, `null` or empty.
  *
  * @param url - the URL to fetch (relative to the page, `settings.server.baseUrl` is not applied)
- * @param options - read once, at the first render
+ * @param options - read once, at the first render (except `auth`, see `UseGetOptions`)
  * @returns `[data, loading, refresh]`: the parsed response (or `defaultValue`), `true` while the request is in
  * progress, and a function that sends the request again
  */

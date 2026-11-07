@@ -207,7 +207,8 @@ export default function Example() {
 
 The options of `useGet` (headers, callbacks, `pollingMs`, ...) are read at the first render of the component and
 never again. A change of an option, or of a variable used in a callback, is not seen by the hook. Only the URL is
-watched: put everything that changes in the URL.
+watched: put everything that changes in the URL. The exception is `auth`: the next request (a `refresh()`, a polling)
+sends its current value, so `useSecureGet` sends a token loaded or refreshed after the first render.
 
 ```tsx
 // ✗ the second value of `role` is never sent
@@ -254,7 +255,7 @@ function useSecureGet<T = any>(url: string, options?: UseGetOptions<T>): [T, boo
 <!-- props:start UseGetOptions -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `auth` | `AnonymousObject<any>` |  | The credentials added to the `Authorization` header: `{ token: { access_token } }` or `{ token: '...' }` for `Bearer <token>`, `{ basic: { user, password } }` for `Basic <base64>`. The `useSecure*` hooks set it with the token of the logged-in user. |
+| `auth` | `AnonymousObject<any>` |  | The credentials added to the `Authorization` header: `{ token: { access_token } }` or `{ token: '...' }` for `Bearer <token>`, `{ basic: { user, password } }` for `Basic <base64>`. The `useSecure*` hooks set it with the current token of the logged-in user (a token loaded or refreshed after the first render is sent by the next request). |
 | `defaultValue` | `T` |  | The value returned by the hook until the first response is received. |
 | `delayLoading` | `number` | `0` | Number of milliseconds to wait before setting the `loading` flag to `true`. A fast response never shows a loading indicator. |
 | `fetcher` | `Fetcher<R>` |  | Replaces the function that sends the request (`asyncHttp` by default). It receives the URL, the method, the body and these options and returns the parsed response. |

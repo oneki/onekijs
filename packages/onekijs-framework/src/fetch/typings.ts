@@ -3,7 +3,8 @@ import { FetchMethod, FetchOptions } from '../types/fetch';
 
 /**
  * Options of the data fetching hooks (`useGet`, `usePost`, `usePut`, `usePatch`, `useDelete` and their
- * `useSecure*` versions). They are read once, at the first render of the component.
+ * `useSecure*` versions). They are read once, at the first render of the component, except `auth`: each request
+ * sends its current value (the current token for the `useSecure*` hooks).
  */
 export interface AppFetchOptions<T = any> extends Omit<FetchOptions<T>, 'onFetchError' | 'onFetchSuccess'> {
   /**
@@ -41,7 +42,8 @@ export interface AppExtraFetchOptions<T = any> extends AppFetchOptions<T> {
 }
 
 /**
- * Options of `useGet` and `useSecureGet`. They are read once, at the first render of the component.
+ * Options of `useGet` and `useSecureGet`. They are read once, at the first render of the component, except `auth`:
+ * each request sends its current value (the current token for `useSecureGet`).
  */
 export interface UseGetOptions<T = any> extends Omit<AppFetchOptions<T>, 'onSuccess'> {
   /**
