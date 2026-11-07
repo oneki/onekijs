@@ -1,5 +1,5 @@
 import React from 'react';
-import { DatePickerType, TimePickerProps } from '../typings';
+import { DatePickerType, TimeRangePickerProps } from '../typings';
 import PickerComponent from './PickerComponent';
 
 const type: DatePickerType = {
@@ -8,7 +8,7 @@ const type: DatePickerType = {
   range: true,
 };
 
-const TimeRangePickerComponent: React.FC<TimePickerProps> = (props) => {
+const TimeRangePickerComponent: React.FC<TimeRangePickerProps> = (props) => {
   return <PickerComponent {...props} type={type} />;
 };
 

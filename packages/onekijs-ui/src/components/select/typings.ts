@@ -80,6 +80,13 @@ export type FormSelectProps<T = any, I extends SelectItem<T> = SelectItem<T>> = 
     FieldComponent?: React.FC<SelectProps<T, I>>;
   };
 
+export type FormTreeSelectProps<T = any, I extends TreeSelectItem<T> = TreeSelectItem<T>> = TreeSelectProps<T, I> &
+  FormFieldProps<T> &
+  FieldLayoutProps & {
+    defaultValue?: T | T[] | null;
+    FieldComponent?: React.FC<TreeSelectProps<T, I>>;
+  };
+
 export type SelectController<
   T = any,
   I extends SelectItem<T> = SelectItem<T>,

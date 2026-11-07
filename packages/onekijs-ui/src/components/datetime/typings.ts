@@ -168,6 +168,50 @@ export type FormDateTimePickerProps<T> = FormDatePickerProps<T> & DisplayTime;
 
 export type FormDateTimeRangePickerProps<T> = FormDateRangePickerProps<T> & DisplayTime;
 
+export type FormTimePickerProps = TimePickerProps &
+  FormFieldProps &
+  FieldLayoutProps & {
+    /**
+     * The default value of the field if no specific value has been specified (a string formatted as `HH:mm:ss`)
+     * A value can be passed to field
+     *   * either manually by the user filling the form
+     *   * via the setValue of the form controller (if the field is inside a <Form> component)
+     *   * via an initial value transmitted to the form
+     *
+     * @remarks #important#
+     */
+    defaultValue?: string | null;
+    /**
+     * There are three components used to display the value of an FormInput in the summary step
+     *   * Displayer: display (label + value)
+     *   * FieldDisplayer: extract the value from the field and display it
+     *   * ValueDisplayer: customize how the value is displayed
+     */
+    FieldDisplayer?: React.FC<FieldDisplayerProps>;
+  };
+
+export type FormTimeRangePickerProps = TimeRangePickerProps &
+  FormFieldProps &
+  FieldLayoutProps & {
+    /**
+     * The default value of the field if no specific value has been specified (a string formatted as `HH:mm:ss to HH:mm:ss`)
+     * A value can be passed to field
+     *   * either manually by the user filling the form
+     *   * via the setValue of the form controller (if the field is inside a <Form> component)
+     *   * via an initial value transmitted to the form
+     *
+     * @remarks #important#
+     */
+    defaultValue?: string | null;
+    /**
+     * There are three components used to display the value of an FormInput in the summary step
+     *   * Displayer: display (label + value)
+     *   * FieldDisplayer: extract the value from the field and display it
+     *   * ValueDisplayer: customize how the value is displayed
+     */
+    FieldDisplayer?: React.FC<FieldDisplayerProps>;
+  };
+
 export type PickerComponentProps = BasePickerProps &
   DisplayTime & {
     closeOnQuickSelect?: boolean;
@@ -200,6 +244,11 @@ export type TimePickerProps = BasePickerProps &
     onChange?: (value: string | null) => void;
     value?: string | null;
   };
+
+/**
+ * The value of a TimeRangePicker is a string formatted as `HH:mm:ss to HH:mm:ss`
+ */
+export type TimeRangePickerProps = TimePickerProps;
 
 export type TimeRangeComponentProps = Required<DisplayTime> & {
   edge: 'from' | 'to';
