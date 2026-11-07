@@ -50,7 +50,8 @@ too: `throw new HTTPError(403, 'Forbidden')`.
 ## onError in the hooks
 
 The hooks (`useGet`, `usePost`, ...) never throw in your component: pass an `onError` callback. It receives the error
-and the application context. Instead of a function, `onError` can be a route to navigate to.
+and the application context. For an error status, the error is the `HTTPError` itself: `code` is the HTTP status and
+`payload` the JSON body of the response. Instead of a function, `onError` can be a route to navigate to.
 
 ```tsx title="src/pages/order.tsx"
 import { useGet, useNotificationService, usePost } from 'onekijs';
@@ -59,7 +60,8 @@ export default function OrderPage() {
   const notificationService = useNotificationService();
   // display the error as a notification
   const [user] = useGet('/api/users/1', {
-    onError: (error) => notificationService.error(error.message),
+    onError: (error) =>
+      notificationService.error(error.code === 404 ? 'This user does not exist' : error.message),
   });
   // navigate to the /error page
   const [post] = usePost('/api/orders', { onError: '/error' });
@@ -67,13 +69,6 @@ export default function OrderPage() {
   return <button onClick={() => post({ user: user?.id })}>Order</button>;
 }
 ```
-
-:::caution
-In the current version, the error given to the `onError` callback of the hooks is a copy that keeps the `message`
-only: its `code` is the name of the error (`'Error'`), not the HTTP status, and its `payload` does not contain the body
-of the response. If you need the status, send the request with an [async helper](./async-helpers.md) in a
-`try / catch`.
-:::
 
 ## Without onError
 

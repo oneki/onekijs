@@ -67,9 +67,9 @@ change (a state, a prop) from a ref or from the global state, not from the closu
 :::
 
 :::note
-The error given to `onError` by the data fetching hooks keeps the `message` of the error, but not the HTTP status:
-its `code` is `'Error'` and its `payload` contains the stack. To read the status, let the promise reject and catch it
-(see below), or call the API from a saga (`asyncGet` throws an `HTTPError` with the status in `code`).
+For an error status, the error given to `onError` by the data fetching hooks is the `HTTPError` of the request: its
+`code` is the HTTP status and its `payload` the JSON body of the response. Another error (the network is down, for
+example) is converted with [`DefaultBasicError.of`](./errors.md#throw-your-own-errors).
 :::
 
 ## Without onError

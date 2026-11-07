@@ -267,7 +267,8 @@ the page should use it. The URL format is the one of the router of the applicati
 
 ## Errors
 
-When a request fails, `collection.status` is `error` and `onFetchError` is called with the error. Without
+When a request fails, `collection.status` is `error` and `onFetchError` is called with the error (for an error status,
+the `HTTPError` of the request: the status in `code`, the JSON body in `payload`). Without
 `onFetchError`, the error is thrown (and reported as an error notification by `<App>`).
 
 ```tsx live height=150

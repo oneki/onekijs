@@ -129,7 +129,7 @@ They are merged with the options of the hook, for this request only.
 | Option | Called with | When |
 | ------ | ----------- | ---- |
 | `onSuccess` | the parsed response | the server answers with a 2xx status |
-| `onError` | the error (`message`, `code`, `payload`) | the request fails or the server answers with another status |
+| `onError` | the error (`message`, `code`, `payload`): for an error status, an `HTTPError` with the status in `code` and the JSON body in `payload` | the request fails or the server answers with another status |
 
 Instead of a function, a callback can be a route: the application navigates to it.
 

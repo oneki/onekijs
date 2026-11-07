@@ -22,8 +22,9 @@ callback, a `catch` in a saga, the error notifications) treats them the same way
 
 ## HTTPError
 
-`asyncGet`, `asyncPost`, ... (and the hooks `usePost`, `usePut`, `usePatch` when the error is not handled by `onError`)
-throw an `HTTPError` when the server answers with a status that is not 2xx:
+`asyncGet`, `asyncPost`, ... throw an `HTTPError` when the server answers with a status that is not 2xx. The data
+fetching hooks give it to their `onError` callback (without `onError`, the promise returned by `usePost`, `usePut` and
+`usePatch` is rejected with it):
 
 - `code`: the HTTP status (`404`, `500`, ...);
 - `message`: the `message` property of the JSON body, or the text of the body if it is not JSON;
@@ -120,7 +121,8 @@ export default function AddToCartButton({ product }: { product: { id: number; st
 
 | Value | Result |
 | ----- | ------ |
-| An `Error` (including an `HTTPError`) | `message` of the error, `code` = the `name` of the error (`'Error'`), `payload` = `{ stack }` |
+| A `DefaultBasicError` (including an `HTTPError`) | The error itself, with its `code` and its `payload` |
+| Another `Error` | `message` of the error, `code` = the `name` of the error (`'Error'`, `'TypeError'`...), `payload` = `{ stack }` |
 | A plain object `{ message, code, payload }` | A `DefaultBasicError` with these values |
 | Anything else | `message` = `'Unexpected exception'`, `code` = `'unexpected'`, `payload` = `{ original: value }` |
 
