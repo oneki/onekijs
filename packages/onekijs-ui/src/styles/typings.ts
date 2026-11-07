@@ -410,6 +410,36 @@ export type Theme = {
     color: ColorPropertyTheme | Property.BackgroundColor;
   };
 
+  slider: {
+    width: SizePropertyTheme | Property.Width<TLength>;
+    trackColor: ColorPropertyTheme | Property.BackgroundColor;
+    fillColor: ColorPropertyTheme | Property.BackgroundColor;
+    thumbColor: ColorPropertyTheme | Property.BackgroundColor;
+    thumbBorderColor: ColorPropertyTheme | Property.BorderColor;
+    thumbBorderWidth: number | Property.BorderWidth<TLength>;
+    thumbShadow: ShadowPropertyTheme | Property.BoxShadow;
+    trackRadius: RadiusPropertyTheme | string;
+    focusColor: ColorPropertyTheme | Property.OutlineColor;
+    disabledFillColor: ColorPropertyTheme | Property.BackgroundColor;
+    disabledThumbColor: ColorPropertyTheme | Property.BackgroundColor;
+    xsTrackHeight: SizePropertyTheme | Property.Height<TLength>;
+    xsThumbSize: SizePropertyTheme | Property.Width<TLength>;
+    smTrackHeight: SizePropertyTheme | Property.Height<TLength>;
+    smThumbSize: SizePropertyTheme | Property.Width<TLength>;
+    mdTrackHeight: SizePropertyTheme | Property.Height<TLength>;
+    mdThumbSize: SizePropertyTheme | Property.Width<TLength>;
+    lgTrackHeight: SizePropertyTheme | Property.Height<TLength>;
+    lgThumbSize: SizePropertyTheme | Property.Width<TLength>;
+    xlTrackHeight: SizePropertyTheme | Property.Height<TLength>;
+    xlThumbSize: SizePropertyTheme | Property.Width<TLength>;
+    valueColor: ColorPropertyTheme | Property.Color;
+    valueFontSize: FontSizePropertyTheme | Property.FontSize<TLength>;
+    valueMarginLeft: SpacingPropertyTheme | Property.Margin<TLength>;
+    markColor: ColorPropertyTheme | Property.Color;
+    markActiveColor: ColorPropertyTheme | Property.Color;
+    markFontSize: FontSizePropertyTheme | Property.FontSize<TLength>;
+  };
+
   label: {
     fontWeight: FontWeightPropertyTheme | Property.FontWeight;
     fontCase: Property.TextTransform;

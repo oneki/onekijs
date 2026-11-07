@@ -296,8 +296,9 @@ export {
 } from './components/datetime/typings';
 export { default as Slider } from './components/slider';
 export { default as SliderComponent } from './components/slider/components/SliderComponent';
+export { default as FormSlider } from './components/slider/FormSlider';
 export { sliderStyle } from './components/slider/style';
-export { SliderProps } from './components/slider/typings';
+export { FormSliderProps, SliderMark, SliderProps } from './components/slider/typings';
 export { default as defaultCellSerializer } from './components/table/seralizers/defaultCellSerializer';
 export { filterListStyle, tableStyle } from './components/table/style';
 export {
