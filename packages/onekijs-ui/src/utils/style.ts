@@ -121,26 +121,28 @@ export const toCss = <T>(
         ${(props) => `@media (min-width: ${props.theme.breakpoints[media as BreakpointKeys]}) {`}
       `);
     }
-    Object.keys(responsives[media]).forEach((pseudo) => {
-      pseudo = toKebabCase(pseudo);
+    Object.keys(responsives[media]).forEach((variant) => {
+      // the value is stored under the camelCase name of the variant (focusWithin), the selector uses its CSS name
+      // (focus-within)
+      const pseudo = toKebabCase(variant);
       if (isPseudoClass(pseudo)) {
         result = result.concat(css`
-          &: ${pseudo} {
+          &:${pseudo} {
             ${property === null ? '' : property + ': '}${(props) =>
-              formatValue(responsives[media][pseudo], props.theme, formatter)};
+              formatValue(responsives[media][variant], props.theme, formatter)};
           }
         `);
       } else if (isPseudoElement(pseudo)) {
         result = result.concat(css`
           &::${pseudo} {
             ${property === null ? '' : property + ': '}${(props) =>
-              formatValue(responsives[media][pseudo], props.theme, formatter)};
+              formatValue(responsives[media][variant], props.theme, formatter)};
           }
         `);
       } else if (pseudo === 'all') {
         result = result.concat(css`
           ${property === null ? '' : property + ': '}${(props) =>
-            formatValue(responsives[media][pseudo], props.theme, formatter)};
+            formatValue(responsives[media][variant], props.theme, formatter)};
         `);
       }
     });

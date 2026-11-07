@@ -65,19 +65,14 @@ The keys of the variants object are:
 
 | Key | CSS | Example |
 | --- | --- | ------- |
-| A pseudo-class | `&:<pseudo-class>` | `hover`, `focus`, `active`, `disabled`, `checked`, `visited`, `enabled`, `invalid`, `valid`, `required`, `optional`, `empty`, `target`, `indeterminate` |
-| A pseudo-element | `&::<pseudo-element>` | `before`, `after`, `placeholder`, `selection`, `marker`, `backdrop` |
+| A pseudo-class, in camelCase | `&:<pseudo-class>` | `hover`, `focus`, `active`, `disabled`, `checked`, `visited`, `enabled`, `invalid`, `valid`, `required`, `optional`, `empty`, `target`, `indeterminate`, `focusWithin`, `focusVisible`, `firstChild`, `lastChild`, `onlyChild`, `placeholderShown`, `readOnly`, ... |
+| A pseudo-element, in camelCase | `&::<pseudo-element>` | `before`, `after`, `placeholder`, `selection`, `marker`, `backdrop`, `firstLetter`, `firstLine` |
 | A breakpoint | `@media (min-width: <theme.breakpoints.x>)` | `sm`, `md`, `lg`, `xl` |
-| A breakpoint + a pseudo-class or element | both | `smHover`, `mdFocus`, `lgBefore` |
+| A breakpoint + a pseudo-class or element | both | `smHover`, `mdFocus`, `mdFocusWithin`, `lgBefore` |
 
 The breakpoints are the minimal widths of `theme.breakpoints`: `sm` (768px), `md` (992px), `lg` (1200px) and `xl`
 (1850px) by default. `xs` is not a variant. Keys that are not a pseudo-class, a pseudo-element or a breakpoint are
 ignored.
-
-:::caution Pseudo-classes with a dash
-The pseudo-classes with a dash in their name (`focusWithin`, `firstChild`, `lastChild`, `focusVisible`, ...)
-currently generate an empty rule. Write them with plain CSS: `&:focus-within { ${borderColor('primary')} }`.
-:::
 
 The first argument is always written: it is the value without variant.
 
@@ -90,13 +85,10 @@ const Tile = styled.div`
   ${color('darker', { hover: 'primary' })}
   ${borderWidth(1)}
   ${borderStyle('solid')}
-  ${borderColor('light', { hover: 'primary' })}
+  ${borderColor('light', { hover: 'primary', focusWithin: 'success' })}
   ${borderRadius('sm')}
   ${padding('sm', { md: 'xl' })}
   ${cursor('pointer')}
-  &:focus-within {
-    ${borderColor('success')}
-  }
 `;
 
 export default function Example() {
