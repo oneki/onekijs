@@ -447,13 +447,15 @@ export default class AuthService extends DefaultGlobalService {
       if (!nextToken) {
         throw new DefaultBasicError('Cannot refresh token');
       }
-      // add to the result the refresh token (when refreshing a token,
-      // the result don't have the refresh token)
-      nextToken.refresh_token = token.refresh_token;
+      // RFC 6749 §6: the server may issue a new refresh token (refresh token rotation), which replaces the
+      // current one. Keep the current refresh token only if the response doesn't contain one.
+      if (!nextToken.refresh_token) {
+        nextToken.refresh_token = token.refresh_token;
+      }
 
-      // add a expires_at property to the token for convenience
+      // add a expires_at property to the token for convenience (from the lifetime of the new access token)
       if (nextToken.expires_in && !nextToken.expires_at) {
-        nextToken.expires_at = Date.now() + parseInt(token.expires_in) * 1000;
+        nextToken.expires_at = Date.now() + parseInt(nextToken.expires_in) * 1000;
       }
       return yield this.saveToken(nextToken, idp);
     } catch (e) {

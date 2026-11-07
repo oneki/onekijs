@@ -65,8 +65,11 @@ With a `clientSecret` and `clientAuth: 'basic'` (the default), the secret is sen
 first (`client_secret_basic`, [RFC 6749 §2.3.1](https://www.rfc-editor.org/rfc/rfc6749#section-2.3.1)). The login
 callback authenticates the same way when it exchanges the authorization code for a token.
 
-The new token keeps the current refresh token and replaces the old one. If the token endpoint answers with a `4xx` status (the
-refresh token expired or was revoked), the token and the security context are cleared: the user must log in again.
+The response replaces the current token, and its `expires_in` gives the new `expires_at`. If the response contains a
+new refresh token (refresh token rotation, [RFC 6749 §6](https://www.rfc-editor.org/rfc/rfc6749#section-6)), it
+replaces the current one; otherwise the current refresh token is kept. If the token endpoint answers with a `4xx`
+status (the refresh token expired or was revoked), the token and the security context are cleared: the user must log
+in again.
 
 With a `_server` type that keeps the token (`persist` is set), the `tokenEndpoint` is your server: it must also accept
 `grant_type=refresh_token` and forward it to the provider with the client secret. A `tokenEndpoint` function is called with the grant type `'refreshToken'` to
