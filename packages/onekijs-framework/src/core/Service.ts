@@ -1,5 +1,5 @@
 import { produce } from 'immer';
-import { apply, take } from 'redux-saga/effects';
+import { apply, debounce, take, throttle } from 'redux-saga/effects';
 import { AnyFunction } from '../types/core';
 import {
   Service,
@@ -190,16 +190,16 @@ export default class DefaultService<S extends State = AnyState> implements Servi
       }
     };
 
-    if (effect && effect !== take) {
-      if (delay) {
-        this[sagas][actionType] = function* () {
-          yield effect(delay, actionType, wrapper);
-        };
-      } else {
-        this[sagas][actionType] = function* () {
-          yield effect(actionType, wrapper);
-        };
-      }
+    if (effect === debounce || effect === throttle) {
+      // no delay (or a key of the state / settings that is not defined): the default delay
+      const ms = typeof delay === 'number' ? delay : defaultDelay;
+      this[sagas][actionType] = function* () {
+        yield effect(ms, actionType, wrapper);
+      };
+    } else if (effect && effect !== take) {
+      this[sagas][actionType] = function* () {
+        yield effect(actionType, wrapper);
+      };
     } else {
       this[sagas][actionType] = function* () {
         while (true) {

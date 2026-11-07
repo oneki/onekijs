@@ -32,19 +32,15 @@ The parameter of `@saga` says what happens when the saga is called while a previ
 | `SagaEffect.Debounce` | The saga runs once the calls stop for `delay` ms, with the arguments of the last call. | Search as you type. |
 | `SagaEffect.Throttle` | The saga runs at most once every `delay` ms. | Save a draft, track the scroll. |
 
-`Debounce` and `Throttle` take a delay as second parameter:
+`Debounce` and `Throttle` take a delay in milliseconds as second parameter (200 ms without it):
 
 ```ts
 @saga(SagaEffect.Debounce, 300)
 *search(text: string) { ... }
 ```
 
-:::caution
-Always give a delay to `Debounce` and `Throttle`: without it, the saga is not started correctly.
-:::
-
 The delay can also be read from the settings or from the initial state of the service, with a string that starts with
-`settings.` or `state.`. The third parameter is the delay used when the key is not defined:
+`settings.` or `state.`. The third parameter is the delay used when the key is not defined (200 ms by default):
 
 ```ts
 // the setting search.debounceMs, or 200 ms if it is not defined

@@ -113,7 +113,7 @@ const effects: AnonymousObject = {
   [SagaEffect.Latest]: takeLatest,
   [SagaEffect.Serial]: take,
 };
-export function saga(type?: SagaEffect, delay?: number | string, defaultDelay = 0) {
+export function saga(type?: SagaEffect, delay?: number | string, defaultDelay = 200) {
   // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   return function (target: any, propertyKey: string) {
     target[propertyKey].saga = {
