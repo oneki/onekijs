@@ -32,7 +32,10 @@ export default function ProductsPage() {
 | `back()`, `forward()` | Moves in the history. |
 | `location` | The current location: `pathname`, `query`, `hash`, `href`... |
 
-The options of `push` and `replace` (`state`, `locale`, `shallow`) are not supported by the App Router and are ignored.
+When the locales are in the path (see [Internationalization with Next.js](../i18n/nextjs.md)), `push` and `replace` keep
+the prefix of the current locale: `router.push('/cart')` goes to `/fr/cart` on a French page. They accept the options of
+the Vite version: `state` (serialized in the URL, read with `useLocation().state`) and `locale` (the locale of the target
+page). `shallow` is not supported by the App Router and is ignored.
 The `useRouter` of `next/navigation` works too: use the one you prefer.
 
 ## Links

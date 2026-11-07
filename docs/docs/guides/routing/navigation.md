@@ -75,7 +75,7 @@ export default function NavigationExample() {
 
 This preview has an in-memory router: the URL of the page does not change, but the hooks behave as in an application.
 
-With `onekijs`, `push` and `replace` accept options (`onekijs-next` ignores them):
+`push` and `replace` accept options:
 
 | Option | Description |
 | ------ | ----------- |
@@ -149,7 +149,7 @@ The object returned by `useRouter()`:
 
 | Member | Description |
 | ------ | ----------- |
-| `push(url, options?)` | Navigates to `url` (a string or a location). Options (`onekijs` only): `state`, `locale`. |
+| `push(url, options?)` | Navigates to `url` (a string or a location). Options: `state`, `locale`. |
 | `replace(url, options?)` | Same as `push`, but replaces the current entry of the history. |
 | `back(delta = 1)`, `forward(delta = 1)` | Moves in the history of the browser. |
 | `location`, `pathname`, `query`, `hash`, `state`, `href` | The current location and its parts. |

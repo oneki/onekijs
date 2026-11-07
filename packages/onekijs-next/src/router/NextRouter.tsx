@@ -4,6 +4,7 @@ import {
   Location,
   LocationChangeCallback,
   RouterPushOptions,
+  toI18nLocation,
   toLocation,
   toRouteUrl,
   toUrl,
@@ -128,20 +129,24 @@ export default class NextRouter extends BaseRouter {
   }
 
   private goto(type: 'push' | 'replace', urlOrLocation: string | Location, options: RouterPushOptions): void {
-    let nextLocation: Location;
-    if (typeof urlOrLocation === 'string') {
-      nextLocation = toLocation(urlOrLocation, this.settings);
-    } else {
-      nextLocation = urlOrLocation;
+    // the locations of the history are frozen: work on a copy
+    const nextLocation = toI18nLocation(
+      typeof urlOrLocation === 'string' ? urlOrLocation : { ...urlOrLocation, query: { ...urlOrLocation.query } },
+      this.settings,
+      this.i18n,
+      options.locale,
+    );
+    if (options.state) {
+      nextLocation.state = options.state;
     }
-    //const nextLocation = toLocation(urlOrLocation, this.settings);
     // check if hostname is different.
     // If it's the case, use window.location and not next router
     if (nextLocation && this.location && nextLocation.baseurl !== this.location.baseurl) {
       const nextUrl = toUrl(nextLocation);
       type === 'push' ? window.location.assign(nextUrl) : window.location.replace(nextUrl);
     } else if (this.nativeRouter) {
-      const nextUrl = toRouteUrl(nextLocation);
+      // Next.js adds its basePath itself: keep the prefix of the locale but not the context path
+      const nextUrl = `${nextLocation.pathlocale || ''}${toRouteUrl(nextLocation)}`;
       type === 'push' ? this.nativeRouter.push(nextUrl) : this.nativeRouter.replace(nextUrl);
     }
   }

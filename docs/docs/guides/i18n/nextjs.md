@@ -30,12 +30,17 @@ src/
 
 ## Settings
 
+Declare the locales with the path strategy: the path of each locale is the value of the `[locale]` segment.
+
 ```ts title="src/settings.ts"
 import type { AppSettings } from 'onekijs-next';
 
 const settings: AppSettings = {
   i18n: {
-    locales: ['en', 'fr'],
+    locales: [
+      { locale: 'en', path: '/en' },
+      { locale: 'fr', path: '/fr' },
+    ],
     defaultLocale: 'en',
     url: '/locales', // public/locales/<locale>/<namespace>.json
   },
@@ -44,14 +49,13 @@ const settings: AppSettings = {
 export default settings;
 ```
 
-Declare the locales as strings. The locale comes from the `[locale]` segment, not from Oneki.js: the routing of Next.js
-already handles the prefix.
+The routing of Next.js handles the `[locale]` segment. Oneki.js reads the prefix of the locale from the URL and keeps it
+when it navigates: `router.push('/cart')` goes to `/fr/cart` when the current locale is `fr`, and so do the
+redirections of `secure()` and of the login.
 
-:::caution
-Don't use the path strategy (`{ locale: 'fr', path: '/fr' }`) with `onekijs-next`: in the current version, the Next.js
-router of Oneki.js removes the prefix of the locale from the URLs it navigates to (`router.push`, the redirections of
-`secure()` and of the login), which leads to pages that don't exist.
-:::
+Locales given as strings (`locales: ['en', 'fr']`) work too, but Oneki.js then doesn't know that the locale is in the
+URL: it doesn't add the prefix, and `changeLocale` doesn't change the URL. Build all the URLs with the current locale
+yourself.
 
 ## The provider
 
@@ -156,22 +160,20 @@ export default function ProductsPage() {
 
 ## Links and locale switcher
 
-Oneki.js doesn't add the locale to the URLs with Next.js: build them with the current locale. To change the locale,
-link to the same page in the other locale.
+`Link` of `onekijs-next` (and `next/link`) uses its `href` as is: build it with the current locale. To change the
+locale, call `changeLocale` of the `I18nService`: it navigates to the same page with the prefix of the new locale
+(`/en/cart` → `/fr/cart`).
 
 ```tsx title="src/components/Navbar.tsx"
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useTranslation } from 'onekijs-next';
+import { Link, useI18nService, useTranslation } from 'onekijs-next';
 
 const locales = ['en', 'fr'];
 
 export default function Navbar() {
   const [T, , locale] = useTranslation();
-  const pathname = usePathname(); // /fr/cart
-  const segments = pathname.split('/').slice(2); // ['cart']
+  const i18nService = useI18nService();
 
   return (
     <nav>
@@ -182,50 +184,20 @@ export default function Navbar() {
         <T>Cart</T>
       </Link>
       {locales.map((l) => (
-        <Link key={l} href={`/${[l, ...segments].join('/')}`} aria-current={l === locale ? 'true' : undefined}>
+        <button key={l} onClick={() => i18nService.changeLocale(l)} aria-current={l === locale ? 'true' : undefined}>
           {l}
-        </Link>
+        </button>
       ))}
     </nav>
   );
 }
 ```
 
-With `initialLocale`, `changeLocale` of the `I18nService` has no effect: the locale is the one of the URL.
+`router.push(url, { locale: 'fr' })` also navigates to `url` in another locale.
 
 The routes of the settings (`routes.login`, `routes.home`...) are used by `secure()` and by the login and logout pages.
-If these pages are under `[locale]`, compute the settings for the locale in the provider:
-
-```tsx title="src/app/providers.tsx"
-'use client';
-
-import { App } from 'onekijs-next';
-import { useMemo } from 'react';
-import settings from '../settings';
-
-export default function Providers({
-  children,
-  initialLocale,
-}: Readonly<{ children: React.ReactNode; initialLocale: string }>) {
-  const localeSettings = useMemo(
-    () => ({
-      ...settings,
-      routes: {
-        login: `/${initialLocale}/login`,
-        logout: `/${initialLocale}/logout`,
-        logoutCallback: `/${initialLocale}/logout/callback`,
-        home: `/${initialLocale}`,
-      },
-    }),
-    [initialLocale],
-  );
-  return (
-    <App settings={localeSettings} initialLocale={initialLocale}>
-      {children}
-    </App>
-  );
-}
-```
+Declare them without the locale (`login: '/login'`): Oneki.js adds the prefix of the current locale (`/fr/login`), so
+the login and logout pages go under `[locale]`.
 
 ## Load the translations on the server
 
