@@ -272,4 +272,4 @@ by the controller).
 ## Related
 
 - [`Table`](../data-display/table.md): the table and the column factories.
-- The forms guide: `useFormController`, `Form`, validations.
+- The [forms guide](/docs/guides/forms/overview): `useFormController`, `Form`, [validations](/docs/guides/forms/validation).

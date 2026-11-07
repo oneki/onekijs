@@ -16,7 +16,7 @@ import { FormStep, Step, Wizard, WizardModal, WizardSummary, useWizardController
 
 ## Basic usage
 
-A wizard lives in a form of Oneki.js: create the form with `useFormController`, put the `Wizard` in the `<Form>` and
+A wizard lives in a [form of Oneki.js](/docs/guides/forms/overview): create the form with `useFormController`, put the `Wizard` in the `<Form>` and
 submit the form in `onDone`. Each `FormStep` groups the fields of a step.
 
 ```tsx live
@@ -529,5 +529,6 @@ of the modal. `doneLabel` is `'Submit'` by default.
 ## Related
 
 - [`Modal`](./modal.md): a dialog over the page.
-- `Tabs`: the same steps, without the order and the validation.
-- The forms guide: `useFormController`, validators and the `Form*` inputs.
+- [`Tabs`](../layout/tabs.md): the same steps, without the order and the validation.
+- The [forms guide](/docs/guides/forms/overview): `useFormController`, [validators](/docs/guides/forms/validation) and the
+  [`Form*` inputs](../../foundations/forms.md).

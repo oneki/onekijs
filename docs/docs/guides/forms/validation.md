@@ -189,7 +189,7 @@ and `clearWarning(field, name?)` remove a validation. An error set this way stay
 
 To validate a value with the server (an existing username, a valid voucher), watch the field, mark the validation as
 pending while the request is in progress, then set or clear the error. While a validation is pending, the form waits
-before submitting and the Oneki UI `SubmitButton` shows a loading state.
+before submitting and the Oneki UI [`SubmitButton`](/ui/components/button#submit-a-form) shows a loading state.
 
 ```tsx live height=300
 import { asyncGet, Form, useFormController, useFormWatcher } from 'onekijs';
@@ -292,3 +292,4 @@ export default function SignupPage() {
 - [Rules and watchers](./rules.md)
 - [Custom fields](./custom-field.md)
 - [API](./api.md#validators)
+- [Tutorial, step 6: Forms](../../tutorial/06-forms.md): a checkout form with validations.

@@ -153,7 +153,8 @@ export default function Example() {
 ## Customization
 
 `FormCard` renders a `Card` and accepts its props (`bordered`, `collapsable`, `animate`, `TitleComponent`, ...): its
-style comes from the theme tokens of the card (`theme.card`), described on the Card page. `FormBlock` renders a
+style comes from the theme tokens of the card (`theme.card`), described on the
+[Card page](../layout/card.md#customization). `FormBlock` renders a
 `<div>` with the class `o-form-block` and the `className` you give.
 
 ```tsx live
@@ -208,4 +209,4 @@ Both are initial states: change them later with the controller (`form.show`, `fo
 
 - [Input](./input.md), [Checkbox](./checkbox.md): the fields of the examples.
 - [Button](../feedback/button.md#submit-a-form): `SubmitButton`, to submit a form.
-- The Wizard page: a form in several steps, with a summary.
+- [Wizard](../navigation/wizard.md): a form in several steps, with a summary.

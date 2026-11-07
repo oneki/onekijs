@@ -248,3 +248,5 @@ The default settings, exported by `onekijs` and `onekijs-next`. See the [setting
 
 - [Settings reference](./settings-reference.md)
 - [The App component](./app.md)
+- Tutorial: the settings of a login in [step 7](../../tutorial/07-authentication.md#the-settings), the settings per
+  environment in [Build and deploy](../../tutorial/12-build-and-deploy.md#settings-per-environment).

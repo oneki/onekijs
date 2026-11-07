@@ -22,11 +22,11 @@ Get the code of this step:
 
 ## Concepts
 
-- **`<App>`** is the root component of an Oneki.js application. It starts the router, the global state, the services,
+- **[`<App>`](../guides/application/app.md)** is the root component of an Oneki.js application. It starts the router, the global state, the services,
   the translations, ... Every feature of the framework needs it.
-- **Routes**: Oneki.js includes [React Router](https://reactrouter.com) and exports its components (`Routes`, `Route`,
+- **[Routes](../guides/routing/routes.md)**: Oneki.js includes [React Router](https://reactrouter.com) and exports its components (`Routes`, `Route`,
   `Navigate`, `Outlet`, ...) and hooks (`useParams`, ...). You import them from `onekijs`.
-- **`Link`** navigates to another page without reloading the application. Its destination is the `href` prop.
+- **[`Link`](../guides/routing/navigation.md#links)** navigates to another page without reloading the application. Its destination is the `href` prop.
 
 ## Install Oneki.js
 
@@ -78,7 +78,7 @@ export default function AppRoutes() {
 }
 ```
 
-- The first `<Route>` has no `path`: it is a **layout route**. Its `element`, `AppLayout`, is displayed around all the
+- The first `<Route>` has no `path`: it is a **[layout route](../guides/routing/layouts.md)**. Its `element`, `AppLayout`, is displayed around all the
   pages declared inside it.
 - `index` is the route of `/`: it redirects to `/products`. `replace` replaces `/` in the history of the browser, so
   the back button doesn't come back to it.
@@ -201,7 +201,10 @@ The back button of the browser works as expected.
   around its pages, with `<Outlet />`.
 - `Link` (with `href`) navigates without reloading the page, `useParams` reads the dynamic segments of the URL.
 
-The **Routing** guide covers the routes, the navigation from the code and the layouts in depth.
+The **[Routing](../guides/routing/routes.md)** guide covers the routes, the
+[navigation from the code](../guides/routing/navigation.md#navigate-from-the-code) and the
+[layouts](../guides/routing/layouts.md) in depth. The [App component](../guides/application/app.md) guide describes
+`<App>`.
 
 ## Next step
 

@@ -22,7 +22,7 @@ Get the code of this step:
 
 ## Concepts
 
-- **`useGet(url, options)`** sends a GET request when the component is displayed, and again every time the URL
+- **[`useGet(url, options)`](../guides/data-fetching/use-get.md)** sends a GET request when the component is displayed, and again every time the URL
   changes. It returns `[data, loading, refresh]`: the response (`undefined` until it is received), `true` while the
   request is in progress, and a function to send the request again.
 - **A fake backend**: the tutorial has no server. [Mock Service Worker](https://mswjs.io) (MSW) intercepts the
@@ -248,7 +248,9 @@ the developer tools of your browser: the requests to `/api/products` are there, 
 - Display a loading indicator while `data` is `undefined` or `loading` is `true`.
 - Mock Service Worker simulates a REST API in the browser: the application sends real requests.
 
-The **Data fetching** guide describes `useGet`, `usePost`, `usePut`, `useDelete`, the caching and the polling.
+The **[Data fetching](../guides/data-fetching/overview.md)** guide describes [`useGet`](../guides/data-fetching/use-get.md),
+[`usePost`, `usePut`, `useDelete`](../guides/data-fetching/mutations.md), the [caching](../guides/data-fetching/caching.md)
+and the [polling](../guides/data-fetching/use-get.md#polling).
 
 ## Next step
 

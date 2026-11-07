@@ -48,7 +48,7 @@ column of a list without index (`phones.number`: called when the number of any p
 
 ## Show, hide, enable and disable
 
-Every field (and every container of Oneki UI, such as `FormCard` and `FormBlock`) has **metadata**: `visible`,
+Every field (and every container of Oneki UI, such as [`FormCard` and `FormBlock`](/ui/components/form-card)) has **metadata**: `visible`,
 `disabled`, `readOnly` and `editable`. Give the initial metadata as props (`visible={false}`, `disabled`) and change it
 with the controller:
 
@@ -151,4 +151,4 @@ values: read them with `form.getValue()`.
 
 - [Validation](./validation.md)
 - [Values and submit](./values.md)
-- The Collections guide: the operators of the conditions.
+- The Collections guide: [the operators of the conditions](../collections/query.md#filter).

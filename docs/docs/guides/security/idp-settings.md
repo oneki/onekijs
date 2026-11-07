@@ -144,7 +144,7 @@ These settings are not part of an IDP, but the authentication uses them:
 | `routes.login` | `/login` | The page where `secure()` sends a user who is not logged in. |
 | `routes.logout` | `/logout` | The default `logoutRoute` of the IDPs. |
 | `routes.logoutCallback` | `/logout/callback` | The default `logoutCallbackRoute` of the IDPs. |
-| `routes.home` | `/` | Where the user goes after a logout, or after a login when he came from no page. |
+| `routes.home` | `/` | Where the user goes after a logout, or after a login when they came from no page. |
 | `server.baseUrl` | | The prefix of the relative endpoints (except `tokenEndpoint` and `jwksEndpoint`). |
 
 ## Related

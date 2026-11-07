@@ -161,7 +161,8 @@ The data components of Oneki UI are collections: `useTableController`, `useListC
 `useSelectController` create a collection (with the same options as `useCollection`) that the `Table`, `List` and
 `Select` components display. Everything in this guide applies to them: `controller.addFilter(...)`,
 `controller.sortBy(...)`, `controller.load(...)`, ... The components of Oneki UI are documented in the Oneki UI part of
-this site.
+this site: [Table](/ui/components/table), [List](/ui/components/list), [Select](/ui/components/select) and the
+[Collections foundations page](/ui/foundations/collections).
 
 ## Related
 

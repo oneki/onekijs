@@ -96,7 +96,7 @@ pages, the content of the boundary is rendered in the browser.
 
 ## Oneki UI
 
-Use the theme entry point for Next.js, `onekijs-theme-clarity/next`, and give it to the `Theme` prop:
+To use [Oneki UI](/ui/introduction), use the theme entry point for Next.js, `onekijs-theme-clarity/next`, and give it to the `Theme` prop:
 
 ```tsx title="src/app/providers.tsx"
 'use client';

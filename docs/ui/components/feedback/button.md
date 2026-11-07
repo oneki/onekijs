@@ -1,6 +1,7 @@
 ---
 slug: /components/button
 title: Button
+sidebar_position: 1
 description: A button with a color, a pattern (solid, outline, flat), a size, an icon and a loading state.
 ---
 
@@ -129,7 +130,7 @@ export default function Example() {
 
 ## Submit a form
 
-`SubmitButton` is a button of type `submit` for the forms of Oneki.js. It follows the state of the form: it is
+`SubmitButton` is a button of type `submit` for the [forms of Oneki.js](/docs/guides/forms/values#submit-buttons). It follows the state of the form: it is
 disabled and red while a field is in error, and shows a spinner while the form is submitting or an asynchronous
 validation is pending. With `showErrors`, a tooltip explains why the form cannot be submitted.
 

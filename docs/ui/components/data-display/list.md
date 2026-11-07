@@ -228,7 +228,7 @@ Like the table, a list refreshes its items with `autoRefresh` (milliseconds) and
 ## Filtering and sorting
 
 The controller filters, sorts and searches the items, in the browser or through the API: `addFilterCriteria`,
-`addFilter`, `removeFilter`, `sortBy`, `search`, ... See the collections of Oneki.js for the full API.
+`addFilter`, `removeFilter`, `sortBy`, `search`, ... See the [collections of Oneki.js](/docs/guides/collections/api) for the full API.
 
 ```tsx live
 import { ChangeEvent, useState } from 'react';
@@ -325,4 +325,5 @@ export default function Example() {
 
 - [`Table`](table.md): the same data features, with columns.
 - [`Tree`](tree.md): hierarchical items.
-- `Select`: a dropdown built on the list.
+- [`Select`](../forms/select.md): a dropdown built on the list.
+- [Collections](../../foundations/collections.md): the data sources, the filters and the remote API.

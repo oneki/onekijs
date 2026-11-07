@@ -36,7 +36,7 @@ export default function Example() {
 | `useSecureGet`, `useSecurePost`, ... | Same hooks, with the token of the logged-in user. | [Requests](./requests.md#authentication) |
 | `asyncGet`, `asyncPost`, ..., `asyncHttp` | Send a request from a saga, a service or any async function. | [Async helpers](./async-helpers.md) |
 | `useCache` | Read data shared by several components, kept in the global state. | [Caching](./caching.md) |
-| `useCollection` | Lists that are filtered, sorted, searched or paged. | Collections guide |
+| `useCollection` | Lists that are filtered, sorted, searched or paged. | [Collections](../collections/overview.md) |
 
 All of them use the same request options (headers, query parameters, authentication, ...), described in
 [Requests](./requests.md), and report errors the same way, described in [Errors](./errors.md).
@@ -67,6 +67,7 @@ and `POST`, `PUT`, `PATCH` and `DELETE` work as on a real API.
 
 - [Fetching data](./use-get.md), [Sending data](./mutations.md), [Requests](./requests.md), [Errors](./errors.md),
   [Async helpers](./async-helpers.md), [Caching](./caching.md)
-- The Collections guide: lists with filters, sort, search and paging.
-- The Forms guide: submit a form with `usePost`.
-- The Security guide: login and secured API calls.
+- The [Collections guide](../collections/overview.md): lists with filters, sort, search and paging.
+- The Forms guide: [submit a form](./mutations.md#submit-a-form) with `usePost`.
+- The Security guide: [login](../security/concepts.md) and [secured API calls](../security/secure-api-calls.md).
+- [Tutorial, step 5: Data](../../tutorial/05-data.md): load the products of a shop with `useGet`.

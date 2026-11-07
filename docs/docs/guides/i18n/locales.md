@@ -218,3 +218,4 @@ Returns the global `I18nService`. `changeLocale(locale)` changes the locale as d
 - [Set up internationalization](./setup.md)
 - [Translate the components](./translate.md)
 - [Internationalization with Next.js](./nextjs.md)
+- [Tutorial, step 10: Internationalization](../../tutorial/10-i18n.md): a language switcher.

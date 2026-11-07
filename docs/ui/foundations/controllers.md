@@ -310,4 +310,9 @@ Outside the component, these hooks return `null`.
 
 - [Collections](./collections.md): the data sources, the remote API and the query of the collection controllers.
 - [Forms](./forms.md): `useFormController`, the controller of a form, follows the same pattern.
-- The pages of `Tabs`, `Wizard`, `Dashboard`, `Table`, `List`, `Tree` and `Select` show their controller in context.
+- The pages of [`Tabs`](../components/layout/tabs.md#controlling-the-tabs),
+  [`Wizard`](../components/navigation/wizard.md#controlling-the-wizard),
+  [`Dashboard`](../components/layout/dashboard.md#controlling-the-dashboard),
+  [`Table`](../components/data-display/table.md#controlling-the-table), [`List`](../components/data-display/list.md),
+  [`Tree`](../components/data-display/tree.md) and [`Select`](../components/forms/select.md#controlling-the-options) show
+  their controller in context.

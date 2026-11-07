@@ -192,3 +192,5 @@ The same, for a success.
 - [Errors](./errors.md): `BasicError`, `DefaultBasicError` and `HTTPError`
 - [Notifications](../notifications/send.md)
 - [Errors of the data fetching hooks](../data-fetching/errors.md)
+- [Tutorial, step 9: Error handling](../../tutorial/09-error-handling.md#handle-the-errors-of-the-api): the errors
+  of the API.

@@ -100,7 +100,7 @@ export async function GET() {
 }
 ```
 
-The security guide describes the endpoints of each kind of login: see [Login with a form](../security/form-login.md)
+The [security guide](../security/concepts.md) describes the endpoints of each kind of login: see [Login with a form](../security/form-login.md)
 and [OAuth2 and OpenID Connect](../security/oauth2-oidc.md).
 
 ## Rendering

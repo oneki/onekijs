@@ -174,3 +174,4 @@ export default function ProductDetails({ productId }: { productId: number }) {
 - [Global services](./global-services.md)
 - [Sagas](./sagas.md)
 - [Dependency injection](./dependency-injection.md)
+- [Tutorial, step 11: Services](../../tutorial/11-services.md): a cart service with reducers and sagas.

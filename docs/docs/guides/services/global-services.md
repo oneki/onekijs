@@ -232,3 +232,4 @@ Returns the instance of the service (the same one everywhere). `useReduxService`
 - [Global state](../state-management/global-state.md)
 - [Sagas](./sagas.md)
 - [Dependency injection](./dependency-injection.md)
+- [Tutorial, step 11: Services](../../tutorial/11-services.md): a cart service with reducers and sagas.

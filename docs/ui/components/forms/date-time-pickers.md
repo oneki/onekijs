@@ -8,7 +8,7 @@ sidebar_position: 8
 # Date and time pickers
 
 The pickers let the user choose a date, a time or a range in a dropdown with a calendar and time selectors. Each picker
-has a `Form*` version bound to a field of a form of Oneki.js.
+has a `Form*` version bound to a field of a [form of Oneki.js](/docs/guides/forms/overview).
 
 ```tsx
 import {
@@ -380,7 +380,7 @@ export default function Example() {
 `FormDatePicker`, `FormDateRangePicker`, `FormDateTimePicker`, `FormDateTimeRangePicker`, `FormTimePicker` and
 `FormTimeRangePicker` accept the props of their picker (except `value` and `onChange`, controlled by the form), the
 validators of the form fields (`required`, `validators`, ...) and the layout props of a field (`label`, `help`,
-`description`, `layout`, ...), described in the Forms page of the Foundations.
+`description`, `layout`, ...), described in the [Forms page of the Foundations](../../foundations/forms.md#label-description-and-help).
 
 ## Customization
 
@@ -485,8 +485,8 @@ The time pickers also accept the other props of `DatePicker`, except `adapter`.
 the format of the picker: a string `HH:mm:ss` for `FormTimePicker`, `HH:mm:ss to HH:mm:ss` for `FormTimeRangePicker`.
 `required` marks the field as mandatory (`requiredMessage` replaces its error message).
 
-The Form versions also accept the props of their picker, and the layout props of a field, described in the Forms page
-of the Foundations.
+The Form versions also accept the props of their picker, and the layout props of a field, described in the
+[Forms page of the Foundations](../../foundations/forms.md#label-description-and-help).
 
 ## Related
 

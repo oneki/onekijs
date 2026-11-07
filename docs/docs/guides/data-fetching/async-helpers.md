@@ -90,7 +90,7 @@ export default class AvailabilityService extends DefaultLocalService<Availabilit
 }
 ```
 
-The Services guide explains the services, the reducers and the sagas.
+The [Services guide](../services/introduction.md) explains the services, the reducers and the [sagas](../services/sagas.md).
 
 ## Low-level functions
 
@@ -111,4 +111,5 @@ const pdf = await response.blob();
 
 - [Requests](./requests.md): the options.
 - [Errors](./errors.md): `HTTPError`.
-- The Services guide: reducers, sagas and dependency injection.
+- The [Services guide](../services/introduction.md): reducers, [sagas](../services/sagas.md) and
+  [dependency injection](../services/dependency-injection.md).

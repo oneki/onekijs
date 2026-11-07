@@ -148,7 +148,7 @@ export default function Example() {
 
 ## A form in a modal
 
-Put a `Form` of Oneki.js in the modal and close the modal when the form is submitted. A `SubmitButton` in `buttons`
+Put a [`Form` of Oneki.js](/docs/guides/forms/overview) in the modal and close the modal when the form is submitted. A `SubmitButton` in `buttons`
 submits the form only if it is rendered inside the `<Form>`: keep the buttons in the content of the form.
 
 ```tsx live height=450

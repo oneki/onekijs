@@ -8,7 +8,7 @@ sidebar_position: 2
 # Textarea
 
 `Textarea` is a multi-line text field, for comments, descriptions or addresses. `FormTextarea` is the same field
-inside a form of Oneki.js, with a label, a description and the validation of the value.
+inside a [form of Oneki.js](/docs/guides/forms/overview), with a label, a description and the validation of the value.
 
 ```tsx
 import { FormTextarea, Textarea } from 'onekijs-ui';
@@ -180,8 +180,8 @@ Also accepts the attributes of the native element (`DOMAttributes`).
 
 Each validator has a `<validator>Message` prop to replace its error message (`requiredMessage`, `minLengthMessage`,
 ...). `FormTextarea` also accepts the props of `Textarea` (except `value` and `onChange`, controlled by the form) and
-the layout props of a field (`label`, `help`, `description`, `layout`, `size`, ...), described in the Forms page of the
-Foundations.
+the layout props of a field (`label`, `help`, `description`, `layout`, `size`, ...), described in the
+[Forms page of the Foundations](../../foundations/forms.md#label-description-and-help).
 
 ## Related
 

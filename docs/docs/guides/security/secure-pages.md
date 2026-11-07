@@ -176,3 +176,4 @@ const SecuredComponent = secure(Component, validator?, options?);
 - [Security context](./security-context.md)
 - [Login and logout pages](./login-logout-pages.md)
 - [Secure API calls](./secure-api-calls.md)
+- [Tutorial, step 7: Authentication](../../tutorial/07-authentication.md#secure-the-pages): secure the cart.

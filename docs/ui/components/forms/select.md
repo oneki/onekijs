@@ -8,7 +8,7 @@ sidebar_position: 5
 # Select
 
 `Select` lets the user choose one or several values in a list of options. The user can type to search the options,
-which come from an array or from your API. `FormSelect` is the same select inside a form of Oneki.js.
+which come from an array or from your API. `FormSelect` is the same select inside a [form of Oneki.js](/docs/guides/forms/overview).
 
 ```tsx
 import { FormSelect, Select, useSelectController } from 'onekijs-ui';
@@ -277,7 +277,7 @@ export default function Example() {
 
 The validators of the form fields work on a select: `required` (at least one option with `multiple`) and, with
 `multiple`, `max` (the maximal number of selected options). The layout props of a field (`label`, `help`, `description`, `layout`, `size`, ...) are the same for
-all the form components: they are described in the Forms page of the Foundations.
+all the form components: they are described in the [Forms page of the Foundations](../../foundations/forms.md#label-description-and-help).
 
 ## Controlling the options
 
@@ -332,7 +332,7 @@ export default function Example() {
 }
 ```
 
-The controller is a collection of Oneki.js: it has the same methods as the controller of a
+The controller is a [collection of Oneki.js](/docs/guides/collections/overview): it has the same methods as the controller of a
 [Table](../data-display/table.md#controlling-the-table) (`filter`, `addFilter`, `removeFilter`, `search`, `sortBy`,
 `setData`, `setUrl`, `refresh`, ...).
 
@@ -549,8 +549,8 @@ export default function Example() {
 `<validator>Message` prop to replace its error message (`requiredMessage`, `maxMessage`, ...).
 
 `FormSelect` also accepts the props of `Select` (except `value` and `onChange`, controlled by the form) and the layout
-props of a field (`label`, `help`, `description`, `layout`, `size`, ...), described in the Forms page of the
-Foundations.
+props of a field (`label`, `help`, `description`, `layout`, `size`, ...), described in the
+[Forms page of the Foundations](../../foundations/forms.md#label-description-and-help).
 
 ### useSelectController
 

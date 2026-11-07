@@ -22,15 +22,15 @@ Get the code of this step:
 
 ## Concepts
 
-- **The notification service** (`useNotificationService`) sends a notification from any component:
+- **[The notification service](../guides/notifications/send.md)** (`useNotificationService`) sends a notification from any component:
   `success(message)`, `info(message)`, `warning(message)`, `error(message)`. A notification has a **topic**: its
   level (`success`, `info`, ...) or any name you choose.
 - **The notifications are in the global state**: sending a notification doesn't display it. A component reads them
   and displays them.
-- **`Notifications`** of Oneki UI is this component: it displays the notifications in a corner of the page, with a
+- **[`Notifications`](/ui/components/notifications)** of Oneki UI is this component: it displays the notifications in a corner of the page, with a
   close button and a timer.
 
-By default, a notification disappears after 5 seconds. An error stays until the user closes it.
+By default, a notification disappears after 5 seconds. An error or a warning stays until the user closes it.
 
 ## Display the notifications
 
@@ -175,8 +175,9 @@ after 5 seconds. Open a product and click on **Buy**.
 - The notifications are stored in the global state. `Notifications` displays them: add it once, in the layout.
 - `topics` filters the notifications displayed by a `Notifications` component.
 
-The **Notifications** guide describes the options of a notification (time to live, persistence, maximal number per
-topic) and how to build your own display.
+The **Notifications** guide describes the [options of a notification](../guides/notifications/send.md#configure-the-topics)
+(time to live, persistence, maximal number per topic) and how to
+[build your own display](../guides/notifications/display.md#with-your-own-component).
 
 ## Next step
 

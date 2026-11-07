@@ -8,7 +8,7 @@ sidebar_position: 4
 
 Oneki.js implements the **authorization code flow** of OAuth2 and OpenID Connect (OIDC), with PKCE, `state` and
 `nonce`. The user logs in on the page of the provider (Google, Keycloak, Auth0, Entra ID, Cognito...), which redirects
-him to a callback page of your application. The code it receives is exchanged for a token, either by the browser or by
+them to a callback page of your application. The code it receives is exchanged for a token, either by the browser or by
 your server.
 
 OpenID Connect is OAuth2 plus an identity layer: the provider also returns an **ID token**, a JWT that describes the

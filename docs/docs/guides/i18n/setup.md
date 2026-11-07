@@ -7,8 +7,8 @@ sidebar_position: 1
 # Set up internationalization
 
 Oneki.js translates your components into the locale of the user. The translations are JSON files, loaded when a
-component needs them. This page declares the locales and creates the translation files; the next pages translate the
-components and change the locale.
+component needs them. This page declares the locales and creates the translation files; the next pages [translate the
+components](./translate.md) and [change the locale](./locales.md).
 
 ## Declare the locales
 
@@ -189,3 +189,4 @@ The `I18nSettings` type exported by Oneki.js doesn't describe all these keys: ty
 - [Translate the components](./translate.md)
 - [Locales](./locales.md)
 - [Internationalization with Next.js](./nextjs.md)
+- [Tutorial, step 10: Internationalization](../../tutorial/10-i18n.md): a shop in English and French.

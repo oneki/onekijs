@@ -60,7 +60,7 @@ export default function Example() {
 
 :::caution Dates
 In the current version, `<Input type="date">` (and the other date and time types) stores the date as a timestamp
-(a number) and can no longer display it. Use the date pickers of Oneki UI (`FormDatePicker`, ...) or a
+(a number) and can no longer display it. Use the [date pickers of Oneki UI](/ui/components/date-time-pickers) (`FormDatePicker`, ...) or a
 [custom field](./custom-field.md).
 :::
 
@@ -128,7 +128,7 @@ function Summary() {
 }
 ```
 
-The `FormTable` component of Oneki UI implements an editable list (with columns, add and remove buttons) on top of
+The [`FormTable`](/ui/components/form-table) component of Oneki UI implements an editable list (with columns, add and remove buttons) on top of
 these methods.
 
 ## Read a value in a component

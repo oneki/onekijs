@@ -205,3 +205,4 @@ To make a page accessible only to logged-in users, wrap it with `secure()`. The
 - [Navigation](./navigation.md): links, `useRouter`, `useLocation`, `useQuery`
 - [Layouts](./layouts.md)
 - [The App component](../application/app.md)
+- [Tutorial, step 2: Navigation](../../tutorial/02-navigation.md): the routes of a shop.

@@ -52,7 +52,7 @@ The routes of the application that Oneki.js navigates to.
 
 ## i18n
 
-The internationalization. The [Internationalization guide](../i18n/locales.md) explains them in detail.
+The internationalization. The [Internationalization guide](../i18n/setup.md#settings) explains them in detail.
 
 | Key | Default | Description |
 | --- | ------- | ----------- |
@@ -86,7 +86,8 @@ The behaviour of the notifications, per topic. A topic without its own entry use
 ## idp
 
 The identity providers used by the login and the logout, by name. `useLogin()` without a name uses `idp.default`.
-The [Security guide](../security/idp-settings.md) explains each type of login.
+The [Security guide](../security/concepts.md#identity-providers) explains each type of login, and the
+[IDP settings reference](../security/idp-settings.md) lists their options.
 
 ```ts title="src/settings.ts"
 import type { AppSettings } from 'onekijs';
@@ -120,7 +121,8 @@ keys (`loginEndpoint`, `userinfoEndpoint`, `authorizeEndpoint`, `tokenEndpoint`,
 
 ## form (Oneki UI)
 
-The default layout of the fields of Oneki UI (`FormInput`, `FormSelect`, ...). A prop of the field, then the
+The default layout of the fields of Oneki UI (`FormInput`, `FormSelect`, ...), described in the
+[Forms foundations page](/ui/foundations/forms#layouts). A prop of the field, then the
 configuration of the form, have priority over these settings.
 
 | Key | Default | Description |

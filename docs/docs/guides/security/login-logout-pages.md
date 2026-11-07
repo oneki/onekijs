@@ -128,7 +128,7 @@ callback route (the login route followed by `/callback`), the callback page of G
 
 | After | The user is redirected to | Change it with |
 | ----- | ------------------------- | -------------- |
-| A login | The page that sent him to the login page, or `settings.routes.home` | The `onSuccess` option of `useLogin` / `useLoginCallback`. |
+| A login | The page that sent them to the login page, or `settings.routes.home` | The `onSuccess` option of `useLogin` / `useLoginCallback`. |
 | A logout | `settings.routes.home` (`/`) | The `onSuccess` option of `useLogout` / `useLogoutCallback`. |
 
 `onSuccess` and `onError` accept a route (a string) or a function. The `onSuccess` of a login receives
@@ -171,8 +171,8 @@ export default function LoginError() {
 }
 ```
 
-Passing an `onError` option replaces the notification. The notifications guide explains the topics and
-`useNotifications`.
+Passing an `onError` option replaces the notification. The notifications guide explains the [topics](../notifications/send.md#send-on-a-topic) and
+[`useNotifications`](../notifications/display.md#usenotifications).
 
 ## API
 
@@ -183,7 +183,7 @@ const [error, loading, submit, mfa] = useLogin(idpName?, options?);
 ```
 
 Starts a login with the IDP `settings.idp[idpName]` (`default` when no name is given) when the component is mounted. If
-the user is already logged in, it only redirects him. `submit` and `mfa` are used by a [login form](./form-login.md).
+the user is already logged in, it only redirects them. `submit` and `mfa` are used by a [login form](./form-login.md).
 
 ### useLoginCallback
 
@@ -208,7 +208,7 @@ const [error, loading] = useLogout(options?);
 const [error, loading] = useLogoutCallback(options?);
 ```
 
-`useLogout` logs the user out of the IDP he logged in with: it calls the `logoutEndpoint` (`form` type) or redirects to
+`useLogout` logs the user out of the IDP they logged in with: it calls the `logoutEndpoint` (`form` type) or redirects to
 the `externalLogoutEndpoint` (other types), then clears the token and the security context. `useLogoutCallback` only
 clears them. `loading` is `true` until the logout is done.
 
@@ -234,3 +234,4 @@ Return the last notification of the topic `login-error` (`logout-error`), or `un
 - [Login with a form](./form-login.md)
 - [External login](./external-login.md)
 - [OAuth2 and OpenID Connect](./oauth2-oidc.md)
+- [Tutorial, step 7: Authentication](../../tutorial/07-authentication.md): a login page and a logout page.

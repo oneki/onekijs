@@ -145,7 +145,7 @@ any CSS value works.
 | `modal` | `Modal`: mask, sizes, radius |
 | `dashboard.<area>` | `Dashboard`: the `bgColor` of `header`, `left`, `body`, `right` and `footer` |
 
-The page of each component lists its tokens. The exact list is the `Theme` type in
+The [page of each component](../components/index.md) lists its tokens. The exact list is the `Theme` type in
 [`styles/typings.ts`](https://github.com/oneki/onekijs/blob/master/packages/onekijs-ui/src/styles/typings.ts).
 
 ## Customize a theme
@@ -445,4 +445,4 @@ declare module 'styled-components' {
 ## Related
 
 - [Styling](./styling.md): the style helpers, the variants and the restyling of a component.
-- The page of each component lists its theme tokens.
+- The [page of each component](../components/index.md) lists its theme tokens.

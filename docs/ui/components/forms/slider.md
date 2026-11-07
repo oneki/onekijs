@@ -8,7 +8,7 @@ sidebar_position: 4
 # Slider
 
 `Slider` picks a number in a range by moving a thumb along a track: a volume, a percentage, a price limit.
-`FormSlider` is the same slider inside a form of Oneki.js.
+`FormSlider` is the same slider inside a [form of Oneki.js](/docs/guides/forms/overview).
 
 ```tsx
 import { FormSlider, Slider } from 'onekijs-ui';
@@ -261,8 +261,8 @@ Also accepts the attributes of the native element (`DOMAttributes`).
 <!-- props:end -->
 
 `FormSlider` also accepts the props of `Slider` (except `value` and `onChange`, controlled by the form) and the layout
-props of a field (`label`, `help`, `description`, `layout`, `size`, ...), described in the Forms page of the
-Foundations.
+props of a field (`label`, `help`, `description`, `layout`, `size`, ...), described in the
+[Forms page of the Foundations](../../foundations/forms.md#label-description-and-help).
 
 ## Related
 

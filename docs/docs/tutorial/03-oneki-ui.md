@@ -6,7 +6,7 @@ sidebar_position: 3
 
 # 3. Oneki UI
 
-In this step, you add **Oneki UI**, the component library of Oneki.js, with the Clarity theme. You build the layout of
+In this step, you add **[Oneki UI](/ui/introduction)**, the component library of Oneki.js, with the Clarity theme. You build the layout of
 the application (a header and a navigation) and display the products with cards and buttons.
 
 ## What you will build
@@ -25,9 +25,9 @@ Get the code of this step:
 
 - **Components**: Oneki UI provides the components of a business application: layout, cards, buttons, tables, form
   fields, notifications, ...
-- **Theme**: every component reads its colors, spacings and fonts from a theme. `ClarityTheme` is a theme inspired by
+- **[Theme](/ui/foundations/theming)**: every component reads its colors, spacings and fonts from a theme. `ClarityTheme` is a theme inspired by
   the [Clarity Design System](https://clarity.design).
-- **Styles**: Oneki UI is built with [styled-components](https://styled-components.com). It exports CSS helpers
+- **[Styles](/ui/foundations/styling)**: Oneki UI is built with [styled-components](https://styled-components.com). It exports CSS helpers
   (`padding('lg')`, `color('primary')`, ...) that read their value from the theme. Use them in your own styled
   components: your styles follow the theme.
 
@@ -76,7 +76,7 @@ declare module 'styled-components' {
 
 ## The layout: a dashboard
 
-`Dashboard` places panels around the content: a header (`DashboardHeader`), a navigation on the left
+[`Dashboard`](/ui/components/dashboard) places panels around the content: a header (`DashboardHeader`), a navigation on the left
 (`DashboardLeft`), the content (`DashboardBody`), and optionally a panel on the right and a footer. The panels can be
 collapsed, resized, or float over the content on a small screen.
 
@@ -211,10 +211,10 @@ export default PageTitle;
 
 ## The products in cards
 
-A `Card` has a title and a content. `collapsable={false}` removes the button that collapses it. The title of a card
+A [`Card`](/ui/components/card) has a title and a content. `collapsable={false}` removes the button that collapses it. The title of a card
 is a string or any React element, here a link.
 
-A `Button` has a `kind` (its color: `primary`, `success`, `danger`, ...) and a `pattern`: `solid` (default) for the
+A [`Button`](/ui/components/button) has a `kind` (its color: `primary`, `success`, `danger`, ...) and a `pattern`: `solid` (default) for the
 main action, `outline` for a secondary action, `flat` for a discreet one.
 
 ```tsx title="src/components/ProductCard.tsx" {2-3,13-15,17-21,25-26,28-38}
@@ -260,7 +260,7 @@ export default function ProductCard({ product, onShare, onNotify }: ProductCardP
 }
 ```
 
-The page displays the cards in a responsive grid:
+The page displays the cards in a [responsive grid](/ui/components/grid):
 
 ```tsx title="src/pages/ProductsPage.tsx" {1-2,6-10,15-16,25}
 import styled from 'styled-components';
@@ -341,8 +341,9 @@ navigation disappears, and the menu icon of the header opens it.
 - The CSS helpers of Oneki UI (`padding`, `color`, `backgroundColor`, ...) give your own components the values of
   the theme.
 
-The documentation of Oneki UI describes every component (Dashboard, Card, Button, ...), the theming and the CSS
-helpers, with live examples.
+The [documentation of Oneki UI](/ui/components) describes every component ([Dashboard](/ui/components/dashboard),
+[Card](/ui/components/card), [Button](/ui/components/button), ...), the [theming](/ui/foundations/theming) and the
+[CSS helpers](/ui/foundations/styling), with live examples.
 
 ## Next step
 

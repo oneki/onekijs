@@ -8,7 +8,8 @@ sidebar_position: 4
 # Collections
 
 The data components of Oneki UI (`List`, `Table`, `Tree`, `Select`, `TreeSelect`) display a **collection**: a list
-of items with a query (filter, sort, search, offset and limit). The collection comes from the Oneki.js framework.
+of items with a query (filter, sort, search, offset and limit). The collection comes from the Oneki.js framework
+(see the [Collections guide](/docs/guides/collections/overview)).
 It works on an array in the browser, or delegates the query to your API.
 
 ```tsx
@@ -90,7 +91,8 @@ Without adapter:
 - an object gives `id = data.id` (the position in the array when there is no `id`) and `text = data.text`.
 
 Each component adds its own fields: `group` for `Select`, `children`, `icon`, `type` (`'folder'` or `'leaf'`) and
-`expanded` for `Tree` and `TreeSelect`. See the page of the component.
+`expanded` for `Tree` and `TreeSelect`. See the page of the component: [Select](../components/forms/select.md),
+[Tree](../components/data-display/tree.md#adapter), [TreeSelect](../components/forms/tree-select.md#nodes).
 
 ## Filter, sort and search
 
@@ -436,4 +438,8 @@ subscriber.
 ## Related
 
 - [Controllers](./controllers.md): the controller hooks of the data components.
-- The pages of `List`, `Table`, `Tree` and `Select` show their data sources in context.
+- The pages of [`List`](../components/data-display/list.md), [`Table`](../components/data-display/table.md),
+  [`Tree`](../components/data-display/tree.md) and [`Select`](../components/forms/select.md) show their data sources
+  in context.
+- The [Collections guide](/docs/guides/collections/overview) of the framework: `useCollection`, the query and the
+  remote API.

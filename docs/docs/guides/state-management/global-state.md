@@ -184,3 +184,4 @@ Returns a function that writes `value` at the path `key`.
 - [Local state](./local-state.md)
 - [Choose a state](./choose.md)
 - [Global services](../services/global-services.md): the global state with reducers and sagas
+- [Tutorial, step 4: Global state](../../tutorial/04-global-state.md): a cart shared by the pages.

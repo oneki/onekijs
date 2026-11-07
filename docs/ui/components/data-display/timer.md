@@ -135,4 +135,5 @@ color of the theme) and the remaining arc `o-timer-svg-remaining`; the label `o-
 ## Related
 
 - [`Tag`](tag.md): a small label.
-- The notifications of Oneki.js display a timer when they expire automatically.
+- [Notifications](../feedback/notifications.md#time-to-live): the notifications of Oneki.js display a timer when they
+  expire automatically.

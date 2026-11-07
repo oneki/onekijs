@@ -160,3 +160,4 @@ The object returned by `useRouter()`:
 
 - [Routes](./routes.md)
 - [Layouts](./layouts.md)
+- [Tutorial, step 2: Navigation](../../tutorial/02-navigation.md): links between the pages of a shop.

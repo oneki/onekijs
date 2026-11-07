@@ -48,8 +48,8 @@ export default function CancelOrder({ id }: { id: number }) {
 }
 ```
 
-The secure hooks accept the same options and return the same values as their non-secure version (see the data fetching
-guide). They add an `Authorization` header built from the token of the user:
+The secure hooks accept the same options and return the same values as their non-secure version (see the [data fetching
+guide](../data-fetching/requests.md)). They add an `Authorization` header built from the token of the user:
 
 | Token | Header |
 | ----- | ------ |
@@ -155,4 +155,5 @@ const [orders] = useSecureGet('/api/orders', { identity: 'admin' });
 
 - [Tokens](./tokens.md)
 - [Secure pages](./secure-pages.md)
-- The data fetching guide explains `useGet`, `usePost` and their options.
+- The data fetching guide explains [`useGet`](../data-fetching/use-get.md), [`usePost`](../data-fetching/mutations.md)
+  and [their options](../data-fetching/requests.md).

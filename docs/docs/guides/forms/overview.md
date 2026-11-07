@@ -57,7 +57,8 @@ field, a summary, a button). To create a form, always use `useFormController`.
   form. They have no label, no layout and no error message: you style them.
 - **The fields of Oneki UI**, `FormInput`, `FormSelect`, `FormTextarea`, `FormCheckbox`, `FormDatePicker`, `FormTable`,
   ... from `onekijs-ui`: a label, a layout, the error message, the help text, and they follow the visibility and the
-  disabled state set by the controller. They are documented in the Oneki UI part of this site.
+  disabled state set by the controller. They are documented in the Oneki UI part of this site, starting with
+  the [Forms foundations page](/ui/foundations/forms).
 
 Both families use the same validation props (`required`, `email`, `min`, ...) and the same controller.
 
@@ -102,5 +103,8 @@ export default function Example() {
 
 ## Related
 
-- The Data fetching guide: submit the values with `usePost`.
-- The Oneki UI form components: `FormInput`, `FormSelect`, `FormTable`, `Wizard`, ...
+- The Data fetching guide: [submit the values with `usePost`](../data-fetching/mutations.md#submit-a-form).
+- The Oneki UI form components: [`FormInput`](/ui/components/input), [`FormSelect`](/ui/components/select),
+  [`FormTable`](/ui/components/form-table), [`Wizard`](/ui/components/wizard), ... and the
+  [Forms foundations page](/ui/foundations/forms).
+- [Tutorial, step 6: Forms](../../tutorial/06-forms.md): a checkout form with validations.

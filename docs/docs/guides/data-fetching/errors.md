@@ -81,8 +81,8 @@ If a hook has no `onError`:
 
 - `loading` becomes `false` and the data of `useGet` keeps its previous value;
 - the error is thrown in a promise that nobody catches. `<App>` listens to the unhandled promise rejections and sends
-  them to the notification service as an error notification. If your application displays the notifications (the
-  Notifications guide), the user sees the message;
+  them to the notification service as an error notification. If your application displays the notifications (see
+  [Display notifications](../notifications/display.md)), the user sees the message;
 - in development, the error is also logged in the console (`Fetch error`).
 
 So an application that displays its notifications has a sensible default; add `onError` where you want a specific
@@ -91,10 +91,12 @@ behaviour.
 ## Errors of the collections
 
 A collection reports its errors with `onFetchError` (the collection option) and with its status: `collection.status`
-is `error`. See the Collections guide.
+is `error`. See [Remote collections](../collections/remote.md#errors).
 
 ## Related
 
 - [Async helpers](./async-helpers.md)
-- The Error handling guide: error boundaries and global error callbacks.
-- The Notifications guide: display the error notifications.
+- The Error handling guide: [error boundaries](../error-handling/error-boundary.md) and
+  [error callbacks](../error-handling/error-callbacks.md).
+- The Notifications guide: [display the error notifications](../notifications/display.md).
+- [Tutorial, step 9: Error handling](../../tutorial/09-error-handling.md): handle the errors of the API.

@@ -24,15 +24,15 @@ Get the code of this step:
 
 ## Concepts
 
-- **`useFormController(initialValues)`** creates a form: it holds the values, the validations and the state of the
+- **[`useFormController(initialValues)`](../guides/forms/overview.md)** creates a form: it holds the values, the validations and the state of the
   form (submitting, ...).
 - **`<Form controller={form} onSubmit={...}>`** connects the fields to the controller. `onSubmit` receives the
   values, and is called only when all the fields are valid.
-- **Form fields**: `FormInput`, `FormSelect`, ... of Oneki UI are bound to a field of the form by their `name`.
-  They display a label and the validation errors. A validator is a prop: `required`, `email`, `minLength`, `regex`,
+- **[Form fields](/ui/foundations/forms)**: [`FormInput`](/ui/components/input), [`FormSelect`](/ui/components/select), ... of Oneki UI are bound to a field of the form by their `name`.
+  They display a label and the validation errors. A [validator](../guides/forms/validation.md) is a prop: `required`, `email`, `minLength`, `regex`,
   ...
-- **`SubmitButton`** submits the form. It is disabled while a field is in error.
-- **`usePost(url, options)`** returns a function that sends a POST request. `onSuccess` is called with the response.
+- **[`SubmitButton`](/ui/components/button#submit-a-form)** submits the form. It is disabled while a field is in error.
+- **[`usePost(url, options)`](../guides/data-fetching/mutations.md#submit-a-form)** returns a function that sends a POST request. `onSuccess` is called with the response.
 
 ## The API
 
@@ -340,8 +340,10 @@ confirmation page is displayed and the cart is empty.
 - `usePost` sends a POST request, `onSuccess` receives the response.
 - `useRouter().push(url)` navigates from the code.
 
-The **Forms** guide covers the validations, the rules between fields and the form controller in depth. The
-documentation of Oneki UI describes every form field.
+The **[Forms](../guides/forms/overview.md)** guide covers the [validations](../guides/forms/validation.md), the
+[rules between fields](../guides/forms/rules.md) and the [form controller](../guides/forms/api.md#the-controller) in
+depth. The [Forms foundations page](/ui/foundations/forms) of Oneki UI describes the form fields, and each field has
+its own page in the [components](/ui/components#forms).
 
 ## Next step
 

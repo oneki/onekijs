@@ -117,3 +117,4 @@ The layout must be rendered inside the providers component that renders `<App>` 
 - [Routes](./routes.md)
 - [Navigation](./navigation.md)
 - [Notifications](../notifications/display.md): the notifications are usually displayed by the layout
+- [Tutorial, step 2: Navigation](../../tutorial/02-navigation.md): a layout route around the pages.

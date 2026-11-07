@@ -11,7 +11,7 @@ slug: /introduction
 virtual scrolling and filters, trees, selects with remote data, date pickers, wizards, dashboards, ...
 
 - **Themable**: every color, spacing, font and component token comes from a theme you can extend.
-- **Integrated with the Oneki.js forms**: each input has a `Form*` version (`FormInput`, `FormSelect`, ...) bound to a
+- **Integrated with the [Oneki.js forms](/docs/guides/forms/overview)**: each input has a `Form*` version (`FormInput`, `FormSelect`, ...) bound to a
   form field, with its label, validation and help text.
 - **Local or remote data**: the data components (`Table`, `List`, `Tree`, `Select`) accept an array or a URL, and
   filter, sort and page the data for you.
@@ -28,7 +28,7 @@ npm install onekijs-ui onekijs-theme-clarity styled-components
 | `onekijs-theme-clarity` | Optional. A theme inspired by the [Clarity Design System](https://clarity.design). |
 | `styled-components` | The styling engine (version 6). |
 
-Oneki UI works with the Oneki.js framework (`onekijs` or `onekijs-next`): the forms, the notifications and the remote
+Oneki UI works with the [Oneki.js framework](/docs/introduction) (`onekijs` or `onekijs-next`): the forms, the notifications and the remote
 data of the components rely on it.
 
 ## Wrap the application in a theme
@@ -97,3 +97,8 @@ export default function Example() {
 ## Next steps
 
 Browse the **[components](./components/index.md)**.
+
+- The [Theming](./foundations/theming.md) and [Styling](./foundations/styling.md) pages explain how to customize the
+  look of the components.
+- The [Forms](./foundations/forms.md) page explains how to use the inputs in a form.
+- The [tutorial](/docs/tutorial/oneki-ui) builds the layout of an application with Oneki UI, step by step.

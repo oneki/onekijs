@@ -7,7 +7,7 @@ sidebar_position: 1
 
 # Input
 
-`Input` is a single-line text field. `FormInput` is the same field inside a form of Oneki.js: it adds a label, a help
+`Input` is a single-line text field. `FormInput` is the same field inside a [form of Oneki.js](/docs/guides/forms/overview): it adds a label, a help
 text, a description and the validation of the value.
 
 ```tsx
@@ -178,7 +178,7 @@ The form controls `value`, `onChange`, `onFocus` and `onBlur` of a `FormInput`. 
 value with `useFormWatcher`; to change it, call `form.setValue('firstname', 'Liam')`.
 
 The layout props of a field (`label`, `layout`, `labelWidth`, `size`, `LabelComponent`, ...) are the same for all the
-form components: they are described in the Forms page of the Foundations.
+form components: they are described in the [Forms page of the Foundations](../../foundations/forms.md#label-description-and-help).
 
 ## Validation
 
@@ -358,12 +358,12 @@ Also accepts the attributes of the native element (`DOMAttributes`).
 
 Each validator has a `<validator>Message` prop to replace its error message (`requiredMessage`, `emailMessage`, ...).
 `FormInput` also accepts the props of `Input` (except `value` and `onChange`, controlled by the form) and the layout
-props of a field (`label`, `help`, `description`, `layout`, `size`, ...), described in the Forms page of the
-Foundations.
+props of a field (`label`, `help`, `description`, `layout`, `size`, ...), described in the
+[Forms page of the Foundations](../../foundations/forms.md#label-description-and-help).
 
 ## Related
 
 - [Textarea](./textarea.md): a multi-line text field.
 - [Button](../feedback/button.md#submit-a-form): `SubmitButton`, to submit a form.
 - [FormCard and FormBlock](./form-card.md): groups of fields shown, hidden or disabled together.
-- Select and AutoComplete: a value chosen in a list.
+- [Select](./select.md) and [AutoComplete](./autocomplete.md): a value chosen in a list.

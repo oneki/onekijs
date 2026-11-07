@@ -15,7 +15,7 @@ settings of the application, add a login page and a logout link, and secure the 
 
 - The header displays a **Log in** link, or the name of the logged-in user and a **Log out** link.
 - The cart, checkout and order pages are secured: an anonymous user is redirected to the login page, then back to
-  the page he wanted to see.
+  the page they wanted to see.
 - The login page accepts any username with the password `demo`.
 
 Get the code of this step:
@@ -24,12 +24,12 @@ Get the code of this step:
 
 ## Concepts
 
-- **Settings**: the configuration of the application, given to `<App settings={...}>`. The features of Oneki.js read
+- **[Settings](../guides/application/settings.md)**: the configuration of the application, given to `<App settings={...}>`. The features of Oneki.js read
   their configuration from it.
-- **Identity provider**: the settings `idp` describe how the users log in. Oneki.js supports a login form, an
-  external login page, OAuth2 and OpenID Connect. This tutorial uses a login form.
-- **Security context**: the logged-in user, as returned by the server. `useSecurityContext` reads it.
-- **`useLogin`**, **`useLogout`** log the user in and out. **`secure(Component)`** reserves a page to the
+- **[Identity provider](../guides/security/concepts.md#identity-providers)** (IDP): the settings `idp` describe how the users log in. Oneki.js supports a login form, an
+  external login page, OAuth2 and OpenID Connect. This tutorial uses a [login form](../guides/security/form-login.md).
+- **[Security context](../guides/security/security-context.md)**: the logged-in user, as returned by the server. `useSecurityContext` reads it.
+- **`useLogin`**, **`useLogout`** log the user in and out. **[`secure(Component)`](../guides/security/secure-pages.md)** reserves a page to the
   logged-in users.
 
 ## The API
@@ -194,7 +194,7 @@ createRoot(document.getElementById('root')!).render(
 ## The login page
 
 `useLogin` returns `[error, loading, submit]`. `submit(values)` sends the credentials. On success, the user is
-redirected to the page he wanted to see (or to the home page).
+redirected to the page they wanted to see (or to the home page).
 
 ```tsx title="src/pages/LoginPage.tsx"
 import { Form, useFormController, useLogin } from 'onekijs';
@@ -212,7 +212,7 @@ const Wrapper = styled.div`
 
 export default function LoginPage() {
   // submit(values) sends the username and the password to the loginEndpoint of the settings.
-  // On success, the user is redirected to the page he wanted to display
+  // On success, the user is redirected to the page they wanted to display
   const [error, loading, submit] = useLogin();
   const form = useFormController();
 
@@ -243,7 +243,7 @@ The form is the same as in the previous step: a controller, form fields with val
 
 ## The logout page
 
-`useLogout` logs the user out when the page is displayed: it calls `logoutEndpoint`, forgets the security context and
+[`useLogout`](../guides/security/login-logout-pages.md#uselogout-and-uselogoutcallback) logs the user out when the page is displayed: it calls `logoutEndpoint`, forgets the security context and
 redirects to `routes.home`.
 
 ```tsx title="src/pages/LogoutPage.tsx"
@@ -458,8 +458,9 @@ page: you are still logged in (Oneki.js calls `userinfoEndpoint` at startup). Cl
 - `useSecurityContext` reads the logged-in user.
 - `secure(Component)` reserves a page to the logged-in users.
 
-The **Security** guide covers the other identity providers (external login, OAuth2, OpenID Connect), the roles and
-the secured API calls.
+The **[Security](../guides/security/concepts.md)** guide covers the other identity providers
+([external login](../guides/security/external-login.md), [OAuth2, OpenID Connect](../guides/security/oauth2-oidc.md)),
+the [roles](../guides/security/secure-pages.md#require-a-role) and the [secured API calls](../guides/security/secure-api-calls.md).
 
 ## Next step
 

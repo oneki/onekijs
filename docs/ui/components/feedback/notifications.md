@@ -8,7 +8,8 @@ sidebar_position: 4
 # Notifications
 
 A notification is a short message displayed in a corner of the page, above the content: "Saved", "The server cannot
-be reached", ... Your code sends notifications with the **notification service** of Oneki.js, and the
+be reached", ... Your code sends notifications with the
+**[notification service](/docs/guides/notifications/send)** of Oneki.js, and the
 `Notifications` component displays them.
 
 ```tsx
@@ -336,4 +337,6 @@ The object given to `send`:
 ## Related
 
 - [`Alert`](./alert.md): a message that stays in the page.
-- The notifications guide of the framework: the notification service and its settings.
+- The notifications guide of the framework: [the notification service](/docs/guides/notifications/send) and
+  [its settings](/docs/guides/notifications/send#configure-the-topics).
+- [Tutorial, step 8: Notifications](/docs/tutorial/notifications): notifications in a shop.

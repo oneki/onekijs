@@ -375,7 +375,7 @@ The class names are not part of a typed API: prefer the theme tokens and `styled
 The props named `XxxComponent` replace a part of a component by your own component: `IconComponent` of `Button`,
 `PrefixComponent` and `SuffixComponent` of `Input`, `TitleComponent` of `Card` and `Tabs`, `NotFoundComponent`,
 `ExpandedComponent` and the toolbars of `Table`, `ItemComponent` of `List`, `OptionComponent` of `Select`, ... The
-page of each component lists them and the props they receive.
+[page of each component](../components/index.md) lists them and the props they receive.
 
 ```tsx live
 import { Card, CardTitleProps, Input, InputProps } from 'onekijs-ui';
@@ -421,4 +421,4 @@ the default part (`o-card-title-container`, `o-card-title`) keeps its style.
 ## Related
 
 - [Theming](./theming.md): the scales the helpers read (spacings, colors, fonts, ...).
-- The page of each component lists its theme tokens and its `XxxComponent` props.
+- The [page of each component](../components/index.md) lists its theme tokens and its `XxxComponent` props.

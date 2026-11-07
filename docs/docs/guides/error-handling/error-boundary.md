@@ -131,3 +131,5 @@ registers the listener that turns the unhandled rejections into notifications, s
 - [Error callbacks](./error-callbacks.md)
 - [Errors](./errors.md)
 - [The App component](../application/app.md)
+- [Tutorial, step 9: Error handling](../../tutorial/09-error-handling.md#handle-the-errors-of-the-rendering): an
+  error page.

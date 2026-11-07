@@ -171,3 +171,4 @@ const notifications: { [topic: string]: Notification[] } = useAllNotifications()
 
 - [Send notifications](./send.md)
 - [Layouts](../routing/layouts.md)
+- [Tutorial, step 8: Notifications](../../tutorial/08-notifications.md)

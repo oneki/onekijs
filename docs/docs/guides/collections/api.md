@@ -23,7 +23,7 @@ function useCollection<T = any>(
 ## Options
 
 `UseCollectionOptions` is `CollectionOptions` plus the request options (`FetchOptions`: `headers`, `delayLoading`,
-`onFetchError`, `onFetchSuccess`, `fetcher`, ...) described in the Data fetching guide. `auth` also accepts `true`
+`onFetchError`, `onFetchSuccess`, `fetcher`, ...) described in the [Data fetching guide](../data-fetching/requests.md#api). `auth` also accepts `true`
 (the token of the logged-in user).
 
 <!-- props:start CollectionOptions -->

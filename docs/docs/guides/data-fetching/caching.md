@@ -79,4 +79,5 @@ the response itself.
 ## Related
 
 - [Fetching data](./use-get.md)
-- The State management guide: the global state.
+- [Global state](../state-management/global-state.md) in the State management guide.
+- [Cache](../application/cache.md): `useCache` for any resource, not only a GET request.

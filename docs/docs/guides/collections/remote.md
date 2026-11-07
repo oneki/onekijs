@@ -230,7 +230,7 @@ The initial query (`initialFilter`, `initialSortBy`, ...) is sent with this sing
 | `serializer` | Send the query in another format. It receives the query and returns the query parameters (strings). |
 | `method` | Send the query with another method: with `POST`, the query object is sent as a JSON body (`{ filter, sortBy, offset, limit, fields, search, sort, params }`) instead of query parameters. |
 | `fetcher` | Replace the function that sends the request (it receives the URL, the method, the body, and the options with the serialized query in `query`). |
-| `auth` | `true` sends the token of the logged-in user (`Authorization: Bearer ...`), or pass an `auth` object (see the Data fetching guide). |
+| `auth` | `true` sends the token of the logged-in user (`Authorization: Bearer ...`), or pass an `auth` object (see [Requests](../data-fetching/requests.md#authentication)). |
 | `headers`, `credentials`, ... | Any request option. |
 | `throttle` | Send at most one request every `throttle` milliseconds (useful with a search box). |
 
@@ -291,4 +291,4 @@ export default function Example() {
 - [Filter, sort and search](./query.md)
 - [Items and statuses](./items.md)
 - [API](./api.md)
-- The Data fetching guide: request options and authentication.
+- [Requests](../data-fetching/requests.md) in the Data fetching guide: request options and authentication.

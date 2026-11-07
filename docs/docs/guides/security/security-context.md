@@ -147,3 +147,5 @@ logged in. It doesn't load anything.
 - [Secure pages](./secure-pages.md)
 - [Secure API calls](./secure-api-calls.md)
 - [Tokens](./tokens.md)
+- [Tutorial, step 7: Authentication](../../tutorial/07-authentication.md#display-the-user): display the logged-in
+  user.

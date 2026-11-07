@@ -169,4 +169,4 @@ export default function Example() {
 - [Validation](./validation.md)
 - [Rules and watchers](./rules.md)
 - [API](./api.md)
-- The Data fetching guide: `usePost`, `usePut`.
+- The Data fetching guide: [`usePost`, `usePut`](../data-fetching/mutations.md).

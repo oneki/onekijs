@@ -25,7 +25,7 @@ npm install onekijs onekijs-ui onekijs-theme-clarity styled-components
 
 ## 3. Enable the decorators
 
-The services of Oneki.js are declared with TypeScript decorators (`@service`, `@reducer`, `@saga`). Replace the React
+The [services](./guides/services/introduction.md) of Oneki.js are declared with TypeScript decorators (`@service`, `@reducer`, `@saga`). Replace the React
 plugin of Vite by its [SWC](https://swc.rs) version, which compiles them:
 
 ```bash
@@ -70,8 +70,8 @@ declare module 'styled-components' {
 
 ## 5. Bootstrap the application
 
-Replace the content of `src/main.tsx`. The `<App>` component starts Oneki.js (router, global state, services, ...)
-and `<ClarityTheme>` provides the theme of the components.
+Replace the content of `src/main.tsx`. The [`<App>`](./guides/application/app.md) component starts Oneki.js (router, global state, services, ...)
+and `<ClarityTheme>` provides the [theme](/ui/foundations/theming) of the components.
 
 ```tsx title="src/main.tsx"
 import { App, Route, Routes } from 'onekijs';
@@ -121,5 +121,6 @@ reflected immediately in the browser.
 
 ## Next steps
 
+- Build a complete application step by step in the **[tutorial](./tutorial/index.md)**.
 - Discover the features of the framework in the **[guides](./guides/overview.md)**.
 - Browse the **[components](/ui/components)** of Oneki UI.

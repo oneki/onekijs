@@ -139,3 +139,9 @@ page followed by `/callback`.
 | [Secure API calls](./secure-api-calls.md) | `useSecureGet`, `useSecurePost`... and how the token is sent. |
 | [Tokens](./tokens.md) | Where the token is stored, how it is refreshed, `useAuthService`, several identities. |
 | [IDP settings reference](./idp-settings.md) | Every option of an IDP and its defaults. |
+
+## Related
+
+- [Settings](../application/settings.md): where the identity providers are declared
+- [Tutorial, step 7: Authentication](../../tutorial/07-authentication.md): a login form, a logout link and secured
+  pages.

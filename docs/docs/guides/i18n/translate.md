@@ -266,3 +266,4 @@ const [T, t, locale, loading] = useTranslation(namespaces?);
 
 - [Set up internationalization](./setup.md)
 - [Locales](./locales.md)
+- [Tutorial, step 10: Internationalization](../../tutorial/10-i18n.md): a shop in English and French.

@@ -185,7 +185,7 @@ use the `params` of the page or `useParams` of `next/navigation`.
 
 ## 5. Oneki UI: styled-components 6 and Floating UI
 
-`onekijs-ui` uses styled-components 6. If you write your own styled components with the theme of Oneki UI, declare the
+`onekijs-ui` uses styled-components 6. If you write your own styled components with the [theme of Oneki UI](/ui/foundations/theming), declare the
 type of the theme:
 
 ```ts title="src/styled.d.ts"
@@ -274,7 +274,7 @@ export default function SignupPage() {
 | `field(name, validators)` spread on an input | `<Input name>` (or the form components of Oneki UI), or `useField(name, validators)` |
 | The other functions returned by `useForm` (`setValue`, `getValue`, `reset`...) | Methods of the controller |
 
-The forms guide describes the current API.
+The [forms guide](../forms/overview.md) describes the current API.
 
 ## Related
 

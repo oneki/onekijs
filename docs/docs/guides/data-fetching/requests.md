@@ -124,7 +124,8 @@ export default secure(ProfilePage);
 
 The token is read under `auth.<identity>` in the global state; `identity` is `default` unless you pass the
 `identity` option (an application with several identity providers). Collections accept `auth: true` to send the token
-of the `default` identity. The Security guide explains how the user logs in and how the token is stored.
+of the `default` identity. The [Security guide](../security/concepts.md) explains how the user logs in and
+[how the token is stored](../security/tokens.md#where-it-is-stored).
 
 ## Other fetch options
 
@@ -190,4 +191,5 @@ Also accepts the attributes of the native element (`RequestInit`).
 
 - [Errors](./errors.md)
 - [Async helpers](./async-helpers.md): `asyncHttp`, `xhr`, `encodeFormData`.
-- The Security guide: login, tokens and secured pages.
+- The Security guide: [login](../security/concepts.md), [tokens](../security/tokens.md) and
+  [secured API calls](../security/secure-api-calls.md).

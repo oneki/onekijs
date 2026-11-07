@@ -7,7 +7,7 @@ sidebar_position: 4
 # 4. Global state
 
 In this step, you add a cart. The details page adds products to it, the cart page lists them and the header displays
-their number: three components share the same data. You store it in the **global state** of the application.
+their number: three components share the same data. You store it in the **[global state](../guides/state-management/global-state.md)** of the application.
 
 ## What you will build
 
@@ -29,7 +29,7 @@ Get the code of this step:
 - **`useGlobalState(key, defaultValue)`** returns the value of a property of the global state and a function to
   change it, like `useState` of React.
 - **`useGlobalProp(key, defaultValue)`** only reads a property.
-- The global state is **immutable**: you never modify a value, you replace it with a new one.
+- The global state is **[immutable](../guides/state-management/choose.md#immutability)**: you never modify a value, you replace it with a new one.
 
 ## The cart
 
@@ -170,7 +170,7 @@ export default function TopBar() {
 
 ## The cart page
 
-The cart page lists the items in a `Table` of Oneki UI. `dataSource` is the array of rows (each row needs a unique
+The cart page lists the items in a [`Table`](/ui/components/table) of Oneki UI. `dataSource` is the array of rows (each row needs a unique
 `id`), `columns` the columns to display: the `id` of a column is the property of the row it displays. The sorting and
 the filters of the table are not needed here.
 
@@ -308,8 +308,8 @@ export default function SideNav() {
 Open a product, click on **Buy** twice: the header displays `Cart (2)`. Open the cart: the product is listed with a
 quantity of 2. Navigate between the pages: the cart is kept.
 
-Now reload the page: the cart is empty. The global state lives in the memory of the browser. In step 11, you save the
-cart on the server.
+Now reload the page: the cart is empty. The global state lives in the memory of the browser. In [step 11](./11-services.md), you save
+the cart on the server.
 
 ## What you learned
 
@@ -319,7 +319,8 @@ cart on the server.
 - The global state is immutable: build a new value instead of modifying the current one.
 - `Table` displays an array of rows.
 
-The **State management** guide explains the local and the global state, and when to use which.
+The **State management** guide explains the [local](../guides/state-management/local-state.md) and the
+[global state](../guides/state-management/global-state.md), and [when to use which](../guides/state-management/choose.md).
 
 ## Next step
 

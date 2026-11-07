@@ -31,7 +31,7 @@ cd my-store
 ```
 
 Then replace the React plugin of Vite by its [SWC](https://swc.rs) version. Oneki.js declares its services with
-TypeScript decorators (you will write one in step 11), and this plugin compiles them:
+TypeScript decorators (you will write one in [step 11](./11-services.md)), and this plugin compiles them:
 
 ```bash
 npm uninstall @vitejs/plugin-react
@@ -68,7 +68,7 @@ src/
 
 ## The products
 
-The products are hard-coded for now. In step 5, they will come from a REST API.
+The products are hard-coded for now. In [step 5](./05-data.md), they will come from a REST API.
 
 ```ts title="src/data/products.ts"
 export interface Product {
@@ -215,7 +215,7 @@ createRoot(document.getElementById('root')!).render(
 );
 ```
 
-The styles are plain CSS for now. In step 3, Oneki UI and its theme replace them.
+The styles are plain CSS for now. In [step 3](./03-oneki-ui.md), Oneki UI and its theme replace them.
 
 ```css title="src/index.css"
 * {
@@ -297,7 +297,8 @@ alert. Every change to the code is reflected immediately in the browser.
 ## What you learned
 
 - `npm create vite@latest` creates a React + TypeScript application, `npm run dev` starts it.
-- Oneki.js needs the SWC plugin of Vite (`@vitejs/plugin-react-swc`) for the decorators of its services.
+- Oneki.js needs the SWC plugin of Vite (`@vitejs/plugin-react-swc`) for the
+  [decorators of its services](../guides/services/introduction.md#enable-the-decorators).
 - A component receives data and callbacks through its props: `ProductCard` displays a product, `ProductsPage`
   decides what happens on a click.
 

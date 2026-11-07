@@ -399,4 +399,4 @@ export default function Example() {
 
 - [`List`](list.md): a flat list of items.
 - [`Table`](table.md): data in columns.
-- `TreeSelect`: a select whose options are a tree.
+- [`TreeSelect`](../forms/tree-select.md): a select whose options are a tree.

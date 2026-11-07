@@ -25,18 +25,18 @@ Get the code of this step:
 
 ## Concepts
 
-A **service** is a class that owns a state and the methods that change it. Most features of Oneki.js are services:
+A **[service](../guides/services/introduction.md)** is a class that owns a state and the methods that change it. Most features of Oneki.js are services:
 `useGet`, the forms, the login, the notifications, ...
 
 - `@service` declares the class as a service.
 - A **reducer** (`@reducer`) is the only kind of method that can change the state. It is synchronous. In a reducer,
   `this.state` can be modified like a mutable object: Oneki.js (with [Immer](https://immerjs.github.io/immer)) builds
   the new immutable state.
-- A **saga** (`@saga`) is an asynchronous method, written as a generator (`function*`): it calls the server with
+- A **[saga](../guides/services/sagas.md)** (`@saga`) is an asynchronous method, written as a generator (`function*`): it calls the server with
   `yield` and changes the state by calling the reducers. Under the hood, it is a
   [Redux Saga](https://redux-saga.js.org).
-- A **global service** (`DefaultGlobalService`) changes the global state, and is shared by the whole application.
-  A **local service** (`DefaultLocalService`) changes the state of one component.
+- A **[global service](../guides/services/global-services.md)** (`DefaultGlobalService`) changes the global state, and is shared by the whole application.
+  A **[local service](../guides/services/local-services.md)** (`DefaultLocalService`) changes the state of one component.
 
 ## Enable the decorators
 
@@ -147,11 +147,12 @@ export default class CartService extends DefaultGlobalService<CartState> {
 ```
 
 - `addItem` modifies the draft of the state (`item.quantity += 1`, `push`): compare with the function `addToCart` of
-  step 4, which had to build a new array by hand. Delete `addToCart` from `src/data/cart.ts`.
+  [step 4](./04-global-state.md), which had to build a new array by hand. Delete `addToCart` from `src/data/cart.ts`.
 - `add` calls the reducer `addItem` with `yield`: when it returns, the state is up to date, and the saga sends it to
   the server.
 - The effect of a saga decides what happens when it is called while a previous call is in progress:
-  `SagaEffect.Latest` cancels the previous call, `SagaEffect.Every` runs both.
+  `SagaEffect.Latest` cancels the previous call, `SagaEffect.Every` runs both (see
+  [Concurrent calls](../guides/services/sagas.md#concurrent-calls)).
 
 ```ts title="src/data/cart.ts"
 // The key of the cart in the global state
@@ -483,7 +484,9 @@ still empty. Place an order: the cart is empty, on the server too.
 - `useGlobalService` returns a global service, shared by the whole application.
 - The decorators need `experimentalDecorators` in TypeScript and `tsDecorators` in the SWC plugin of Vite.
 
-The **Services** guide covers the local services, the dependency injection (`inject`) and the effects of the sagas.
+The **[Services](../guides/services/introduction.md)** guide covers the [local services](../guides/services/local-services.md),
+the [dependency injection](../guides/services/dependency-injection.md) (`inject`) and the
+[effects of the sagas](../guides/services/sagas.md#effects-of-redux-saga).
 
 ## Next step
 

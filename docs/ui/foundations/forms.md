@@ -46,8 +46,8 @@ export default function Example() {
 - `useForm()` (from `onekijs`) reads the form from a component rendered inside `<Form>`. It does not create a form:
   use `useFormController()` for that.
 
-The form itself (initial values, `form.setValue`, `form.submit`, watchers, rules, ...) is documented in the guide
-of the forms of Oneki.js.
+The form itself (initial values, `form.setValue`, `form.submit`, watchers, rules, ...) is documented in the
+[guide of the forms of Oneki.js](/docs/guides/forms/overview).
 
 ## Xxx or FormXxx
 
@@ -286,10 +286,11 @@ export default function Example() {
 
 `FormCard` and `FormBlock` group fields in a card or a block, with a title. They are containers of the form: they
 show the state of their fields (an error in a field flags the card) and can be hidden or disabled as a whole. They
-are described on their own page.
+are described on [their own page](../components/forms/form-card.md).
 
 ## Related
 
 - [Controllers](./controllers.md): `useFormController` follows the pattern of the controllers of Oneki UI.
 - [Theming](./theming.md): the tokens `label`, `fieldLayout` and `input` style the fields.
-- The page of each input lists its own props.
+- The page of each input lists its own props: see the [form components](../components/index.md#forms).
+- The [Forms guide](/docs/guides/forms/overview) of the framework: values, validations, rules and submit.

@@ -8,7 +8,7 @@ sidebar_position: 6
 # AutoComplete
 
 `AutoComplete` is a text input that suggests values while the user types. Unlike a [Select](./select.md), the user is
-free to enter a value that is not in the suggestions. `FormAutoComplete` is the same input inside a form of Oneki.js.
+free to enter a value that is not in the suggestions. `FormAutoComplete` is the same input inside a [form of Oneki.js](/docs/guides/forms/overview).
 
 ```tsx
 import { AutoComplete, FormAutoComplete } from 'onekijs-ui';
@@ -179,7 +179,7 @@ export default function Example() {
 ```
 
 The layout props of a field (`label`, `help`, `description`, `layout`, `size`, ...) are the same for all the form
-components: they are described in the Forms page of the Foundations.
+components: they are described in the [Forms page of the Foundations](../../foundations/forms.md#label-description-and-help).
 
 ## Customization
 
@@ -287,8 +287,8 @@ export default function Example() {
 (`requiredMessage`, `maxMessage`, ...).
 
 `FormAutoComplete` also accepts the props of `AutoComplete` (except `value` and `onChange`, controlled by the form)
-and the layout props of a field (`label`, `help`, `description`, `layout`, `size`, ...), described in the Forms page
-of the Foundations.
+and the layout props of a field (`label`, `help`, `description`, `layout`, `size`, ...), described in the
+[Forms page of the Foundations](../../foundations/forms.md#label-description-and-help).
 
 ## Related
 

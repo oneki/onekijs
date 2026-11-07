@@ -232,4 +232,4 @@ The props received by a `TitleComponent`:
 
 - [Accordion](./accordion.md): a list of panels where only one is open at a time.
 - [Grid](./grid.md): place cards side by side.
-- `FormCard`: a card that groups fields of a form.
+- [`FormCard`](../forms/form-card.md): a card that groups fields of a form.

@@ -64,7 +64,7 @@ export default function SsoLoginPage() {
 import { useLoginCallback } from 'onekijs';
 
 export default function SsoCallbackPage() {
-  // loads the security context, then redirects the user to the page he came from
+  // loads the security context, then redirects the user to the page they came from
   const [error] = useLoginCallback('sso');
   if (error) return <p>Error: {error.message}</p>;
   return <p>Logging in...</p>;

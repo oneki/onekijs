@@ -399,7 +399,8 @@ export default function Example() {
 
 With `fetchOnce`, the table loads all the rows in one request, then sorts and filters them in the browser. The format
 of the request and of the response (`dataKey`, `totalKey`, `method`, a custom `fetcher`, ...) is configured with the
-options of `useTableController`: they are the options of the collections of Oneki.js.
+options of `useTableController`: they are the options of the
+[collections of Oneki.js](/docs/guides/collections/remote).
 
 `dataSource` also accepts a function that returns the rows or a promise of the rows: the table calls it once, when it
 is mounted.

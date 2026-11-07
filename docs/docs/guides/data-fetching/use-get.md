@@ -113,7 +113,7 @@ export default function Example() {
 
 :::tip
 To display a list that the user filters, sorts or pages, a collection does more for you (cache, load more, query
-string): see the Collections guide.
+string): see the [Collections guide](../collections/overview.md).
 :::
 
 ## Wait before fetching
@@ -272,3 +272,4 @@ Also accepts the attributes of the native element (`RequestInit`).
 - [Sending data](./mutations.md): `usePost`, `usePut`, `usePatch`, `useDelete`.
 - [Requests](./requests.md): headers, query parameters, authentication.
 - [Caching](./caching.md): share a response between components.
+- [Tutorial, step 5: Data](../../tutorial/05-data.md): load the products of a shop with `useGet`.

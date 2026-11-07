@@ -182,3 +182,5 @@ const notificationService: NotificationService = useNotificationService();
 
 - [Display notifications](./display.md)
 - [Error handling](../error-handling/error-callbacks.md)
+- [`Notifications`](/ui/components/notifications): the component of Oneki UI that displays them
+- [Tutorial, step 8: Notifications](../../tutorial/08-notifications.md)

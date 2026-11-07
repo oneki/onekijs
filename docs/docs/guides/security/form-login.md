@@ -58,12 +58,12 @@ export default function LoginPage() {
 }
 ```
 
-The same page works with the form components of Oneki UI (`FormInput`, ...): they are fields of the same form
+The same page works with the [form components of Oneki UI](/ui/foundations/forms) (`FormInput`, ...): they are fields of the same form
 controller.
 
 When the page is mounted, `useLogin` first checks if the user is already logged in (it calls the `userinfoEndpoint`): if
 so, the user is redirected immediately, without seeing the form. After a successful login, the user is redirected to the
-page that sent him to the login page, or to `settings.routes.home`.
+page that sent them to the login page, or to `settings.routes.home`.
 
 Declare the page on the route of `settings.routes.login` (`/login` by default):
 
@@ -294,4 +294,6 @@ const [error, loading, submit, mfa] = useLogin(idpName?, options?);
 - [Login and logout pages](./login-logout-pages.md)
 - [Security context](./security-context.md)
 - [IDP settings reference](./idp-settings.md)
-- The forms guide explains `useFormController`, `<Form>` and the fields.
+- The [forms guide](../forms/overview.md) explains `useFormController`, `<Form>` and the [fields](../forms/fields.md).
+- [Tutorial, step 7: Authentication](../../tutorial/07-authentication.md): a login form, a logout link and secured
+  pages.

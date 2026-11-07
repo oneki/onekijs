@@ -67,3 +67,4 @@ detect the change with a simple comparison. Oneki.js uses [Immer](https://immerj
 - [Local state](./local-state.md)
 - [Global state](./global-state.md)
 - [Services](../services/introduction.md)
+- [Tutorial, step 4: Global state](../../tutorial/04-global-state.md): a cart shared by the pages.

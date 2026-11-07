@@ -8,8 +8,8 @@ sidebar_position: 7
 # TreeSelect
 
 `TreeSelect` is a [Select](./select.md) whose options are displayed as a tree: categories, folders, an organization
-chart, ... The user expands the folders and chooses a node. `FormTreeSelect` is the same select inside a form of
-Oneki.js.
+chart, ... The user expands the folders and chooses a node. `FormTreeSelect` is the same select inside a
+[form of Oneki.js](/docs/guides/forms/overview).
 
 ```tsx
 import { FormTreeSelect, TreeSelect, useTreeSelectController } from 'onekijs-ui';
@@ -222,7 +222,7 @@ export default function Example() {
 
 The validators of the form fields work on a tree select: `required` and, with `multiple`, `max` (the maximal number of
 chosen nodes). The layout props of a field (`label`, `help`, `description`, `layout`, `size`, ...) are the same for
-all the form components: they are described in the Forms page of the Foundations.
+all the form components: they are described in the [Forms page of the Foundations](../../foundations/forms.md#label-description-and-help).
 
 ## Controlling the tree
 
@@ -324,11 +324,11 @@ accept its display props: `gap` (the indentation of a level), `paddingLeft`, `pa
 `<validator>Message` prop to replace its error message (`requiredMessage`, `maxMessage`, ...).
 
 `FormTreeSelect` also accepts the props of `TreeSelect` (except `value` and `onChange`, controlled by the form) and the
-layout props of a field (`label`, `help`, `description`, `layout`, `size`, ...), described in the Forms page of the
-Foundations.
+layout props of a field (`label`, `help`, `description`, `layout`, `size`, ...), described in the
+[Forms page of the Foundations](../../foundations/forms.md#label-description-and-help).
 
 ## Related
 
 - [Select](./select.md): the same select with a flat list of options.
 - [AutoComplete](./autocomplete.md): a text input that suggests values.
-- Tree: the tree component, to display a hierarchy outside of a select.
+- [Tree](../data-display/tree.md): the tree component, to display a hierarchy outside of a select.

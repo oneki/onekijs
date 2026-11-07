@@ -402,4 +402,4 @@ The props received by a `TitleComponent`:
 
 - [Accordion](./accordion.md): sections stacked vertically.
 - [Dashboard](./dashboard.md): the layout of the whole application.
-- `Wizard`: tabs that the user goes through in order, with a validation at each step.
+- [`Wizard`](../navigation/wizard.md): tabs that the user goes through in order, with a validation at each step.

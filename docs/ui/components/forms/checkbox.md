@@ -7,8 +7,8 @@ sidebar_position: 3
 
 # Checkbox
 
-`Checkbox` toggles a boolean: an option, a consent, a filter. `FormCheckbox` is the same checkbox inside a form of
-Oneki.js, bound to a field whose value is `true` or `false`.
+`Checkbox` toggles a boolean: an option, a consent, a filter. `FormCheckbox` is the same checkbox inside a
+[form of Oneki.js](/docs/guides/forms/overview), bound to a field whose value is `true` or `false`.
 
 ```tsx
 import { Checkbox, FormCheckbox } from 'onekijs-ui';
@@ -179,8 +179,8 @@ Also accepts the attributes of the native element (`DOMAttributes`).
 <!-- props:end -->
 
 `FormCheckbox` also accepts the props of `Checkbox` (except `value` and `onChange`, controlled by the form) and the
-layout props of a field (`label`, `help`, `description`, `layout`, `size`, ...), described in the Forms page of the
-Foundations.
+layout props of a field (`label`, `help`, `description`, `layout`, `size`, ...), described in the
+[Forms page of the Foundations](../../foundations/forms.md#label-description-and-help).
 
 ## Related
 

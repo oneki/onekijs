@@ -312,3 +312,4 @@ createReduxStore(initialState?: AnonymousObject, middlewares?: Middleware[]): Ap
 - [Routing](../routing/routes.md)
 - [Global state](../state-management/global-state.md)
 - [Error boundary](../error-handling/error-boundary.md)
+- [Tutorial, step 2: Navigation](../../tutorial/02-navigation.md): start an application with `<App>`.

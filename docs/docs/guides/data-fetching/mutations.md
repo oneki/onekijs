@@ -221,4 +221,6 @@ The options of `AppFetchOptions`, plus:
 
 - [Fetching data](./use-get.md)
 - [Errors](./errors.md)
-- The Forms guide: fields, validation and submit.
+- The [Forms guide](../forms/overview.md): fields, [validation](../forms/validation.md) and
+  [submit](../forms/values.md#submit).
+- [Tutorial, step 6: Forms](../../tutorial/06-forms.md): send an order with `usePost`.

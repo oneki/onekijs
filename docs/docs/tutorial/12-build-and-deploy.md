@@ -90,7 +90,7 @@ long time, and never cache `index.html`, which refers to them.
 ## Serve the application under a path
 
 When the application is not served at the root of the domain (`https://example.com/shop/`), give the path to Vite
-(for the URLs of the assets) and to `<App>` (for the routes and the links):
+(for the URLs of the assets) and to [`<App>`](../guides/application/app.md#base-path) (for the routes and the links):
 
 ```ts title="vite.config.ts"
 export default defineConfig({
@@ -108,7 +108,7 @@ URL of the translations, for example, becomes `url: '/shop/locales'` in `setting
 
 ## Settings per environment
 
-The settings often change between the environments: the URL of the identity provider, a key of an external service,
+The [settings](../guides/application/settings.md) often change between the environments: the URL of the identity provider, a key of an external service,
 an email address, ... There are two ways to set them.
 
 ### At build time
@@ -191,7 +191,9 @@ createRoot(document.getElementById('root')!).render(
 - Under a path, set `base` in Vite and `basename` in `<App>`.
 - The settings per environment come from `.env` files at build time, or from a promise given to `<App>` at run time.
 
-The **Application** guide describes `<App>` and all its settings.
+The **Application** guide describes [`<App>`](../guides/application/app.md), the
+[settings per environment](../guides/application/settings.md#values-per-environment) and
+[all the settings](../guides/application/settings-reference.md).
 
-Congratulations, you have completed the tutorial! Continue with the **guides** to explore each feature of Oneki.js,
-and with the documentation of **Oneki UI** to discover its components.
+Congratulations, you have completed the tutorial! Continue with the **[guides](../guides/overview.md)** to explore each feature of
+Oneki.js, and with the documentation of **[Oneki UI](/ui/components)** to discover its components.

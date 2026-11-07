@@ -25,12 +25,12 @@ Get the code of this step:
 
 ## Concepts
 
-- **The default handling**: when a request of `useGet`, `usePost`, ... fails and you don't handle the error, `<App>`
+- **[The default handling](../guides/error-handling/error-callbacks.md#without-onerror)**: when a request of `useGet`, `usePost`, ... fails and you don't handle the error, `<App>`
   catches it and displays it in an error notification. Open `/products/42` in the previous step: the notification
   says that the product does not exist, but the page keeps loading.
-- **`onError`**: the hooks that send a request accept an `onError` callback. It receives the error (with the
+- **[`onError`](../guides/error-handling/error-callbacks.md)**: the hooks that send a request accept an `onError` callback. It receives the error (with the
   `message` returned by the server) and replaces the default handling.
-- **Error boundary**: when a component throws an error during its rendering, React removes the whole application from
+- **[Error boundary](../guides/error-handling/error-boundary.md)**: when a component throws an error during its rendering, React removes the whole application from
   the page. `<App ErrorBoundaryComponent={...}>` displays your component instead.
 
 ## Handle the errors of the API
@@ -272,7 +272,8 @@ open the products, then remove the line.
 - `<App ErrorBoundaryComponent={...}>` displays your error page when a component throws an error during its
   rendering.
 
-The **Error handling** guide describes the error boundary and the error callbacks in depth.
+The **Error handling** guide describes the [error boundary](../guides/error-handling/error-boundary.md) and the
+[error callbacks](../guides/error-handling/error-callbacks.md) in depth.
 
 ## Next step
 

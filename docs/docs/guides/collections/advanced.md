@@ -53,7 +53,7 @@ expects the filter as JSON encoded in base64, the format of `urlSerializer`) or 
 
 ## Brokers
 
-A broker drives several collections with one query. The Oneki UI table uses one for its select columns: every row has
+A broker drives several collections with one query. The Oneki UI [table](/ui/components/table) uses one for its select columns: every row has
 its own select, and a filter added to the broker is applied to all of them.
 
 Create a `DefaultCollectionBroker` with a data source (array or URL) and the initial query options. A collection
