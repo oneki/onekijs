@@ -111,7 +111,7 @@ code: it handles the locale and works the same way with Next.js.
 | ---- | ------- |
 | `useLocation()` | The current location (see below). |
 | `useQuery()` | The parameters of the query string: `?category=phones&tag=a&tag=b` gives `{ category: 'phones', tag: ['a', 'b'] }`. A parameter without value is `null`. |
-| `useParams()` | The parameters of the path declared in the route (`/products/:productId`). With `onekijs`, it is React Router's `useParams`. With `onekijs-next`, use `useParams` from `next/navigation` (see [routes](./routes.md#nextjs)). |
+| `useParams()` | The dynamic segments of the route: `/products/:productId` with `onekijs` (it is React Router's `useParams`), `app/products/[productId]` with `onekijs-next` (as `useParams` of `next/navigation`). Both give `{ productId: '1' }` for `/products/1`. |
 | `useHistory()` | The last locations visited in the application, the most recent first (20 at most). |
 
 The location returned by `useLocation()`:

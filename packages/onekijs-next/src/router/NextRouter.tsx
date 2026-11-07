@@ -1,4 +1,5 @@
 import {
+  AnonymousObject,
   BaseRouter,
   LinkProps,
   Location,
@@ -119,12 +120,15 @@ export default class NextRouter extends BaseRouter {
   //   sesssionStorage.setItem('onekijs.from_route', fromRoute);
   // }
 
-  sync(pathname: string, search: string, nativeRouter: AppRouterNavigation): void {
+  /**
+   * @param params the dynamic segments of the route, as returned by `useParams` of `next/navigation`
+   */
+  sync(pathname: string, search: string, nativeRouter: AppRouterNavigation, params: AnonymousObject = {}): void {
     const asPath = search ? `${pathname}?${search}` : pathname;
     const location = toLocation(asPath, this.settings);
     this.nativeRouter = nativeRouter;
     this.route = pathname;
-    this.params = Object.fromEntries(new URLSearchParams(search));
+    this.params = params;
     this._pushLocation(location);
   }
 

@@ -174,12 +174,18 @@ export default async function ProductPage({ params }: { params: Promise<{ produc
 }
 ```
 
-In a client component, read the parameters of the path with `useParams` from `next/navigation`.
+In a client component, read the parameters of the path with `useParams` of `onekijs-next` (or of `next/navigation`):
 
-:::caution
-`useParams` exported by `onekijs-next` returns the parameters of the query string, not the parameters of the path.
-Use `useParams` from `next/navigation` (or the `params` prop of the page) for the dynamic segments.
-:::
+```tsx title="src/app/products/[productId]/ProductTitle.tsx"
+'use client';
+
+import { useParams } from 'onekijs-next';
+
+export default function ProductTitle() {
+  const { productId } = useParams();
+  return <h1>Product {productId}</h1>;
+}
+```
 
 ## Secure a route
 

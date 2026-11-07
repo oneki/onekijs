@@ -69,12 +69,12 @@ with `usePathname()` of `next/navigation`. You can also use `next/link` directly
 | ---- | ------- |
 | `useLocation()` (`onekijs-next`) | The current location of Oneki.js: `pathname`, `query`, `hash`, `href`, ... |
 | `useQuery()` (`onekijs-next`) | The parameters of the query string, as an object. |
-| `useParams()` (`onekijs-next`) | The parameters of the query string too (`?page=2` gives `{ page: '2' }`): not the dynamic segments. |
-| `useParams()` (`next/navigation`) | The dynamic segments of the route (`[productId]`). |
+| `useParams()` (`onekijs-next`) | The dynamic segments of the route, as `useParams()` of `next/navigation`: `{ locale: 'en', productId: '1' }` for `app/[locale]/products/[productId]`. A catch-all segment (`[...slug]`) gives an array. |
 | `usePathname()`, `useSearchParams()` (`next/navigation`) | The path and the query string, as given by Next.js. |
 
-For the dynamic segments, use the `params` of the page in a Server Component, or `useParams` of `next/navigation` in a
-Client Component:
+For the dynamic segments, use the `params` of the page in a Server Component, or `useParams()` in a Client Component.
+The query string is not in `useParams()`: read it with `useQuery()`. A Server Component can also give the segments to a
+Client Component as props:
 
 ```tsx title="src/app/products/[productId]/page.tsx"
 import ProductDetails from './ProductDetails';

@@ -180,8 +180,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 The [Next.js guide](../nextjs/setup.md) describes the new setup, including the decorators (a `.babelrc`) and Oneki UI,
 and [Internationalization with Next.js](../i18n/nextjs.md) the `[locale]` segment.
 
-The `useParams` hook of `onekijs-next` returns the parameters of the query string. For the dynamic segments of a route,
-use the `params` of the page or `useParams` of `next/navigation`.
+The `useParams` hook of `onekijs-next` returns the dynamic segments of the route, as `useParams` of `next/navigation`.
+It no longer contains the parameters of the query string: read them with `useQuery()`.
 
 ## 5. Oneki UI: styled-components 6 and Floating UI
 
