@@ -3,6 +3,10 @@ import { get, isNullOrEmpty } from '../utils/object';
 import { FormValueListener } from './typings';
 import useForm from './useForm';
 
+/**
+ * Returns the value of a field of the enclosing `<Form>` (all the values without name) and re-renders the
+ * component when it changes.
+ */
 const useValue = (fieldName?: string): any => {
   const form = useForm();
   const id = useId();

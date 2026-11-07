@@ -49,9 +49,8 @@ export interface FieldProps<T extends object = any> {
 
 export type FieldOptions<T = any> = FormMetadata & {
   /**
-   * The label is placed in front of the field (if the layout is horizontal) or above the field (if the layout is vertical).
-   * It should describe in one word the value expected by the field
-   * The label is not rendered if the noLabel option is active. If the noLabel option is not active, an empty label always takes up space in the form (to maintain alignment).
+   * The label of the field, displayed in front of the field (horizontal layout) or above it (vertical layout) by the
+   * Oneki UI fields, and used in the error messages of the form.
    *
    * @example First Name
    * @remarks #important#
@@ -59,33 +58,24 @@ export type FieldOptions<T = any> = FormMetadata & {
   label?: string;
 
   /**
-   * The default value of the field if no specific value has been specified
-   * A value can be passed to field
-   *   * either manually by the user filling the form
-   *   * via the setValue of the form controller (if the field is inside a <Form> component)
-   *   * via an initial value transmitted to the form
+   * The value of the field when the initial values of the form don't contain one.
    *
    * @remarks #important#
    */
   defaultValue?: T;
 
   /**
-   * Controls when the field becomes active for **visual** validations
-   * The field is always validated (to prevent a submit with invalid data) but to avoid overwhelming the user, it's possible to delay the visual effect of an error
-   * Valid values are
-   *   * blur: a possible error or warning is only displayed when the user leaves the field (if he never enters the field, the error is shown when he clicks on the submit button)
-   *   * load: a possible error or warning is immediately displayed when the field is rendered in the form
-   *   * focus: a possible error or warning is displayed when the user enters the field (if he never enters the field, the error is shown when he clicks on the submit button)
-   *   * change: a possible error or warning is displayed when the user makes a modification in the field (if he never enters the field, the error is shown when he clicks on the submit button)
-   *   * submit: a possible error or warning is only displayed when the user clicks on the submit button
+   * When the errors of the field become visible (the field is always validated): `blur` (when the user leaves the
+   * field), `change` (at the first change), `focus` (when the user enters the field), `load` (immediately) or
+   * `submit`. A submit always shows all the errors. By default, the `touchOn` of the form.
    *
-   * @defaultValue blur
+   * @defaultValue 'blur'
    */
   touchOn?: TouchOnType;
 
   /**
-   * Indicates that the content of the field is sensitive and should not appear in plain text on the summary page.
-   * Should generally not be redefined since sensitive fields like <input type="password"> already activate this setting
+   * The value is sensitive: it is masked in the summary of the form (Oneki UI). The password inputs set it
+   * automatically.
    *
    * @defaultValue false
    */
@@ -157,20 +147,51 @@ export type FormFieldValueDisplayerProps<T = any> = {
   value: T;
 };
 
+/**
+ * The configuration of a form, passed as props of `<Form>`.
+ */
 export type FormConfig = {
+  /**
+   * When the errors of the fields become visible (the default `touchOn` of every field): `blur`, `load`,
+   * `focus`, `change` or `submit`
+   *
+   * @defaultValue 'blur'
+   */
   touchOn?: TouchOnType;
+  /**
+   * Called instead of `onSubmit` when the user submits a form with errors. Receives the fields in error
+   * (`{ name: message }`) and the values.
+   */
   onError?: FormErrorCallback;
+  /**
+   * Called with the values when the user submits a valid form. If it returns a promise, the form stays in the
+   * `submitting` state until the promise is settled.
+   */
   onSubmit: FormSubmitCallback;
+  /**
+   * Called instead of `onSubmit` when the user submits a form with warnings (and no error). Without it,
+   * `onSubmit` is called.
+   */
   onWarning?: FormWarningCallback;
+  /** Width of the labels (1 to 12 columns) for a horizontal layout (Oneki UI fields) */
   labelWidth?: FormLabelWidth;
+  /** Width of the labels on extra small screens */
   xsLabelWidth?: FormLabelWidth;
+  /** Width of the labels on small screens */
   smLabelWidth?: FormLabelWidth;
+  /** Width of the labels on medium screens */
   mdLabelWidth?: FormLabelWidth;
+  /** Width of the labels on large screens */
   lgLabelWidth?: FormLabelWidth;
+  /** Width of the labels on extra large screens */
   xlLabelWidth?: FormLabelWidth;
+  /** Position of the labels of the Oneki UI fields: `vertical` (above), `horizontal` (left) or `table` */
   layout?: FormLayout;
+  /** Rendered instead of the form while the initial values are loading */
   LoadingComponent?: React.FC;
+  /** The size of the Oneki UI fields */
   fieldSize?: 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
+  /** Edits an existing object: only the fields with `editable` are enabled */
   reconfigure?: boolean;
 };
 
@@ -233,36 +254,30 @@ export type FormListenerType = 'valueChange' | 'validationChange' | 'submittingC
 
 export type FormMetadata = {
   /**
-   * The visibility of the field
-   * If the field is managed by a form, changing this value will have no effect, and this property should only be used to set the initial visibility.
+   * The initial visibility of the field. Afterwards, use `form.show()` / `form.hide()`: a change of this prop has no
+   * effect. A hidden field is not checked by its `required` validator.
    *
    * @defaultValue true
    * @remarks #important#
    */
   visible?: boolean;
   /**
-   * Indicates if the field is disabled.
-   * If the field is managed by a form, changing this value will have no effect, and this property should only be used to set the initial value.
-   * If the field is container
-   *   * if it's disabled, any field inside the container will also be disabled
-   *   * if it's enabled, any field inside the container will be disabled or enabled depending on their own disabled property
+   * The initial disabled state of the field. Afterwards, use `form.enable()` / `form.disable()`: a change of this
+   * prop has no effect. Disabling a container disables the fields inside it.
    *
    * @defaultValue false
    * @remarks #important#
    */
   disabled?: boolean;
   /**
-   * Indicates if the field is editable.
-   * This property is only used whan the field is managed by a form and the form is marked as a reconfiguration
+   * The field stays enabled when the form is a reconfiguration (`<Form reconfigure>`), where the other fields are
+   * disabled.
    *
    * @defaultValue false
    */
   editable?: boolean;
   /**
-   * Indicates if the field is read only
-   * A read only field can never be enabled (while a disabled field can)
-   *
-   * If the field is managed by a form, changing this value will have no effect, and this property should only be used to set the initial value.
+   * The field is disabled and can never be enabled (`form.enable()` has no effect).
    *
    * @defaultValue false
    */
@@ -275,8 +290,23 @@ export type FormMetadataListener = (
   watch: string,
 ) => any;
 
+/**
+ * Options of `useFormController`, read once, when the controller is created.
+ */
 export interface FormOptions {
+  /**
+   * When the initial values are loaded asynchronously: number of milliseconds before the `LoadingComponent`
+   * of `<Form>` is displayed (nothing is displayed before)
+   *
+   * @defaultValue 0
+   */
   delayLoading?: number;
+  /**
+   * An object stored next to the values (read with `form.getContext()`, changed with `form.setContext()`).
+   * The rules can use it in their conditions under the `$context` key.
+   *
+   * @defaultValue {}
+   */
   initialContext?: AnonymousObject;
 }
 
@@ -312,7 +342,13 @@ export type FormValueListener<T = any, W = string> = (value: T, previousValue: T
 export type FormWarningCallback = (fields: Field[], values?: AnonymousObject) => void;
 
 export type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
+  /** The name of the field: its path in the values of the form (`address.street`) */
   name: string;
+  /**
+   * When the errors of the field become visible. By default, the `touchOn` of the form.
+   *
+   * @defaultValue 'blur'
+   */
   touchOn?: TouchOnType;
 } & ValidatorsType;
 
@@ -329,7 +365,10 @@ export type Ruler = (...args: any[]) => void;
 
 export type SelectProps = React.InputHTMLAttributes<HTMLInputElement> & ValidatorsType;
 
-export type SubmitButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & { showErrors?: boolean };
+export type SubmitButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+  /** Lists the fields in error in the `title` (tooltip) of the button */
+  showErrors?: boolean;
+};
 
 export type TextareaProps = React.InputHTMLAttributes<HTMLInputElement> & ValidatorsType;
 
@@ -435,14 +474,7 @@ export type ValidatorsType = {
   /**
    * The error message when the field value does not contain at least x characters (for a single-value field) or x items (for a multi-value field)
    *
-   * @defaultValue
-   * ```
-   * ** Single-value field**
-   * Invalid value. Must contain at least ${minLength} character${minLength > 1 ? 's' : ''}
-   *
-   * ** Multi-value field**
-   * Invalid value. Must contain at least ${minLength} element${minLength > 1 ? 's' : ''}
-   * ```
+   * @defaultValue Invalid value. Must contain at least ${minLength} characters (or elements for a multi-value field)
    */
   minLengthMessage?: string;
   /**
@@ -455,14 +487,7 @@ export type ValidatorsType = {
   /**
    * The error message when the field value does not contain at most x characters (for a single-value field) or x items (for a multi-value field)
    *
-   * @defaultValue
-   * ```
-   * ** Single-value field**
-   * Invalid value. Must contain at most ${maxLength} character${maxLength > 1 ? 's' : ''}
-   *
-   * ** Multi-value field**
-   * Invalid value. Must contain at most ${maxLength} element${maxLength > 1 ? 's' : ''}
-   * ```
+   * @defaultValue Invalid value. Must contain at most ${maxLength} characters (or elements for a multi-value field)
    */
   maxLengthMessage?: string;
   /**
@@ -475,14 +500,7 @@ export type ValidatorsType = {
   /**
    * The error message when the field value is lesser than x (for a single-value field) or does not contain at least x items (for a multi-value field)
    *
-   * @defaultValue
-   * ```
-   * ** Single-value field**
-   * Invalid value. Must be greater than or equal to ${min}
-   *
-   * ** Multi-value field**
-   * Invalid value. Must contain at least ${min} element${min > 1 ? 's' : ''}
-   * ```
+   * @defaultValue Invalid value. Must be greater than or equal to ${min} (or: Must contain at least ${min} elements)
    */
   minMessage?: string;
   /**
@@ -495,14 +513,7 @@ export type ValidatorsType = {
   /**
    * The error message when the field value is greater than x (for a single-value field) or does not contain at most x items (for a multi-value field)
    *
-   * @defaultValue
-   * ```
-   * ** Single-value field**
-   * Invalid value. Must be lesser than or equal to ${max}
-   *
-   * ** Multi-value field**
-   * Invalid value. Must contain at most ${max} element${max > 1 ? 's' : ''}
-   * ```
+   * @defaultValue Invalid value. Must be lesser than or equal to ${max} (or: Must contain at most ${max} elements)
    */
   maxMessage?: string;
   /**
@@ -512,7 +523,7 @@ export type ValidatorsType = {
    */
   integer?: boolean;
   /**
-   * The error message when the field value is not an email
+   * The error message when the field value is not an integer
    *
    * @defaultValue Invalid value. Must be an integer
    */
@@ -525,29 +536,10 @@ export type ValidatorsType = {
    * @example
    * ```tsx
    * const customValidators: AnonymousObject<Validator> = {
-   *   inRange: (value) => {
-   *     if (isNullOrEmpty(value) || (value >= 2 && value <= 5)) {
-   *       return {
-   *          valid: true,
-   *          message: undefined,
-   *       }
-   *     }
-   *     return {
-   *       valid: false,
-   *       message: 'Invalid value. Must be between 2 and 5',
-   *     }
-   *   },
-   *   unique: {
-   *     async: true
-   *     validator: async (value) => {
-   *        // do a request to the server
-   *        const isUnique = await asyncGet(`/check/${value}`);
-   *        return {
-   *          valid: isUnique,
-   *          message: isUnique ? undefined : 'Invalid value, must be unique'
-   *        }
-   *     }
-   *   }
+   *   inRange: (value) => ({
+   *     valid: isNullOrEmpty(value) || (value >= 2 && value <= 5),
+   *     message: 'Invalid value. Must be between 2 and 5',
+   *   }),
    * }
    *
    * return <FormInput validators={customValidators} />
@@ -561,8 +553,11 @@ export type ValidatorFunction = ValidatorSyncFunction | ValidatorAsyncFunction;
 export type ValidatorSyncFunction = (value: any) => ValidationResult;
 export type ValidatorAsyncFunction = (value: any) => Promise<ValidationResult>;
 export type ValidatorObject = {
+  /** The validator returns a promise */
   async?: boolean;
+  /** The validator is ignored (changed by `form.disableValidator` / `form.enableValidator`) */
   disabled?: boolean;
+  /** Returns `{ valid, message }` for a value */
   validator: ValidatorFunction;
 };
 

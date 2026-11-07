@@ -5,6 +5,13 @@ import FieldValidation, { defaultValidation } from './FieldValidation';
 import { FormValidationListener } from './typings';
 import useForm from './useForm';
 
+/**
+ * Returns the validation (`status`, `code`, `message`) of a field, or of a group of fields with a common prefix,
+ * of the enclosing `<Form>`, and re-renders the component when it changes.
+ *
+ * @param name - the field (all the fields when empty)
+ * @param touchedOnly - ignores the errors of the fields that are not touched yet (default `true`)
+ */
 const useValidation = (name = '', touchedOnly = true): FieldValidation | ContainerValidation => {
   const form = useForm();
   const id = useId();

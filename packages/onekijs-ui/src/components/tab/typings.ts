@@ -3,18 +3,61 @@ import { ReactNode } from 'react';
 import { TabsService } from './TabsService';
 
 export type TabProps = {
+  /**
+   * Makes this tab the active one when the tabs are displayed. Without it, the first tab is active. Read once: use
+   * the controller to activate a tab afterwards
+   *
+   * @defaultValue false
+   */
   active?: boolean;
+  /**
+   * The title of the tab, displayed in the list of titles
+   */
   title: string;
+  /**
+   * Stored in the state of the tab (`member.visible`, changed by `controller.hide()` / `controller.show()`). The
+   * default title does not hide an invisible tab: use a custom `TitleComponent`. An invisible tab is never activated
+   * when the tabs are displayed
+   *
+   * @defaultValue true
+   */
   visible?: boolean;
+  /**
+   * Stored in the state of the tab (`member.closable`). The default title does not display a close button: use a
+   * custom `TitleComponent`
+   *
+   * @defaultValue false
+   */
   closable?: boolean;
+  /**
+   * Prevents the user from activating the tab with a click on its title
+   *
+   * @defaultValue false
+   */
   disabled?: boolean;
+  /**
+   * An icon displayed before the title
+   */
   icon?: ReactNode;
+  /**
+   * The identifier of the tab, used by the controller (`controller.activate(uid)`, ...). Must be unique. Defaults
+   * to the title
+   */
   uid?: string;
+  /**
+   * A CSS class added to the content of the tab
+   */
   className?: string;
 };
 
 export type TabTitleProps<M extends TabState = TabState> = {
+  /**
+   * The state of the tab: `uid`, `title`, `icon`, `active`, `disabled`, `visible`, `closable`, ...
+   */
   member: M;
+  /**
+   * Activates the tab (does nothing if it is disabled). Call it on a click
+   */
   onActivate: (member: M) => void;
 };
 
@@ -37,13 +80,47 @@ export type TabState = {
 };
 
 export type TabsProps = {
+  /**
+   * The component that renders the titles and the content of the tabs
+   *
+   * @defaultValue TabsContainer
+   */
   Component?: FCC<Omit<TabsProps, 'Component'>>;
+  /**
+   * The component that renders the title of a tab
+   *
+   * @defaultValue TabTitle
+   */
   TitleComponent?: React.FC<TabTitleProps>;
+  /**
+   * A CSS class added to the root element (`o-tabs`)
+   */
   className?: string;
+  /**
+   * The duration (in ms) of the fade-in of the content of a tab when it is activated. Ignored when a `controller` is
+   * given: pass it to `useTabsController({ animate })`
+   *
+   * @defaultValue 300
+   */
   animate?: number;
+  /**
+   * The controller created by `useTabsController`, to activate, disable, hide or rename the tabs from your code
+   */
   controller?: TabsService;
+  /**
+   * Not supported: the prop is accepted but never called
+   */
   onAdd?: AnyFunction;
+  /**
+   * `horizontal`: the titles are above the content. `vertical`: the titles are on the left of the content
+   *
+   * @defaultValue 'horizontal'
+   */
   layout?: 'horizontal' | 'vertical';
+  /**
+   * Called when the user clicks on the title of an enabled tab. When defined, it replaces the default behaviour: the
+   * tab is not activated, call `controller.activate(tab.uid)` yourself
+   */
   onActivate?: (tab: TabState) => void;
 };
 

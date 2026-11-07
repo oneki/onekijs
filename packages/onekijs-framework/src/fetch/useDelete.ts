@@ -5,6 +5,12 @@ import { FetchState } from '../types/fetch';
 import { AppExtraFetchOptions, AppFetchOptions } from './typings';
 import { useFetchOptions } from './useFetchOptions';
 
+/**
+ * Returns a function that sends a DELETE request.
+ *
+ * @returns `[del, loading]`: `del(extraOptions?)` sends the request (it returns nothing), `loading` is `true`
+ * while a request is in progress
+ */
 const useDelete = (
   url: string,
   options: AppFetchOptions = {},

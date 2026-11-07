@@ -5,6 +5,9 @@ import { FetchMethod, FetchState } from '../types/fetch';
 import { AppExtraFetchOptions, AppFetchOptions } from './typings';
 import { useFetchOptions } from './useFetchOptions';
 
+/**
+ * The implementation of `usePost`, `usePut` and `usePatch`, with the method as a parameter.
+ */
 const usePostPutPatch = <T = any>(
   url: string,
   method: FetchMethod,

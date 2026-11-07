@@ -4,6 +4,19 @@ import { FCC } from '../types/core';
 import DefaultAuthErrorComponent from './DefaultAuthErrorComponent';
 import useSecurityContext from './useSecurityContext';
 
+/**
+ * Wraps a component so it is displayed only to a logged-in user. A user who is not logged in is redirected to
+ * `settings.routes.login`; a user rejected by the validator sees the error component (code 403). The wrapped
+ * component receives the props `securityContext` and `auth`.
+ *
+ * ```ts
+ * export default secure(AdminPage, (securityContext) => securityContext.roles?.includes('admin'));
+ * ```
+ *
+ * @param Component the component to protect
+ * @param validator receives the security context and returns `false` to reject the user
+ * @param options `ErrorComponent` (receives `error: { code }`, 401 or 403), `LoadingComponent`, `identity`
+ */
 export const secure = (
   Component: ElementType,
   validator?: (securityContext: any) => boolean,

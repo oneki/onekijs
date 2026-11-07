@@ -2,6 +2,10 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { FormMetadata, FormMetadataListener } from './typings';
 import useForm from './useForm';
 
+/**
+ * Returns the metadata (`visible`, `disabled`, `readOnly`, `editable`) of a field or a container of the
+ * enclosing `<Form>`, and re-renders the component when they change.
+ */
 const useFormMetadata = (fieldName: string): FormMetadata => {
   const form = useForm();
   const id = useId();

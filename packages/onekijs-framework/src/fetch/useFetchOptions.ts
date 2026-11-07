@@ -6,6 +6,10 @@ import { FetchOptions } from '../types/fetch';
 import { clone } from '../utils/object';
 import { AppFetchOptions } from './typings';
 
+/**
+ * Converts the options of a hook (`onError` / `onSuccess`, which can be routes) into `FetchOptions`
+ * (`onFetchError` / `onFetchSuccess`). The result is computed once, at the first render.
+ */
 export function useFetchOptions<T = any>(options: AppFetchOptions<T>): FetchOptions<T> {
   const appContext = useAppContext();
   const router = useRouter();

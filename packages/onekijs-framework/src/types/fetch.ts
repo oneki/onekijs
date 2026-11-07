@@ -28,13 +28,47 @@ export type Fetcher<R = any> = (
   options?: FetchOptions<R>,
 ) => Promise<R>;
 
+/**
+ * Options of a request sent by the framework (`asyncHttp`, `asyncGet`, ..., `FetchService` and the collections).
+ * The options of the standard `fetch` function (`RequestInit`: `credentials`, `mode`, `signal`, ...) are also
+ * accepted and passed to `fetch`.
+ */
 export interface FetchOptions<R = any> extends Omit<RequestInit, 'method' | 'url'> {
+  /**
+   * Called with the error when the request fails. Without this callback, the error is thrown.
+   */
   onFetchError?: ErrorCallback;
+  /**
+   * Called with the parsed response when the request succeeds.
+   * For a collection, the callback can return a new value that replaces the response (to adapt the format of
+   * the server).
+   */
   onFetchSuccess?: (result: R) => void | R | Promise<undefined | R>;
+  /**
+   * Number of milliseconds to wait before setting the `loading` flag to `true`. A fast response never shows a
+   * loading indicator.
+   *
+   * @defaultValue 0
+   */
   delayLoading?: number;
+  /**
+   * The credentials added to the `Authorization` header: `{ token: { access_token } }` or `{ token: '...' }`
+   * for `Bearer <token>`, `{ basic: { user, password } }` for `Basic <base64>`.
+   * The `useSecure*` hooks set it with the token of the logged-in user.
+   */
   auth?: AnonymousObject<any>;
   //headers?: AnonymousObject<string>;
+  /**
+   * Values of the path parameters of the URL: `{ id: 5 }` replaces `:id` in `/api/users/:id`.
+   */
   params?: AnonymousObject<string>;
+  /**
+   * Query parameters appended to the URL (encoded with `encodeURIComponent`): `{ q: 'a b' }` adds `?q=a%20b`.
+   */
   query?: AnonymousObject<string>;
+  /**
+   * Replaces the function that sends the request (`asyncHttp` by default). It receives the URL, the method,
+   * the body and these options and returns the parsed response.
+   */
   fetcher?: Fetcher<R>;
 }

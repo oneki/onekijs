@@ -19,6 +19,9 @@ export type DashboardBodyPanel = {
 };
 
 export type DashboardBodyPanelProps = {
+  /**
+   * A CSS class added to the body (`o-dashboard-body`)
+   */
   className?: string;
 };
 
@@ -51,24 +54,64 @@ export type DashboardHorizontalPanelComponentProps = React.InputHTMLAttributes<H
   };
 
 type DashboardHorizontalProps = {
+  /**
+   * Internal: set by the dashboard when `height` is `auto`
+   */
   autoHeight?: boolean;
+  /**
+   * The height of the panel when it is collapsed. With `0`, a collapsed panel slides out of the dashboard
+   *
+   * @defaultValue 0
+   */
   collapseHeight?: string | 0;
+  /**
+   * The height of the panel (`'60px'`). `auto` uses the height of the content
+   *
+   * @defaultValue 'auto'
+   */
   height?: string | 0;
+  /**
+   * Not supported: the value is stored but not applied
+   */
   maxHeight?: string | 0;
+  /**
+   * Not supported: the value is stored but not applied
+   */
   minHeight?: string | 0;
 };
 
 export type DashboardHorizontalPanelProps = StylableProps & DashboardSidePanelProps & DashboardHorizontalProps & {
+  /**
+   * Internal: set by `DashboardHeader` and `DashboardFooter`
+   */
   area?: DashboardHorizontalArea;
 };
 
 export type DashboardProps = StylableProps & {
+  /**
+   * The component that renders the root element of the dashboard and places the panels. Extend
+   * `DashboardContainer` to change its style (for example its height, `100vh` by default)
+   *
+   * @defaultValue DashboardContainer
+   */
   ContainerComponent?: React.FC<DashboardContainerProps>;
+  /**
+   * The component meant to be displayed over the body while a floating panel is expanded (a click on it collapses
+   * the floating panels). Not rendered in this version
+   *
+   * @defaultValue DashboardOverlay
+   */
   OverlayComponent?: React.FC<DashboardOverlayProps>;
+  /**
+   * The controller created by `useDashboardController`, to collapse, expand or float the panels from your code
+   */
   controller?: DashboardService;
 };
 
 export type DashboardOverlayProps = React.InputHTMLAttributes<HTMLDivElement> & {
+  /**
+   * Indicates that a floating panel is expanded and the overlay must be visible
+   */
   show: boolean;
 };
 
@@ -79,18 +122,78 @@ export type DashboardSidePanel = Omit<Required<DashboardSidePanelProps>, 'collap
 };
 
 export type DashboardSidePanelProps = {
+  /**
+   * The duration (in ms) of the collapse / expand animation, used by `controller.collapse()` to sequence the
+   * animation (the CSS transition itself lasts 0.3s). `0` disables this sequencing
+   *
+   * @defaultValue 300
+   */
   animation?: number;
+  /**
+   * Not supported: the value is ignored. Change the color in the theme (`theme.dashboard.<area>.bgColor`)
+   */
   backgroundColor?: ColorPropertyTheme | string;
+  /**
+   * The initial collapsed state of the panel on every size of dashboard. Overridden by `collapseSmall`,
+   * `collapseMedium` and `collapseLarge`
+   */
   collapse?: boolean;
+  /**
+   * The initial collapsed state of the panel when the dashboard is less than 768px wide
+   *
+   * @defaultValue true
+   */
   collapseSmall?: boolean;
+  /**
+   * The initial collapsed state of the panel when the dashboard is between 768px and 991px wide
+   *
+   * @defaultValue true
+   */
   collapseMedium?: boolean;
+  /**
+   * The initial collapsed state of the panel when the dashboard is at least 992px wide
+   *
+   * @defaultValue false
+   */
   collapseLarge?: boolean;
+  /**
+   * Displays the panel over the body instead of next to it, on every size of dashboard.
+   * Overridden by `floatingSmall`, `floatingMedium` and `floatingLarge`
+   */
   floating?: boolean;
+  /**
+   * Displays the panel over the body when the dashboard is less than 768px wide
+   *
+   * @defaultValue true
+   */
   floatingSmall?: boolean;
+  /**
+   * Displays the panel over the body when the dashboard is between 768px and 991px wide
+   *
+   * @defaultValue false
+   */
   floatingMedium?: boolean;
+  /**
+   * Displays the panel over the body when the dashboard is at least 992px wide
+   *
+   * @defaultValue false
+   */
   floatingLarge?: boolean;
+  /**
+   * Adds a handle on the inner edge of the panel to resize it with the mouse
+   *
+   * @defaultValue false
+   */
   resizable?: boolean;
+  /**
+   * Not supported: the value is stored but not applied
+   *
+   * @defaultValue 0
+   */
   resizerGap?: number;
+  /**
+   * Internal: indicates that the panel is being resized
+   */
   resizing?: boolean;
 };
 
@@ -107,6 +210,9 @@ export type DashboardState = {
 };
 
 export type DashboardTogglerProps = {
+  /**
+   * The side panel collapsed or expanded by a click on the toggler
+   */
   area: DashboardVerticalArea;
 };
 
@@ -125,13 +231,36 @@ export type DashboardVerticalPanelComponentProps = StylableProps & React.InputHT
   };
 
 type DashboardVerticalProps = {
+  /**
+   * Internal: set by the dashboard when `width` is `auto`
+   */
   autoWidth?: boolean;
+  /**
+   * The width of the panel when it is collapsed (`'56px'` for a rail of icons). With `0`, a collapsed panel slides
+   * out of the dashboard
+   *
+   * @defaultValue 0
+   */
   collapseWidth?: string | 0;
+  /**
+   * Not supported: the value is stored but not applied
+   */
   maxWidth?: string | 0;
+  /**
+   * Not supported: the value is stored but not applied
+   */
   minWidth?: string | 0;
+  /**
+   * The width of the panel (`'240px'`). `auto` uses the width of the content
+   *
+   * @defaultValue 'auto'
+   */
   width?: string | 0;
 };
 
 export type DashboardVerticalPanelProps = DashboardSidePanelProps & DashboardVerticalProps & {
+  /**
+   * Internal: set by `DashboardLeft` and `DashboardRight`
+   */
   area?: DashboardVerticalArea;
 };

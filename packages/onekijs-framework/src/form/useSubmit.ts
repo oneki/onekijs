@@ -5,6 +5,10 @@ import { FormSubmitListener, ValidationCode } from './typings';
 import useForm from './useForm';
 import useFormStatus from './useFormStatus';
 
+/**
+ * Returns what a submit button needs: `submit()`, `submitting` and the status of the enclosing `<Form>`
+ * (`status`, `code`, `fields`, `message`).
+ */
 const useSubmit = (): {
   submit: (e?: SyntheticEvent<Element, Event>) => void;
   submitting: boolean;

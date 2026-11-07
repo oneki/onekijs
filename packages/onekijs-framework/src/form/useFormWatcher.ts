@@ -3,6 +3,10 @@ import { NestedKeyOf, PathType } from '../types/object';
 import FormService from './FormService';
 import { FormValueListener } from './typings';
 
+/**
+ * Calls `listener(value, previousValue, watch)` every time a watched field changes (one field or an array of
+ * fields; with an array, `value` is the array of values). Returns the last value returned by the listener.
+ */
 export function useFormWatcher<T extends object = any, R = any, K extends NestedKeyOf<T> = NestedKeyOf<T>>(
   form: FormService<T>,
   watch: K,

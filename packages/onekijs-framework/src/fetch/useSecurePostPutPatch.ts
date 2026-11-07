@@ -3,6 +3,10 @@ import { FetchMethod } from '../types/fetch';
 import { AppExtraFetchOptions, AppFetchOptions } from './typings';
 import usePostPutPatch from './usePostPutPatch';
 
+/**
+ * Same as `usePostPutPatch`, with the token of the logged-in user in the `Authorization` header
+ * (`Bearer <access_token>`). The token is read in the global state (`auth.<identity>`).
+ */
 const useSecurePostPutPatch = <T = any>(
   url: string,
   method: FetchMethod,

@@ -38,7 +38,7 @@ export type SliderProps = Omit<
    */
   fillColor?: ColorPropertyTheme | Property.BackgroundColor;
   /**
-   * Format the value displayed when showValue is true
+   * Formats the value displayed with `showValue` (and announced to screen readers when it returns a string or a number)
    */
   formatValue?: (value: number) => ReactNode;
   /**
@@ -62,7 +62,7 @@ export type SliderProps = Omit<
    */
   onChange?: (value: number) => void;
   /**
-   * Display the current value next to the slider
+   * Displays the current value next to the slider
    *
    * @defaultValue false
    */
@@ -70,11 +70,11 @@ export type SliderProps = Omit<
   /**
    * The size of the slider
    *
-   * @defaultValue medium
+   * @defaultValue 'medium'
    */
   size?: TshirtSize;
   /**
-   * The status of the slider (controlled by the form when used inside a Form)
+   * The validation status of the slider: `ValidationStatus.Error` and `ValidationStatus.Warning` color the border of the thumb. In a `FormSlider`, the status comes from the validation of the field and this prop is ignored
    */
   status?: ValidationStatus;
   /**
@@ -97,13 +97,13 @@ export type FormSliderProps = SliderProps &
   FormFieldProps &
   FieldLayoutProps & {
     /**
-     * The default value of the field if no specific value has been specified
+     * The value of the field when the initial values of the form do not define it
      *
      * @defaultValue min
      */
     defaultValue?: number;
     /**
-     * Replace the default component that display the slider
+     * Replaces the component that renders the slider. It receives the props of `Slider`
      *
      * @defaultValue Slider
      */

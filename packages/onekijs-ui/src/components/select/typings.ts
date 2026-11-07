@@ -47,6 +47,12 @@ export type AutoCompleteProps<
   S extends SelectState<T, I> = SelectState<T, I>,
   C extends SelectController<T, I, S> = SelectController<T, I, S>,
 > = Omit<SelectProps<T, I, S, C>, 'mode' | 'autoCompleteSearch' | 'validateValue' | 'clickable' | 'searchable'> & {
+  /**
+   * The type of the value: `text` (the typed text, `null` when it is empty) or `number` (the typed text converted to a
+   * number, `null` when it is not a number)
+   *
+   * @defaultValue 'text'
+   */
   type?: 'text' | 'number';
 };
 
@@ -69,21 +75,54 @@ export type ControllerTreeSelectProps<
 export type FormAutoCompleteProps<T = Primitive, I extends SelectItem<T> = SelectItem<T>> = AutoCompleteProps<T, I> &
   FormFieldProps<T> &
   FieldLayoutProps & {
+    /**
+     * The value of the field when the initial values of the form do not define it (`[]` by default when `multiple` is
+     * set)
+     *
+     * @defaultValue null
+     */
     defaultValue?: T | T[] | null;
+    /**
+     * Replaces the component rendered by the field. It receives the props of `AutoComplete`
+     *
+     * @defaultValue AutoComplete
+     */
     FieldComponent?: React.FC<AutoCompleteProps<T, I>>;
   };
 
 export type FormSelectProps<T = any, I extends SelectItem<T> = SelectItem<T>> = SelectProps<T, I> &
   FormFieldProps<T> &
   FieldLayoutProps & {
+    /**
+     * The value of the field when the initial values of the form do not define it (`[]` by default when `multiple` is
+     * set)
+     *
+     * @defaultValue null
+     */
     defaultValue?: T | T[] | null;
+    /**
+     * Replaces the component rendered by the field. It receives the props of `Select`
+     *
+     * @defaultValue Select
+     */
     FieldComponent?: React.FC<SelectProps<T, I>>;
   };
 
 export type FormTreeSelectProps<T = any, I extends TreeSelectItem<T> = TreeSelectItem<T>> = TreeSelectProps<T, I> &
   FormFieldProps<T> &
   FieldLayoutProps & {
+    /**
+     * The value of the field when the initial values of the form do not define it (`[]` by default when `multiple` is
+     * set)
+     *
+     * @defaultValue null
+     */
     defaultValue?: T | T[] | null;
+    /**
+     * Replaces the component rendered by the field. It receives the props of `TreeSelect`
+     *
+     * @defaultValue TreeSelect
+     */
     FieldComponent?: React.FC<TreeSelectProps<T, I>>;
   };
 
@@ -170,10 +209,26 @@ export type SelectProps<
   S extends SelectState<T, I> = SelectState<T, I>,
   C extends SelectController<T, I, S> = SelectController<T, I, S>,
 > = SelectConfig<T, I> & {
+  /**
+   * Converts an entry of the `dataSource` into an option: `{ id, text, group, disabled, ... }`. By default, the `id` and
+   * the `text` are the entry itself (string or number) or its `id` and `text` properties (object)
+   */
   adapter?: SelectItemAdapter<T>;
   autoCompleteAdapter?: AutoCompleteAdapter<T>;
+  /**
+   * A controller created by `useSelectController`. Replaces `dataSource`, `adapter` and `fetchOnce`
+   */
   controller?: CollectionProxy<T, I, S, C>;
+  /**
+   * The options: an array of values (strings, numbers, objects), an array of `[value, label]` tuples, or the URL of an
+   * API that returns them (`{ data: [...], total: n }` or an array)
+   */
   dataSource?: T[] | [T, string][] | string;
+  /**
+   * With a URL: loads all the options in one request, then filters them in the browser
+   *
+   * @defaultValue false
+   */
   fetchOnce?: boolean;
 };
 
@@ -187,45 +242,192 @@ export type SelectBroker<
 };
 
 export type SelectConfig<T = any, I extends SelectItem<T> = SelectItem<T>> = Omit<ListConfig<T, I>, 'ItemComponent'> & {
+  /**
+   * Renders the dropdown in `document.body` instead of under the select (useful in a container that hides its overflow)
+   *
+   * @defaultValue false
+   */
   attachDropdownToBody?: boolean;
+  /**
+   * Replaces the input of the select (the field that displays the value, the tokens and the icon). It receives `SelectInputProps`
+   *
+   * @defaultValue SelectInputComponent
+   */
   InputComponent?: React.ForwardRefExoticComponent<
     React.PropsWithoutRef<SelectInputProps<T, I>> & React.RefAttributes<HTMLDivElement>
   >;
+  /**
+   * Replaces the arrow on the right of the input. `null` removes it
+   *
+   * @defaultValue SelectIconComponent
+   */
   IconComponent?: FC<SelectIconProps> | null;
+  /**
+   * @defaultValue SelectNotFoundComponent
+   */
   NotFoundComponent?: FC<SelectNotFoundProps> | null;
+  /**
+   * The text displayed when the select is empty
+   */
   placeholder?: string;
+  /**
+   * The selected value (the entry of the `dataSource`, or the first element of a `[value, label]` tuple), or an array of values when `multiple` is set
+   */
   value?: T | T[] | null;
+  /**
+   * Called with the new value when the user selects or removes an option (`null` when the select is cleared)
+   */
   onChange?: ChangeHandler<T | T[] | null>;
+  /**
+   * Called when the select gets the focus
+   */
   onFocus?: () => void;
+  /**
+   * Called when the select loses the focus
+   */
   onBlur?: () => void;
+  /**
+   * Gives the focus to the select when it is mounted
+   */
   autoFocus?: boolean;
+  /**
+   * A class name added to the root element of the select
+   */
   className?: string;
+  /**
+   * Allows several options: the value is an array, the selected options are displayed as tokens in the input
+   *
+   * @defaultValue false
+   */
   multiple?: boolean;
+  /**
+   * The validation status: `ValidationStatus.Error` and `ValidationStatus.Warning` color the border. In a `FormSelect`, the
+   * status comes from the validation of the field
+   */
   status?: ValidationStatus;
   name?: string;
+  /**
+   * The size of the select
+   *
+   * @defaultValue 'medium'
+   */
   size?: TshirtSize;
+  /**
+   * Displays a cross that clears the value. When `false` and the value is empty, the select selects the default value,
+   * or the first option. `false` by default when `required` is set
+   *
+   * @defaultValue true
+   */
   nullable?: boolean;
+  /**
+   * The number of characters to type before the options are searched and displayed
+   *
+   * @defaultValue 0
+   */
   minChars?: number;
+  /**
+   * Opens the dropdown when the select gets the focus
+   *
+   * @defaultValue false
+   */
   openOnFocus?: boolean;
+  /**
+   * Opens the dropdown when the user clicks on the input
+   *
+   * @defaultValue true
+   */
   clickable?: boolean;
+  /**
+   * Lets the user type in the input to search the options. When `false`, the input only displays the selected option
+   *
+   * @defaultValue true
+   */
   searchable?: boolean;
+  /**
+   * The width of the dropdown compared to the input: `min` (at least the width of the input), `same` or `max` (at most the width of the input)
+   *
+   * @defaultValue 'min'
+   */
   dropdownWidthModifier?: DropdownWidthModifier;
+  /**
+   * Forces the dropdown open (`true`) or closed (`false`)
+   */
   open?: boolean;
+  /**
+   * Replaces the component that renders an option (single select)
+   *
+   * @defaultValue SelectOptionComponent
+   */
   OptionComponent?: FC<SelectOptionProps<T, I>>;
   OptionGroupComponent?: FC<SelectOptionProps<T, I>>;
+  /**
+   * Replaces the content of an option (by default, its text)
+   *
+   * @defaultValue SelectOptionContent
+   */
   OptionContentComponent?: FC<SelectOptionProps<T, I>>;
+  /**
+   * Displayed in place of an option that is loading
+   *
+   * @defaultValue LoadingItem
+   */
   OptionLoadingComponent?: FC;
+  /**
+   * Replaces the component that renders an option when `multiple` is set (by default, a checkbox and the text)
+   *
+   * @defaultValue SelectOptionComponent
+   */
   MultiOptionsComponent?: FC<SelectOptionProps<T, I>>;
+  /**
+   * The duration of the animation of the dropdown, in milliseconds
+   *
+   * @defaultValue 100
+   */
   animationMs?: number;
+  /**
+   * Disables the select
+   */
   disabled?: boolean;
+  /**
+   * The value selected when the current value is not one of the options, or when the value is empty and the select is not `nullable`
+   */
   defaultValue?: T | T[] | null;
   defaultValueLoading?: boolean;
+  /**
+   * Marks the select as mandatory. A required select is not `nullable` by default
+   *
+   * @defaultValue false
+   */
   required?: boolean;
+  /**
+   * Widens the dropdown when an option is wider than the dropdown
+   *
+   * @defaultValue true
+   */
   sameWidth?: boolean;
+  /**
+   * Replaces the list of options displayed in the dropdown
+   */
   ListComponent?: React.FC<SelectListComponentProps<T, I>>;
+  /**
+   * While the user types, activates the first option that starts with the text and completes the text in the input
+   *
+   * @defaultValue true
+   */
   autoCompleteSearch?: boolean;
+  /**
+   * Converts the text typed in an `AutoComplete` into its value
+   */
   autoCompleteAdapter?: AutoCompleteAdapter<T>;
+  /**
+   * When `multiple` is set and more options are selected, the input displays "_n_ selected" instead of one token per option
+   */
   maxDisplayTokens?: number;
+  /**
+   * Checks that the value is one of the options (also after a change of the options, e.g. a filter). An invalid value is replaced by the default value, or `null`
+   *
+   * @defaultValue true
+   */
   validateValue?: boolean;
   mode?: 'default' | 'autocomplete';
 };

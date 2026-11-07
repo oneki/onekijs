@@ -7,6 +7,11 @@ import { generateUniqueId } from '../utils/string';
 import FormService from './FormService';
 import { FormValueListener } from './typings';
 
+/**
+ * Declares rules: when the watched fields change, the condition `when` is evaluated on the values and the
+ * actions are applied (`show` / `hide`, `enable` / `disable`, `set_error`, `set_value`, ...).
+ * The rules are read once, at the first render.
+ */
 export function useRule(
   form: FormService,
   rule: FormRule | FormRule[],

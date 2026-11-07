@@ -177,36 +177,154 @@ export type CollectionFetchOptions<R = any> = Omit<FetchOptions<R>, 'auth'> & {
 
 export type CollectionItemAdapter<T, I extends Item<T>> = (data: T | undefined, currentItems: AnonymousObject<I>) => I;
 
+/**
+ * Options of a collection (`useCollection` and the controllers of the UI components). The options of a request
+ * (`FetchOptions`: `delayLoading`, `onFetchError`, `headers`, ...) are also accepted. They are read once, when the
+ * collection is created.
+ */
 export interface CollectionOptions<T, I extends Item<T>> {
+  /**
+   * Entries to mark as active at creation. Note: not applied by `useCollection` in the current version, call
+   * `setActive('value', entries)` after the creation.
+   */
   active?: T[];
+  /**
+   * Converts a data entry into the metadata of its item: `id` (unique key), `text` (searched by `search` and displayed by the UI components), `selected`, `disabled`, ... By default, the `id` and `text` are the `id` and `text` properties of the data, or the data itself for a string or a number.
+   */
   adapter?: ItemAdapter<T>;
+  /**
+   * Loads a remote collection when the component mounts. With `false`, the collection waits for a call to `initialLoad()`.
+   *
+   * @defaultValue true
+   */
   autoload?: boolean;
+  /**
+   * The collection is not ready until a broker (`DefaultCollectionBroker`) subscribes it and sends it its data source and query.
+   */
   brokerable?: boolean;
+  /**
+   * Compares two data entries for `sort('asc' | 'desc')` (local collections only). The default comparator is
+   * case-insensitive for strings.
+   *
+   * @defaultValue defaultComparator
+   */
   comparator?: QuerySortComparator<T>;
+  /**
+   * Named comparators, referenced by the `comparator` property of a `sortBy` (local collections only).
+   */
   comparators?: AnonymousObject<QuerySortComparator<T>>;
+  /**
+   * The property of the server response that contains the array of entries (when the response is an object).
+   *
+   * @defaultValue 'data'
+   */
   dataKey?: string;
+  /**
+   * Entries to mark as disabled at creation. Note: not applied by `useCollection` in the current version, call
+   * `setDisabled('value', entries)` after the creation.
+   */
   disabled?: T[];
+  /**
+   * Replaces the function that sends the request (`asyncHttp`). It receives the URL, the method, the body and the fetch options (with the serialized query in `query`).
+   */
   fetcher?: CollectionFetcher<T>;
+  /**
+   * Fetches the whole remote collection once (without the paging parameters) and then filters, sorts and searches it locally.
+   */
   fetchOnce?: boolean;
+  /**
+   * The property of the server response that indicates if more entries are available (`true` / `false`).
+   *
+   * @defaultValue 'has_more'
+   */
   hasMoreKey?: string;
+  /**
+   * Entries to mark as highlighted at creation. Note: not applied by `useCollection` in the current version, call
+   * `setHighlighted('value', entries)` after the creation.
+   */
   highlighted?: T[];
+  /**
+   * The initial fields: the server is asked to return only these properties (`fields=a,b`). A local collection keeps only these properties.
+   */
   initialFields?: string[];
+  /**
+   * The initial filter: a criteria (`{ field, operator, value }`), an array of criterias / filters (combined with `and`) or a filter (`{ operator: 'and' | 'or', criterias }`).
+   */
   initialFilter?: QueryFilter | QueryFilterCriteria | QueryFilterOrCriteria[];
+  /**
+   * The initial number of entries requested to the server (paging). Ignored by a local collection.
+   */
   initialLimit?: number;
+  /**
+   * The initial index of the first entry requested to the server (paging). Ignored by a local collection.
+   */
   initialOffset?: number;
+  /**
+   * Additional query parameters sent to the server (`{ status: 'active' }` adds `status=active`).
+   */
   initialParams?: AnonymousObject;
+  /**
+   * The initial search text. A local collection keeps the items whose `text` contains it (case-insensitive by default, see `searcher`). A remote collection sends it as `search=...`.
+   */
   initialSearch?: Primitive;
+  /**
+   * The initial direction of a sort on the whole entry (`asc` or `desc`), for a collection of strings or numbers. Use `initialSortBy` for objects.
+   */
   initialSort?: QuerySortDir;
+  /**
+   * The initial sort: a field name (ascending), a `{ field, dir }` object or an array of them (the first one has priority).
+   */
   initialSortBy?: string | QuerySortBy | QuerySortBy[];
+  /**
+   * The HTTP method of the request. With a method other than GET, the query is sent as a JSON body instead of query parameters.
+   *
+   * @defaultValue HttpMethod.Get
+   */
   method?: HttpMethod;
+  /**
+   * Synchronizes the query (filter, sort, search, offset, limit) with the URL of the page: the query is written in the URL and read from it at mount (a page reload or a shared link keeps the filters).
+   *
+   * @defaultValue false
+   */
   mutateUrl?: boolean;
+  /**
+   * Called when the local query engine throws an error (local collections only).
+   */
   onQueryError?: ErrorCallback;
+  /**
+   * Called with the items returned by a query (local or remote). The returned items replace them.
+   */
   onQuerySuccess?: (result: I[]) => I[];
+  /**
+   * Replaces the engine that filters, searches and sorts a local collection (`defaultQueryEngine`).
+   */
   queryEngine?: QueryEngine<T, I>;
+  /**
+   * How `search` matches an item of a local collection: an operator applied to the `text` of the item (`i_like`, `sw`, ...) or a function `(data, search) => boolean`.
+   *
+   * @defaultValue 'i_like'
+   */
   searcher?: QuerySearcher<T>;
+  /**
+   * Entries to mark as selected at creation. Note: not applied by `useCollection` in the current version, call
+   * `setSelected('value', entries)` after the creation.
+   */
   selected?: T[];
+  /**
+   * Converts the query into the query parameters sent to the server.
+   *
+   * @defaultValue defaultSerializer
+   */
   serializer?: QuerySerializer;
+  /**
+   * Minimal number of milliseconds between two requests to the server (the requests in between are dropped, the last one is sent).
+   */
   throttle?: number;
+  /**
+   * The property of the server response that contains the total number of entries (all pages).
+   *
+   * @defaultValue 'total'
+   */
   totalKey?: string;
 }
 
@@ -309,6 +427,17 @@ export type ItemAdapter<T = any> = (data: T) => ItemAdaptee;
 
 export type LoadingItemStatus = 'not_initialized' | 'loading' | 'fetching' | 'loaded' | 'error';
 
+/**
+ * The status of a collection (`collection.status`) or of an item (`item.loadingStatus`).
+ * - `not_ready`: the collection has no data source yet (or waits for a broker, or `autoload` is `false`)
+ * - `not_initialized`: the first request has not been sent yet
+ * - `loading`: a request is in progress and all the items are replaced by the response
+ * - `fetching`: same as `loading`, during the `delayLoading` period
+ * - `loaded`: all the entries are loaded
+ * - `partial_loading`, `partial_fetching`: a page is being loaded, the other items are kept
+ * - `partial_loaded`: some entries are loaded, more are available on the server (paging)
+ * - `error`: the last request failed
+ */
 export enum LoadingStatus {
   NotReady = 'not_ready',
   NotInitialized = 'not_initialized',
@@ -324,13 +453,21 @@ export enum LoadingStatus {
 export type LocalQuery = Omit<Query, 'offset' | 'limit'>;
 
 export interface Query {
+  /** The filter */
   filter?: QueryFilter;
+  /** The sort, by field */
   sortBy?: QuerySortBy[];
+  /** The number of entries to return (paging) */
   limit?: number;
+  /** The index of the first entry to return (paging) */
   offset?: number;
+  /** Additional parameters sent to the server */
   params?: AnonymousObject;
+  /** The properties to return */
   fields?: string[];
+  /** The search text */
   search?: Primitive;
+  /** The sort direction of the whole entry (collection of strings or numbers) */
   sort?: QuerySortDir;
 }
 
@@ -342,17 +479,46 @@ export type QueryEngine<T, I extends Item<T>> = (
   searcher?: QuerySearcher<T>,
 ) => I[];
 
+/**
+ * A group of criterias (or of other filters) combined with `and` or `or`.
+ */
 export interface QueryFilter {
+  /** Identifies the filter, to replace or remove it later (`removeFilter(id)`) or to add a criteria in it */
   id?: QueryFilterId;
+  /**
+   * How the criterias are combined
+   *
+   * @defaultValue 'and'
+   */
   operator?: 'and' | 'or';
+  /** The criterias and sub-filters */
   criterias: QueryFilterOrCriteria[];
 }
 
+/**
+ * A condition on a field of the entries.
+ */
 export interface QueryFilterCriteria {
+  /** Identifies the criteria, to replace or remove it later (`removeFilter(id)`) */
   id?: QueryFilterId;
+  /**
+   * The comparison: `eq`, `like` (contains), `sw` (starts with), `ew` (ends with), `regex`, their
+   * case-insensitive versions (`i_eq`, `i_like`, `i_sw`, `i_ew`, `i_regex`), `gt`, `gte`, `lt`, `lte`, `in` (the
+   * field is one of the values), `is` (strict equality, `null` matches `null` and `undefined`) and `contains`
+   * (the field is an array that contains the value)
+   *
+   * @defaultValue 'eq'
+   */
   operator?: QueryFilterCriteriaOperator;
+  /** The path of the field (`address.city`). Without field, the operator is applied to the entry itself */
   field?: string;
+  /** The value to compare with. With an array, the criteria matches if one of the values matches */
   value: QueryFilterCriteriaValue | QueryFilterCriteriaValue[];
+  /**
+   * Inverts the result of the criteria
+   *
+   * @defaultValue false
+   */
   not?: boolean;
 }
 
@@ -389,10 +555,21 @@ export type QuerySerializerResult = AnonymousObject<string>;
 
 export type QuerySortBy = QuerySortByField | QuerySortByMultiFields;
 
+/**
+ * A sort on one field.
+ */
 export type QuerySortByField = {
+  /** Identifies the sort, to remove it later (`removeSortBy(id)`) */
   id?: string;
+  /**
+   * The direction
+   *
+   * @defaultValue 'asc'
+   */
   dir?: QuerySortDir;
+  /** The name of a comparator declared in the `comparators` option (local collections only) */
   comparator?: string;
+  /** The path of the field */
   field: string;
 };
 

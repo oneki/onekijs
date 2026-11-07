@@ -5,39 +5,27 @@ import React from 'react';
 
 export type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> & {
   /**
-   * A component rendered in front of the input component (actually inside the border of the input component)
+   * A component displayed before the text, inside the border of the input (an icon, a unit, ...). It receives the props of the input and the class name `o-input-prefix`
    */
   PrefixComponent?: React.FC<InputProps>;
-  /*
-   * When the component is focus, the text is auto-selected
+  /**
+   * Selects the whole text when the input gets the focus
+   *
+   * @defaultValue false
    */
   selectOnFocus?: boolean;
   /**
-   * A component rendered in after the input component (actually inside the border of the input component)
+   * A component displayed after the text, inside the border of the input. It receives the props of the input and the class name `o-input-suffix`
    */
   SuffixComponent?: React.FC<InputProps>;
   /**
-   * The status of the input
-   * Valid values are:
-   *   * ValidationStatus.Loading
-   *   * ValidationStatus.Error
-   *   * ValidationStatus.Warning
-   *   * ValidationStatus.OK
-   *   * ValidationStatus.None
-   * If the input is used in a form, the status is controlled by the form and this prop is ignored
-   *
-   * @defaultValue ValidationStatus.None
+   * The validation status of the input: `ValidationStatus.Error` and `ValidationStatus.Warning` color the border. In a `FormInput`, the status comes from the validation of the field and this prop is ignored
    */
   status?: ValidationStatus;
   /**
-   * The size of the input
-   * Valid values are:
-   *   * small
-   *   * medium
-   *   * large
-   *   * xlarge
+   * The size of the input (its height and font size)
    *
-   * @defaultValue medium
+   * @defaultValue 'medium'
    */
   size?: TshirtSize;
 };
@@ -46,17 +34,13 @@ export type FormInputProps = InputProps &
   FormFieldProps &
   FieldLayoutProps & {
     /**
-     * The default value of the field if no specific value has been specified
-     * A value can be passed to field
-     *   * either manually by the user filling the form
-     *   * via the setValue of the form controller (if the field is inside a <Form> component)
-     *   * via an initial value transmitted to the form
+     * The value of the field when the initial values of the form do not define it
      *
-     * @remarks #important#
+     * @defaultValue ''
      */
     defaultValue?: string | number;
     /**
-     * Replace the default component that display the input
+     * Replaces the component that renders the input. It receives the props of `Input`
      *
      * @defaultValue Input
      */

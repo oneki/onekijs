@@ -11,6 +11,20 @@ import useI18nService from './useI18nService';
 import useLocale from './useLocale';
 import { buildJsx } from './utils';
 
+/**
+ * Translates the content of a component. The translation files of the namespaces (and of the namespace
+ * `common`, always added) are loaded on first use, from `settings.i18n.url`.
+ *
+ * ```tsx
+ * const [T, t, locale, loading] = useTranslation(['products']);
+ * return <h1 title={t('Products')}><T>Products</T></h1>;
+ * ```
+ *
+ * `T` translates its JSX content, `t(content, alias?, count?)` translates a string or a JSX element. Both
+ * return `null` while the translations are loading and when no translation is found.
+ *
+ * @param namespaces the namespaces (translation files) used by the component
+ */
 const useTranslation = (
   namespaces: string | string[] = [],
 ): [FCC<TranslationProps>, (content: string | JSX.Element, alias?: string, count?: number) => any, string, boolean] => {

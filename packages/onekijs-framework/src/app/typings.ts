@@ -12,61 +12,62 @@ export const CONTEXT_ID = Symbol();
 export type AppErrorCallback<T extends BasicError = DefaultBasicError> = AppResultCallback<T>;
 export interface AppProps {
   /**
-   * Settings is a object usually defined in the file `src/settings.ts`
-   * Data defined in settings.ts is available throughout the application and contains configuration data.
-   * **[More info here](/framework/configuration/001_introduction.md)**
+   * The configuration of the application, usually defined in `src/settings.ts`. It is merged with the default
+   * settings of Oneki.js and is available everywhere with `useSettings()` / `useSetting(key)`, and in the
+   * services with `this.context.settings`. A Promise is accepted: the application is rendered once it resolves.
    *
    * @defaultValue {}
-   * @remarks #important#
    */
   settings?: AppSettings | Promise<AppSettings>;
   /**
-   * A standard Redux store, **but created via the helper** `createReduxStore` from onekijs
-   * The store must be created via this helper so onekijs can control it
+   * A Redux store created with `createReduxStore`, to add your own Redux middlewares.
+   * The store must be created with this helper: Oneki.js injects the reducers and runs the sagas of the
+   * global services in it.
    *
-   * @defaultValue A store created by `<App/>` (recommended)
+   * By default (recommended), `<App>` creates the store.
    */
   store?: AppStore;
   /**
-   * The initial state passed to the Redux store when it is created
+   * The initial global state, used to create the Redux store (ignored if `store` is set).
+   * A Promise is accepted: the application is rendered once it resolves.
    *
-   * @defaultValue `undefined`
+   * @defaultValue {}
    */
   initialState?: AnyState | Promise<AnyState>;
   /**
-   * A list of services that will be available globally in the application.
-   * **[More info here](/framework/service/001_introduction.md)**
+   * Classes of services registered in the dependency injection container. A class registered here replaces,
+   * everywhere, the service class it extends (a subclass decorated with `@service` keeps the identifier of its
+   * parent).
    */
   services?: Class<DefaultService>[];
   /**
-   * A component expected by `<Suspense>` (used to display a loading indicator)
+   * The component displayed while a lazy component is loading (the fallback of the `<Suspense>` of `<App>`).
+   * With `onekijs-next`, it is also displayed while the `settings` or `initialState` promises are pending.
+   * The default component displays "LOADING ...".
    *
-   * @defaultValue `<DefaultLoadingComponent />` that displays "Loading..."
+   * @defaultValue DefaultLoadingComponent
    */
   LoadingComponent?: ElementType;
   /**
-   * Property to indicate the language to be used by default
-   *
-   * @defaultValue `undefined`
+   * The locale used when the application starts. It has priority over the locale detected in the URL, the
+   * global state or the browser. By default, the locale is detected.
    */
   initialLocale?: string;
   /**
-   * An object containing the translations
-   * **[More info here](/framework/i18n/001_introduction.md)**
-   *
-   * @defaultValue `undefined`
+   * The translations already loaded for the initial locale, by namespace: `{ common: { key: 'text' } }`.
+   * Mainly used for server-side rendering.
    */
   translations?: AnonymousObject<AnonymousObject<string>>;
   /**
-   * **[More info here](/framework/i18n/001_introduction.md)**
-   *
-   * @defaultValue `undefined`
+   * The namespaces of the translations passed in `translations`.
    */
   i18nNs?: string[];
   /**
-   * The component displayed when an error occurs during the rendering phase
+   * The component displayed in place of the application when an error is thrown during the rendering.
+   * It receives the error, the React error info and the application context. The default component displays the
+   * error as JSON.
    *
-   * @defaultValue no error boundary component
+   * @defaultValue DefaultErrorBoundaryComponent
    */
   ErrorBoundaryComponent?: ComponentType<ErrorBoundaryComponentProps>;
 }
@@ -97,18 +98,39 @@ export type CacheEntry<T> = {
   error?: BasicError;
 };
 export interface CacheOptions<T> extends FetchOptions<T> {
+  /**
+   * The time to live of the cached entry, in seconds. Until it expires, the entry is not fetched again.
+   * Without `ttl`, the entry is fetched again each time a component using it is mounted.
+   */
   ttl?: number;
+  /**
+   * The value returned while the entry is not in the cache yet.
+   */
   defaultValue?: T;
+  /**
+   * Not used.
+   */
   alias?: string;
 }
 export type ErrorBoundaryComponentProps = {
+  /**
+   * The error thrown during the rendering. It is `undefined` during the first render of the component (it is
+   * set right after).
+   */
   error?: Error;
+  /**
+   * The React error info: `errorInfo.componentStack` is the stack of the components.
+   */
   errorInfo?: ErrorInfo;
+  /**
+   * The application context: `router`, `settings`, `store` and `i18n`.
+   */
   context: AppContext;
   children?: React.ReactNode;
 };
 export type GlobalModifierFunction = (key: string, value: unknown) => void;
 export type GlobalSelectorFunction = (state: unknown) => unknown;
+/** The log levels, from the less to the most verbose. */
 export type LogLevel = 'error' | 'warning' | 'info' | 'debug' | 'trace';
 export type Logger = {
   error: (...args: any[]) => void;

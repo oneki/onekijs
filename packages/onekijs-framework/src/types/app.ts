@@ -5,6 +5,11 @@ import { Router } from './router';
 import { Saga } from './saga';
 import { Service } from './service';
 
+/**
+ * The settings of the application, passed to `<App settings={...}>`. Any key is accepted: the keys read by
+ * Oneki.js (`contextPath`, `i18n`, `idp`, `notification`, `routes`, `server`, `logLevel`, ...) are merged with
+ * `defaultSettings`. Extend this interface to type your own keys.
+ */
 export interface AppSettings {
   [propName: string]: any;
 }

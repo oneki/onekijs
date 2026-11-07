@@ -6,6 +6,15 @@ import { FetchOptions, FetchState } from '../types/fetch';
 import { UseGetOptions } from './typings';
 import { useFetchOptions } from './useFetchOptions';
 
+/**
+ * Sends a GET request when the component mounts and every time `url` changes, and returns the response.
+ * No request is sent while `url` is `undefined`, `null` or empty.
+ *
+ * @param url - the URL to fetch (relative to the page, `settings.server.baseUrl` is not applied)
+ * @param options - read once, at the first render
+ * @returns `[data, loading, refresh]`: the parsed response (or `defaultValue`), `true` while the request is in
+ * progress, and a function that sends the request again
+ */
 const useGet = <T = any>(url?: string | null, options: UseGetOptions<T> = {}): [T, boolean, () => void] => {
   const pollingTaskRef = useRef<Task | null>(null);
   const optionsRef = useRef(options);

@@ -3,14 +3,14 @@ import useService from '../core/useService';
 import FormService from './FormService';
 import { FormOptions, FormState } from './typings';
 /**
- * This callback is used when the user press the submit button
+ * Creates the controller of a form (a `FormService`), to pass to `<Form controller={...}>`.
+ * The component that calls this hook is re-rendered every time the state of the form changes.
  *
- * @callback submitCallback
- * @param {Object} data - values from the form
- */
-/**
- * @param {submitCallback} onSubmit - a submit callback
- * @param {Object} options
+ * @param initialValues - the initial values: an object, a URL (fetched with `asyncGet`) or a function that
+ * returns the values or a promise. Read once.
+ * @param formOptions - see `FormOptions`. Read once.
+ * @returns the controller: `getValue`, `setValue`, `setValues`, `submit`, `reset`, `setError`, `hide`,
+ * `disable`, ...
  */
 
 const useFormController = <T extends object = any>(

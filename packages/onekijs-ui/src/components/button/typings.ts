@@ -46,8 +46,25 @@ export interface SubmitButtonProps extends ButtonProps {
 }
 
 export interface DropDownButtonProps extends ButtonProps, DropdownProps {
+  /**
+   * Renders the dropdown at the end of `document.body` (a React portal). `attachToBody` has the same effect and wins
+   * when both are set
+   *
+   * @defaultValue false
+   */
   attachDropdownToBody?: boolean;
+  /**
+   * The content of the dropdown, usually a list of actions
+   */
   listElement: ReactNode;
+  /**
+   * Called when the user opens the dropdown (a click on the button, or on the arrow with `onClick`). Set `open` to
+   * `true` in it
+   */
   onDrop?: AnyFunction;
+  /**
+   * Called when the user closes the dropdown (a new click on the button or the arrow, or a click outside). Set `open`
+   * to `false` in it
+   */
   onCollapse?: AnyFunction;
 }

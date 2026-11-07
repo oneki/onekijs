@@ -14,9 +14,8 @@ export type AccordionPanelProps<T = string> = {
    */
   initialActive?: boolean;
   /**
-   * Indicates if the panel is expanded. This value cannot be changed afterwards since it's managed by the accordion
-   *
-   * @defaultValue false
+   * Indicates if the panel is expanded. This value cannot be changed afterwards since it's managed by the accordion.
+   * Defaults to the value of `initialActive`
    */
   initialExpand?: boolean;
   /**
@@ -32,7 +31,8 @@ export type AccordionPanelProps<T = string> = {
    */
   Component?: FCC<AccordionPanelTitleProps<T>>;
   /**
-   * Used to redirect the user to an URL instead of expanding a content
+   * Used to redirect the user to an URL instead of expanding a content (for example `/users`). A click on the title
+   * of an inactive panel navigates to this URL with the router of Oneki.js and expands the panel
    *
    * @example  /users
    */
@@ -103,7 +103,7 @@ export type AccordionProps = {
   /**
    * a flag to indicate whether the border of the accordion is visible or not
    *
-   * @defaultValue true
+   * @defaultValue false
    */
   border?: boolean;
   /**
@@ -114,7 +114,7 @@ export type AccordionProps = {
   Component?: FCC<Omit<AccordionProps, 'Component'>>;
   /**
    * A CSS class name that is attached to the accordion root element
-   * Multiple class names must be separated by commas
+   * Multiple class names must be separated by spaces
    *
    */
   className?: string;
@@ -134,6 +134,7 @@ export type AccordionProps = {
   /**
    * `push` means that the height of an accordion panel is derived from the height of its content
    * `pushToBottom` means that the height of the accordion panel is the remaining space given by the accordion's container after removing the space taken by the other accordion panel titles (does not work if multiExpand is true)
+   * Not supported in this version: the value is stored but ignored, the accordion always behaves as `push`
    *
    * @defaultValue push
    */

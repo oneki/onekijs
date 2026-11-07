@@ -5,17 +5,67 @@ import { DropdownWidthModifier } from '../dropdown/typings';
 import { FieldDisplayerProps, FieldLayoutProps } from '../field/typings';
 
 export type BasePickerProps = StylableProps & {
+  /**
+   * The duration of the animation of the dropdown, in milliseconds
+   *
+   * @defaultValue 100
+   */
   animationMs?: number;
+  /**
+   * Renders the dropdown in `document.body`. When `false`, the dropdown is rendered under the input
+   *
+   * @defaultValue true
+   */
   attachDropdownToBody?: boolean;
+  /**
+   * Gives the focus to the input when it is mounted
+   */
   autoFocus?: boolean;
+  /**
+   * Lets the user type the value in the input. By default, the input is read only and the value is chosen in the dropdown
+   *
+   * @defaultValue false
+   */
   combo?: boolean;
+  /**
+   * Disables the picker
+   */
   disabled?: boolean;
+  /**
+   * The width of the dropdown compared to the input: `min` (at least the width of the input), `same` or `max` (at most the width of the input)
+   *
+   * @defaultValue 'min'
+   */
   dropdownWidthModifier?: DropdownWidthModifier;
+  /**
+   * Displays a cross that clears the value
+   *
+   * @defaultValue false
+   */
   nullable?: boolean;
+  /**
+   * Called when the picker loses the focus
+   */
   onBlur?: () => void;
+  /**
+   * Called when the picker gets the focus
+   */
   onFocus?: () => void;
+  /**
+   * Opens the dropdown when the input gets the focus
+   *
+   * @defaultValue false
+   */
   openOnFocus?: boolean;
+  /**
+   * The text displayed when the picker is empty
+   */
   placeholder?: string;
+  /**
+   * The position of the dropdown relative to the input
+   *
+   * @defaultValue 'bottom-start'
+   */
   placement?: Placement;
 };
 
@@ -65,8 +115,17 @@ export type DatePickerDate = {
 };
 
 export type DatePickerProps<T extends any = any> = BasePickerProps & {
+  /**
+   * Converts the value. Without adapter, the value is a string (`YYYY-MM-DD`, or `YYYY-MM-DD HH:mm:ss` with the time). `date`: a `Date`; `timestamp`: a number of milliseconds; or a custom `{ fromDate, toDate }` object
+   */
   adapter?: DateAdapter<T> | 'timestamp' | 'date';
+  /**
+   * Called with the new value (`null` when the picker is cleared)
+   */
   onChange?: (value: T | null) => void;
+  /**
+   * The selected date, in the format of the `adapter`
+   */
   value?: T | null;
 };
 
@@ -100,10 +159,27 @@ export type DateRangeAdapter<T extends any = any> = {
 };
 
 export type DateRangePickerProps<T extends any = any> = BasePickerProps & {
+  /**
+   * Converts the value. Without adapter, the value is `{ from, to, label }` with strings (`YYYY-MM-DD`, or `YYYY-MM-DD HH:mm:ss` with the time). `date`: `from` and `to` are `Date` objects; `timestamp`: numbers of milliseconds; or a custom `{ fromDateRange, toDateRange }` object
+   */
   adapter?: DateRangeAdapter<T> | 'timestamp' | 'date';
+  /**
+   * Closes the dropdown when the user clicks on a quick range
+   *
+   * @defaultValue true
+   */
   closeOnQuickSelect?: boolean;
+  /**
+   * Called with the new range (`null` when the picker is cleared). Its `label` is the name of the quick range chosen by the user, if any
+   */
   onChange?: (value: T | null) => void;
+  /**
+   * Predefined ranges displayed on the left of the calendar ("Last hour", "Last week", ...), by label. Build them with `useQuickRanges`
+   */
   quickRanges?: AnonymousObject<DateStringRange>;
+  /**
+   * The selected range, in the format of the `adapter`. When it has a `label`, the input displays the label
+   */
   value?: T | null;
 };
 
@@ -114,8 +190,23 @@ export type DateTimeRangePickerProps<T extends any = any> = DateRangePickerProps
 export type DefaultQuickRange = 'Last hour' | 'Last day' | 'Last week' | 'Last month' | 'Last year' | 'all';
 
 export type DisplayTime = {
+  /**
+   * Displays the selector of the hours. When hidden, the hours are `00`
+   *
+   * @defaultValue true
+   */
   displayHours?: boolean;
+  /**
+   * Displays the selector of the minutes. When hidden, the minutes are `00`
+   *
+   * @defaultValue true
+   */
   displayMinutes?: boolean;
+  /**
+   * Displays the selector of the seconds. When hidden, the seconds are `00`
+   *
+   * @defaultValue true
+   */
   displaySeconds?: boolean;
 };
 
@@ -123,20 +214,13 @@ export type FormDatePickerProps<T> = DatePickerProps<T> &
   FormFieldProps &
   FieldLayoutProps & {
     /**
-     * The default value of the field if no specific value has been specified
-     * A value can be passed to field
-     *   * either manually by the user filling the form
-     *   * via the setValue of the form controller (if the field is inside a <Form> component)
-     *   * via an initial value transmitted to the form
+     * The value of the field when the initial values of the form do not define it
      *
-     * @remarks #important#
+     * @defaultValue null
      */
     defaultValue?: T;
     /**
-     * There are three components used to display the value of an FormInput in the summary step
-     *   * Displayer: display (label + value)
-     *   * FieldDisplayer: extract the value from the field and display it
-     *   * ValueDisplayer: customize how the value is displayed
+     * Not used by this component: use `Displayer` or `ValueDisplayer`
      */
     FieldDisplayer?: React.FC<FieldDisplayerProps>;
   };
@@ -145,20 +229,13 @@ export type FormDateRangePickerProps<T> = DateRangePickerProps<T> &
   FormFieldProps &
   FieldLayoutProps & {
     /**
-     * The default value of the field if no specific value has been specified
-     * A value can be passed to field
-     *   * either manually by the user filling the form
-     *   * via the setValue of the form controller (if the field is inside a <Form> component)
-     *   * via an initial value transmitted to the form
+     * The value of the field when the initial values of the form do not define it
      *
-     * @remarks #important#
+     * @defaultValue null
      */
     defaultValue?: T;
     /**
-     * There are three components used to display the value of an FormInput in the summary step
-     *   * Displayer: display (label + value)
-     *   * FieldDisplayer: extract the value from the field and display it
-     *   * ValueDisplayer: customize how the value is displayed
+     * Not used by this component: use `Displayer` or `ValueDisplayer`
      */
     FieldDisplayer?: React.FC<FieldDisplayerProps>;
   };
@@ -172,20 +249,13 @@ export type FormTimePickerProps = TimePickerProps &
   FormFieldProps &
   FieldLayoutProps & {
     /**
-     * The default value of the field if no specific value has been specified (a string formatted as `HH:mm:ss`)
-     * A value can be passed to field
-     *   * either manually by the user filling the form
-     *   * via the setValue of the form controller (if the field is inside a <Form> component)
-     *   * via an initial value transmitted to the form
+     * The value of the field when the initial values of the form do not define it (a string formatted as `HH:mm:ss`)
      *
-     * @remarks #important#
+     * @defaultValue null
      */
     defaultValue?: string | null;
     /**
-     * There are three components used to display the value of an FormInput in the summary step
-     *   * Displayer: display (label + value)
-     *   * FieldDisplayer: extract the value from the field and display it
-     *   * ValueDisplayer: customize how the value is displayed
+     * Not used by this component: use `Displayer` or `ValueDisplayer`
      */
     FieldDisplayer?: React.FC<FieldDisplayerProps>;
   };
@@ -194,20 +264,13 @@ export type FormTimeRangePickerProps = TimeRangePickerProps &
   FormFieldProps &
   FieldLayoutProps & {
     /**
-     * The default value of the field if no specific value has been specified (a string formatted as `HH:mm:ss to HH:mm:ss`)
-     * A value can be passed to field
-     *   * either manually by the user filling the form
-     *   * via the setValue of the form controller (if the field is inside a <Form> component)
-     *   * via an initial value transmitted to the form
+     * The value of the field when the initial values of the form do not define it (a string formatted as `HH:mm:ss to HH:mm:ss`)
      *
-     * @remarks #important#
+     * @defaultValue null
      */
     defaultValue?: string | null;
     /**
-     * There are three components used to display the value of an FormInput in the summary step
-     *   * Displayer: display (label + value)
-     *   * FieldDisplayer: extract the value from the field and display it
-     *   * ValueDisplayer: customize how the value is displayed
+     * Not used by this component: use `Displayer` or `ValueDisplayer`
      */
     FieldDisplayer?: React.FC<FieldDisplayerProps>;
   };
@@ -241,7 +304,13 @@ export type TimeComponentProps = StylableProps &
 
 export type TimePickerProps = BasePickerProps &
   DisplayTime & {
+    /**
+     * Called with the new value (`null` when the picker is cleared)
+     */
     onChange?: (value: string | null) => void;
+    /**
+     * The selected time: a string formatted as `HH:mm:ss` (`HH:mm:ss to HH:mm:ss` for a `TimeRangePicker`)
+     */
     value?: string | null;
   };
 

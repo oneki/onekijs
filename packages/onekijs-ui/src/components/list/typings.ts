@@ -104,32 +104,124 @@ export interface ListItemProps<T = any, I extends ListItem<T> = ListItem<T>> {
 export type ListItems<T = any, I extends ListItem<T> = ListItem<T>> = T[] | ListCollection<T, I>;
 
 export type ListConfig<T = any, I extends ListItem<T> = ListItem<T>> = {
+  /**
+   * Refreshes the items every `autoRefresh` milliseconds: with a URL, the API is called again with the current
+   * query, without displaying the loading indicator
+   */
   autoRefresh?: number;
   className?: string;
+  /**
+   * Polls the API every `follow` milliseconds for new items (the next query starts at the current total) and
+   * appends them, like `tail -f` on a log
+   */
   follow?: number;
+  /**
+   * The maximal height of the list (`'300px'`, `300`). The items scroll inside and, by default, only the visible
+   * items are rendered (virtual scrolling)
+   */
   height?: string | number;
+  /**
+   * Virtual scrolling: the number of items loaded each time the user scrolls to items that are not loaded yet
+   *
+   * @defaultValue 50
+   */
   increment?: number;
+  /**
+   * Displayed in place of an item that is loading
+   */
   ItemLoadingComponent?: FC;
+  /**
+   * Replaces the component that renders an item (the `div.o-list-item` and its events)
+   */
   ItemComponent?: FC<ListItemProps<T, I>>;
+  /**
+   * Replaces the content of an item. By default, the `text` of the item
+   */
   ItemContentComponent?: FC<ListItemProps<T, I>>;
+  /**
+   * Displayed when there is no item
+   */
   NotFoundComponent?: FC<ListNotFoundProps> | null;
+  /**
+   * Displayed while the items are loading
+   */
   LoadingComponent?: FC<StylableProps>;
+  /**
+   * Virtual scrolling: the estimated height of an item in pixels (the real height is measured once the item is
+   * rendered)
+   *
+   * @defaultValue 37
+   */
   itemHeight?: number | ((index: number) => number);
+  /**
+   * Navigates in the list with the keyboard: the arrow keys activate the previous or next item, `Enter` selects the
+   * active item, `Escape` deactivates it
+   *
+   * @defaultValue false
+   */
   keyboardNavigable?: boolean;
+  /**
+   * A click on an item adds it to the selection (or removes it) instead of replacing the selection
+   *
+   * @defaultValue false
+   */
   multiSelect?: boolean;
+  /**
+   * Called when an item is activated with the keyboard, in place of the default behaviour (`setActive`)
+   */
   onItemActivate?: ListItemHandler<T, I>;
+  /**
+   * Called when the user presses `Escape`, in place of the default behaviour (no active item)
+   */
   onItemDeactivate?: ListItemHandler<T, I>;
+  /**
+   * Called when the mouse enters an item, in place of the default behaviour (`setHighlighted`)
+   */
   onItemHighlight?: ListItemHandler<T, I>;
+  /**
+   * Called when the mouse leaves an item, in place of the default behaviour (`removeHighlighted`)
+   */
   onItemUnhighlight?: ListItemHandler<T, I>;
+  /**
+   * Called when the user clicks on an item that is not selected, in place of the default behaviour (the item is
+   * selected)
+   */
   onItemSelect?: ListItemHandler<T, I>;
+  /**
+   * Called when the user clicks on an item that is selected, in place of the default behaviour (the item is
+   * unselected)
+   */
   onItemUnselect?: ListItemHandler<T, I>;
+  /**
+   * Virtual scrolling: a space in pixels after the last item
+   */
   paddingEnd?: number;
+  /**
+   * Virtual scrolling: a space in pixels before the first item
+   */
   paddingStart?: number;
+  /**
+   * Virtual scrolling: the element that scrolls, when it is not the list itself (e.g. a parent container)
+   */
   parentRef?: React.RefObject<HTMLDivElement | null>;
   overscan?: number;
+  /**
+   * Virtual scrolling: the number of items loaded by the first request
+   *
+   * @defaultValue 50
+   */
   preload?: number;
   style?: React.CSSProperties;
+  /**
+   * Keeps the list scrolled to the last item when new items arrive (see `follow`), until the user scrolls up
+   */
   tail?: boolean;
+  /**
+   * Enables the virtual scrolling (only the visible items are rendered). By default, enabled when the list has a
+   * `height`
+   *
+   * @defaultValue height !== undefined
+   */
   virtual?: boolean;
 };
 
@@ -143,9 +235,25 @@ export type ListProps<
   S extends ListState<T, I> = ListState<T, I>,
   C extends ListCollection<T, I, S> = ListCollection<T, I, S>,
 > = ListConfig<T, I> & {
+  /**
+   * Builds the item from its data: `id`, `text` (the label displayed), `selectable`, `disabled`, ... An item
+   * can be clicked only when it is `selectable`
+   */
   adapter?: ListItemAdapter<T>;
+  /**
+   * A controller created by `useListController`. It holds the items: `dataSource`, `adapter` and `fetchOnce` are
+   * then ignored
+   */
   controller?: CollectionProxy<T, I, S, C>;
+  /**
+   * The items: an array or the URL of an API that returns `{ data, total }`
+   */
   dataSource?: T[] | string;
+  /**
+   * With a URL as `dataSource`: loads all the items in one request, then filters and sorts them in the browser
+   *
+   * @defaultValue false
+   */
   fetchOnce?: boolean;
 };
 

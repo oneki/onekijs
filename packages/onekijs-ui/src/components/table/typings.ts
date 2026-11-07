@@ -25,9 +25,25 @@ import { TextareaProps } from '../textarea/typings';
 import TableService from './TableService';
 
 export type ArrayTableProps<T = any, I extends TableItem<T> = TableItem<T>> = TableConfig<T, I> & {
+  /**
+   * Builds the metadata of the item of a row from its data: `id`, `text`, `disabled`, ... By default, the `id` is
+   * the `id` property of the row
+   */
   adapter?: TableItemAdapter<T>;
+  /**
+   * The columns of the table. Ignored when a `controller` is given
+   */
   columns?: TableColumn<T, I>[];
+  /**
+   * The rows: an array, the URL of an API that returns `{ data, total }`, or a function that returns the rows
+   * (synchronously or as a promise). Ignored when a `controller` is given
+   */
   dataSource?: string | T[] | (() => T[] | Promise<T[]>);
+  /**
+   * With a URL as `dataSource`: loads all the rows in one request, then sorts and filters them in the browser
+   *
+   * @defaultValue false
+   */
   fetchOnce?: boolean;
   selected?: T[];
 };
@@ -38,6 +54,9 @@ export type ControllerTableProps<
   S extends TableState<T, I> = TableState<T, I>,
   C extends TableController<T, I, S> = TableController<T, I, S>,
 > = TableConfig<T, I> & {
+  /**
+   * A controller created by `useTableController`: it holds the rows and the columns
+   */
   controller: CollectionProxy<T, I, S, C>;
 };
 
@@ -55,20 +74,53 @@ export type FormTableProps<
 > = ControllerTableProps<T, I, S, C> &
   FormFieldProps &
   FieldLayoutProps & {
+    /**
+     * The label of the button that adds a row
+     *
+     * @defaultValue 'add'
+     */
     addLabel?: string;
+    /**
+     * Selection mode only (a controller with a `dataSource`): the value of the field is the list of the selected
+     * rows (`object`) or of their ids (`id`). With `auto`, the format is `id` when the initial value is a list of
+     * primitives, `object` otherwise
+     *
+     * @defaultValue 'auto'
+     */
     format?: 'id' | 'object' | 'auto';
     defaultValue?: T[];
+    /**
+     * The cell displayed at the start of each row to remove it (edition mode)
+     */
     DeleteRowComponent?: React.FC<TableBodyCellProps<T, I>>;
+    /**
+     * Replaces the table rendered inside the field layout
+     */
     FieldComponent?: React.FC<FormTableProps<T, I, S, C>>;
     value?: T[];
+    /**
+     * Called when the user clicks on the add button, in place of the default behaviour (a new row is added to the
+     * field). Receives the initial value of the new row
+     */
     onAdd?: (initialValue: Partial<T> | undefined) => void;
     onBlur?: () => void;
-    onChange?: (value: T[]) => void;    
+    onChange?: (value: T[]) => void;
     onFocus?: () => void;
+    /**
+     * Called when the user removes a row, in place of the default behaviour (`form.remove(name, index)`)
+     */
     onRemove?: (form: FormService, removedValue: T, index: number) => void;
+    /**
+     * The cell displayed at the start of each row to select it (selection mode)
+     */
     SelectRowComponent?: React.FC<TableBodyCellProps<T, I>>;
     status?: ValidationStatus;
     size?: TshirtSize;
+    /**
+     * Displays the button that adds a row (edition mode)
+     *
+     * @defaultValue true
+     */
     showAddButton?: boolean;
     ValueDisplayer?: React.FC<TableValueDisplayerProps<T>>;
   };
@@ -105,12 +157,33 @@ export type TableValueDisplayerProps<T = any> = {
 };
 
 export type TableBodyCellProps<T = any, I extends TableItem<T> = TableItem<T>> = {
+  /**
+   * The CSS class of the cell (the `className` of the column)
+   */
   className?: string;
+  /**
+   * The index of the column
+   */
   colIndex: number;
+  /**
+   * The column of the cell
+   */
   column: TableColumn<T, I>;
+  /**
+   * The `id` of the item of the row
+   */
   rowId?: string | number;
+  /**
+   * The index of the row
+   */
   rowIndex: number;
+  /**
+   * The item of the row: its data (`item.data`) and its metadata (`id`, `selected`, `expanded`, ...)
+   */
   item: I;
+  /**
+   * The data of the row (same as `item.data`)
+   */
   data: T;
 };
 
@@ -142,51 +215,186 @@ export type TableBodyRowProps<T = any, I extends TableItem<T> = TableItem<T>> = 
 export type TableSerializerFormat = 'csv' | 'json';
 
 export type TableConfig<T = any, I extends TableItem<T> = TableItem<T>> = {
+  /**
+   * Refreshes the rows every `autoRefresh` milliseconds: with a URL, the API is called again with the current
+   * query (filters, sort, ...), without displaying the loading indicator
+   */
   autoRefresh?: number;
+  /**
+   * A CSS class added to the body of the table
+   */
   bodyClassName?: string;
+  /**
+   * Replaces the body of the table (the rows)
+   */
   BodyComponent?: React.FC<TableBodyProps<T, I>>;
   className?: string;
+  /**
+   * The content displayed under a row when it is expanded. When set, the table adds a first column with a toggler
+   * to expand or collapse each row
+   */
   ExpandedComponent?: React.FC<TableExpandedProps<T, I>>;
+  /**
+   * Displays a filter under the title of each column. A column can override it with its own `filterable`
+   *
+   * @defaultValue true
+   */
   filterable?: boolean;
   fit?: boolean;
+  /**
+   * Keeps the header visible while the rows scroll. Applies when the table has a `height`
+   *
+   * @defaultValue true
+   */
   fixHeader?: boolean;
+  /**
+   * Polls the API every `follow` milliseconds for new rows (the next query starts at the current total) and
+   * appends them, like `tail -f` on a log
+   */
   follow?: number;
+  /**
+   * Displays a footer row (see the `FooterComponent` of a column)
+   *
+   * @defaultValue false
+   */
   footer?: boolean;
+  /**
+   * A CSS class added to the footer
+   */
   footerClassName?: string;
+  /**
+   * Replaces the footer of the table
+   */
   FooterComponent?: React.FC<TableFooterProps<T, I>>;
+  /**
+   * The `id` of the column that takes the remaining width. The other columns keep their `width` / `minWidth`
+   */
   grow?: string;
+  /**
+   * Displays the header (titles and filters)
+   *
+   * @defaultValue true
+   */
   header?: boolean;
+  /**
+   * A CSS class added to the header
+   */
   headerClassName?: string;
+  /**
+   * Replaces the header of the table
+   */
   HeaderComponent?: React.FC<TableHeaderProps<T, I>>;
+  /**
+   * The maximal height of the table (`'400px'`, `400`). The rows scroll inside and only the visible rows are
+   * rendered (virtual scrolling). Without a height, all the rows are rendered
+   */
   height?: string | number;
+  /**
+   * Adds the class `o-table-body-row-hover` to the row under the mouse
+   */
   highlightRow?: boolean;
+  /**
+   * Virtual scrolling: the number of rows loaded each time the user scrolls to rows that are not loaded yet
+   *
+   * @defaultValue 50
+   */
   increment?: number;
+  /**
+   * Virtual scrolling: the estimated height of a row in pixels (the real height is measured once the row is
+   * rendered)
+   *
+   * @defaultValue 37
+   */
   itemHeight?: number | ((index: number) => number);
+  /**
+   * Displayed while the first rows are loading
+   */
   LoadingComponent?: React.FC;
+  /**
+   * Displayed in place of a row that is loading
+   */
   LoadingRowComponent?: React.FC;
+  /**
+   * Displayed when there is no row. `null` displays nothing
+   */
   NotFoundComponent?: React.FC<TableNotFoundProps> | null;
   onRowClick?: TableRowHandler<T, I>;
   onRowEnter?: TableRowHandler<T, I>;
   onRowLeave?: TableRowHandler<T, I>;
   onRowOver?: TableRowHandler<T, I>;
   onRowOut?: TableRowHandler<T, I>;
+  /**
+   * Virtual scrolling: a space in pixels after the last row
+   */
   paddingEnd?: number;
+  /**
+   * Virtual scrolling: a space in pixels before the first row
+   */
   paddingStart?: number;
+  /**
+   * Virtual scrolling: the element that scrolls, when it is not the table itself (e.g. the page)
+   */
   parentRef?: React.MutableRefObject<HTMLDivElement | null>;
+  /**
+   * Virtual scrolling: the number of rows loaded by the first request
+   *
+   * @defaultValue 50
+   */
   preload?: number;
+  /**
+   * A CSS class added to each row, or a function that returns the class of a row
+   */
   rowClassName?: string | ((item: I | undefined, rowIndex: number, columns: TableColumn<T, I>[]) => string);
+  /**
+   * Replaces the component that renders a row
+   */
   RowComponent?: React.FC<TableBodyRowProps<T, I>>;
   serializer?: (data: T[], format: TableSerializerFormat) => string;
+  /**
+   * Sorts the rows when the user clicks on the title of a column. A column can override it with its own `sortable`
+   *
+   * @defaultValue true
+   */
   sortable?: boolean;
+  /**
+   * Alternates the background color of the rows
+   */
   stripRows?: boolean;
+  /**
+   * Keeps the table scrolled to the last row when new rows arrive (see `follow`), until the user scrolls up
+   */
   tail?: boolean;
+  /**
+   * Replaces the bottom toolbar (and its `Left`, `Center` and `Right` slots)
+   */
   ToolbarBottomComponent?: React.FC;
+  /**
+   * Replaces the top toolbar (and its `Left`, `Center` and `Right` slots)
+   */
   ToolbarTopComponent?: React.FC;
+  /**
+   * Displayed in the center of the toolbar under the table
+   */
   ToolbarBottomCenterComponent?: React.FC;
+  /**
+   * Displayed on the left of the toolbar under the table
+   */
   ToolbarBottomLeftComponent?: React.FC;
+  /**
+   * Displayed on the right of the toolbar under the table
+   */
   ToolbarBottomRightComponent?: React.FC;
+  /**
+   * Displayed in the center of the toolbar above the table
+   */
   ToolbarTopCenterComponent?: React.FC;
+  /**
+   * Displayed on the left of the toolbar above the table
+   */
   ToolbarTopLeftComponent?: React.FC;
+  /**
+   * Displayed on the right of the toolbar above the table
+   */
   ToolbarTopRightComponent?: React.FC;
 };
 
@@ -240,24 +448,85 @@ export type TableCellSerializer<T, I extends TableItem<T> = TableItem<T>> = (
 ) => any;
 
 export type TableColumnSpec<T, I extends TableItem<T> = TableItem<T>> = {
+  /**
+   * A CSS class added to the cells of the column, or a function that returns the class of a cell
+   */
   className?: string | ((item: I, column: TableColumn<T, I>, rowIndex: number) => string);
+  /**
+   * The component that renders a cell. It receives the item of the row (`item`), its data (`data`), the column and
+   * the indexes. By default, the cell displays the value of the property `id` of the row
+   */
   CellComponent?: Cell<T, I>;
+  /**
+   * Renders the value of the cell when a form that contains the table (`FormTable`) is displayed as a summary
+   */
   Displayer?: React.FC<TableCellDisplayerProps<T>>;
+  /**
+   * Wraps each cell: an error boundary that catches the errors of a cell
+   */
   ErrorBoundaryComponent?: ComponentType<PropsWithChildren<TableBodyCellProps<T, I>>>;
+  /**
+   * A CSS class added to the footer cell of the column
+   */
   footerClassName?: string | ((column: TableColumn<T, I>) => string);
+  /**
+   * The footer cell of the column (displayed when the table has `footer`)
+   */
   FooterComponent?: React.FC<TableFooterCellProps<T, I>>;
+  /**
+   * Displays a filter under the title. Overrides the `filterable` of the table
+   */
   filterable?: boolean;
+  /**
+   * The filter displayed under the title. By default, a text filter (contains, equals, starts with, ...)
+   *
+   * @defaultValue TableTextFilterComponent
+   */
   FilterComponent?: React.FC<TableHeaderCellProps<T, I>>;
+  /**
+   * A CSS class added to the title of the column
+   */
   headerClassName?: string | ((column: TableColumn<T, I>) => string);
+  /**
+   * A help text displayed in a tooltip next to the title
+   */
   help?: ReactNode;
+  /**
+   * The property of the row displayed in the column. Accepts a path (`address.city`). It is also the field used to
+   * sort and filter the column
+   */
   id: string;
   maxWidth?: string;
+  /**
+   * The minimal width of the column (`'150px'`)
+   */
   minWidth?: string;
+  /**
+   * Converts the value of a cell when the table is exported (`controller.serialize(data, 'csv' | 'json')`). Only
+   * the columns with a serializer are exported. The column factories (`textColumn`, ...) set one by default
+   */
   serializer?: TableCellSerializer<T, I>;
+  /**
+   * Sorts the rows when the user clicks on the title. Overrides the `sortable` of the table
+   */
   sortable?: boolean;
+  /**
+   * The title of the column
+   */
   title?: string;
+  /**
+   * Replaces the content of the title cell
+   */
   TitleComponent?: React.FC<TableHeaderCellProps<T, I>>;
+  /**
+   * The share of the free width taken by the column: a column of weight 2 is twice as wide as a column of weight 1
+   *
+   * @defaultValue 1
+   */
   weight?: number;
+  /**
+   * A fixed width (`'80px'`, `'20%'`)
+   */
   width?: string;
 };
 
@@ -275,8 +544,17 @@ export type TableColumnComputedWidth = {
 };
 
 export type TableExpandedProps<T = any, I extends TableItem<T> = TableItem<T>> = {
+  /**
+   * The item of the expanded row (its data is `item.data`)
+   */
   item: I;
+  /**
+   * The `id` of the item of the row
+   */
   rowId?: string | number;
+  /**
+   * The index of the row
+   */
   rowIndex: number;
 };
 
@@ -338,10 +616,30 @@ export type TableProps<
   S extends TableState<T, I> = TableState<T, I>,
   C extends TableController<T, I, S> = TableController<T, I, S>,
 > = TableConfig<T, I> & {
+  /**
+   * Builds the metadata of the item of a row from its data: `id`, `text`, `disabled`, ... By default, the `id` is
+   * the `id` property of the row
+   */
   adapter?: TableItemAdapter<T>;
+  /**
+   * A controller created by `useTableController`. It holds the rows and the columns: `dataSource`, `columns`,
+   * `adapter` and `fetchOnce` are then ignored
+   */
   controller?: CollectionProxy<T, I, S, C>;
+  /**
+   * The columns of the table. Ignored when a `controller` is given
+   */
   columns?: TableColumn<T, I>[];
+  /**
+   * The rows: an array, the URL of an API that returns `{ data, total }`, or a function that returns the rows
+   * (synchronously or as a promise). Ignored when a `controller` is given
+   */
   dataSource?: string | T[] | (() => T[] | Promise<T[]>);
+  /**
+   * With a URL as `dataSource`: loads all the rows in one request, then sorts and filters them in the browser
+   *
+   * @defaultValue false
+   */
   fetchOnce?: boolean;
   selected?: T[];
 };
@@ -378,6 +676,10 @@ export type SelectColumn<
 export type TextareaColumn<T = any, I extends TableItem<T> = TableItem<T>> = TableColumn<T, I>;
 
 export type EnumColumnOptions<T = any, I extends TableItem<T> = TableItem<T>> = Omit<TableColumnSpec<T, I>, 'id'> & {
+  /**
+   * The values proposed by the filter of the column (a multiple select): a list of values, or a list of
+   * `[value, label]` pairs. With pairs, the export (`serialize`) uses the label
+   */
   filterDataSource: [Primitive, string][] | string[];
 };
 
@@ -385,6 +687,9 @@ export type LinkColumnOptions<T = any, I extends TableItem<T> = TableItem<T>> = 
   TableColumnSpec<T, I>,
   'CellComponent' | 'id'
 > & {
+  /**
+   * The URL of the link, or a function that receives the item of the row and returns the URL
+   */
   href: string | ((item: I) => string);
 };
 
@@ -394,7 +699,13 @@ export type CheckboxColumnOptions<T = any, I extends TableItem<T> = TableItem<T>
 > &
   Omit<FormFieldProps, 'name'> &
   Omit<CheckboxProps, 'className' | 'onFocus' | 'onChange' | 'onBlur' | 'defaultValue'> & {
+    /**
+     * A factory that receives the options of the column and returns the cell component
+     */
     CellComponent?: (options: CheckboxColumnOptions<T, I>) => React.FC<TableBodyCellProps<T, I>>;
+    /**
+     * The value of the checkbox in a new row
+     */
     defaultValue?: boolean;
   };
 
@@ -404,6 +715,9 @@ export type InputColumnOptions<T = any, I extends TableItem<T> = TableItem<T>> =
 > &
   Omit<FormFieldProps, 'name'> &
   Omit<InputProps, 'className' | 'onFocus' | 'onChange' | 'onBlur'> & {
+    /**
+     * A factory that receives the options of the column and returns the cell component
+     */
     CellComponent?: (options: InputColumnOptions<T, I>) => React.FC<TableBodyCellProps<T, I>>;
   };
 
@@ -416,8 +730,17 @@ export type SelectColumnOptions<
   Omit<SelectProps<S, SI>, 'className' | 'onFocus' | 'onChange' | 'onBlur' | 'items'> &
   Omit<FormFieldProps, 'name'> &
   UseCollectionOptions<S, SI> & {
+    /**
+     * A factory that receives the options of the column and the broker of its selects, and returns the cell
+     * component
+     */
     CellComponent?: SelectCell<T, S, TI, SI>;
   } & {
+    /**
+     * The select rendered in each cell
+     *
+     * @defaultValue FormSelect
+     */
     Component?: React.FC<FormSelectProps<S, SI>>;
   };
 
@@ -429,6 +752,9 @@ export type TextareaColumnOptions<T = any, I extends TableItem<T> = TableItem<T>
 > &
   Omit<FormFieldProps, 'name'> &
   Omit<TextareaProps, 'className' | 'onFocus' | 'onChange' | 'onBlur'> & {
+    /**
+     * A factory that receives the options of the column and returns the cell component
+     */
     CellComponent?: (options: TextareaColumnOptions<T, I>) => React.FC<TableBodyCellProps<T, I>>;
   };
 

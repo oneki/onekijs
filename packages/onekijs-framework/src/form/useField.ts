@@ -6,6 +6,11 @@ import useValue from './useValue';
 
 const defaultIsUndefined = (value: any) => value === undefined;
 
+/**
+ * Registers a field in the enclosing `<Form>` and returns the props to bind to an input: `name`, `value`,
+ * `onChange` (accepts a value or a change event), `onFocus` and `onBlur`. The component is re-rendered when the
+ * value changes. The validators and options are read at the first render.
+ */
 const useField = <T extends object = any>(
   fieldName: NestedKeyOf<T>,
   validators: AnonymousObject<Validator> = {},

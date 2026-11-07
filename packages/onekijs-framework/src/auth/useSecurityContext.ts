@@ -3,6 +3,16 @@ import useGlobalProp from '../app/useGlobalProp';
 import { get } from '../utils/object';
 import useAuthService from './useAuthService';
 
+/**
+ * Returns the security context (the profile of the logged-in user) and a loading flag. If it is not loaded yet,
+ * it is fetched from the `userinfoEndpoint` of the IDP. It is `null` when the user is not logged in.
+ *
+ * ```ts
+ * const [securityContext, loading] = useSecurityContext();
+ * const [email] = useSecurityContext('email'); // a property (dot notation) of the security context
+ * const [roles] = useSecurityContext('roles', []); // with a default value
+ * ```
+ */
 function useSecurityContext<T = any>(): [T | undefined, boolean];
 function useSecurityContext<T = any>(selector: string): [T | undefined, boolean];
 function useSecurityContext<T = any>(

@@ -6,6 +6,14 @@ import useNotificationService from '../notification/useNotificationService';
 import LogoutService from './LogoutService';
 import { LogoutOptions, LogoutState } from './typings';
 
+/**
+ * Logs the user out when the component is mounted: it calls the logout endpoint (or redirects to the external
+ * logout page), clears the token and the security context, then redirects to `settings.routes.home`.
+ *
+ * ```ts
+ * const [error, loading] = useLogout(options);
+ * ```
+ */
 const useLogout = (options: LogoutOptions = {}): [BasicError | undefined, boolean] => {
   const [state, service] = useLocalService(LogoutService, {
     loading: true,
