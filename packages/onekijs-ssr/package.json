@@ -1,7 +1,7 @@
 {
   "name": "onekijs-ssr",
   "version": "1.0.6",
-  "description": "Opiniated React framework built on top of Next.js",
+  "description": "DEPRECATED: Next.js Pages Router i18n helpers (withI18nStaticProps / withI18nStaticPaths). Use onekijs-next with the App Router instead.",
   "source": "src/index.ts",
   "main": "dist/index.js",
   "typings": "dist/index.d.ts",
