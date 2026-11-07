@@ -1,6 +1,10 @@
 import { base64url } from 'rfc4648';
-import { TextDecoder, TextEncoder } from 'text-encoding-shim';
+// text-encoding-shim is a UMD module without detectable named exports: Node cannot import
+// { TextDecoder, TextEncoder } from it in an ES module, only its default export (module.exports)
+import textEncodingShim from 'text-encoding-shim';
 import { generateRandomString } from './string';
+
+const { TextDecoder, TextEncoder } = textEncodingShim;
 
 // https://medium.com/@fsjohnny/fun-times-with-webcrypto-part-2-encrypting-decrypting-dfb9fadba5bc
 const hash = 'SHA-256';
