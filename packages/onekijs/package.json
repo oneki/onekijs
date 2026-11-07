@@ -3,7 +3,7 @@
   "version": "1.0.6",
   "description": "Opinionated React framework for browser applications",
   "source": "src/index.ts",
-  "main": "dist/index.js",
+  "main": "dist/index.cjs",
   "typings": "dist/index.d.ts",
   "type": "module",
   "files": [
@@ -16,7 +16,7 @@
   "exports": {
     ".": {
       "import": "./dist/index.modern.js",
-      "require": "./dist/index.js",
+      "require": "./dist/index.cjs",
       "types": "./dist/index.d.ts"
     }
   },

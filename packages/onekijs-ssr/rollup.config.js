@@ -12,6 +12,8 @@ const config = [
       {
         file: packageJson.main,
         format: 'cjs',
+        // honour the __esModule flag of the CommonJS dependencies (styled-components, redux-saga, next/link...)
+        interop: 'auto',
         sourcemap: true,
         name: 'onekijs-ssr',
       },

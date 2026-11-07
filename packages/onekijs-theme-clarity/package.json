@@ -4,7 +4,7 @@
   "version": "1.0.6",
   "description": "Clarity Design System theme for onekijs-ui",
   "source": "src/index.tsx",
-  "main": "dist/index.js",
+  "main": "dist/index.cjs",
   "typings": "dist/index.d.ts",
   "type": "module",
   "files": [
@@ -17,7 +17,7 @@
   "exports": {
     ".": {
       "import": "./dist/index.module.js",
-      "require": "./dist/index.js",
+      "require": "./dist/index.cjs",
       "types": "./dist/index.d.ts"
     },
     "./font.css": {
@@ -26,7 +26,7 @@
     },
     "./next": {
       "import": "./dist/next.module.js",
-      "require": "./dist/next.js",
+      "require": "./dist/next.cjs",
       "types": "./dist/next.d.ts"
     }
   },

@@ -4,7 +4,7 @@
   "version": "1.0.6",
   "description": "Advanced React Web Components",
   "source": "src/index.ts",
-  "main": "dist/index.js",
+  "main": "dist/index.cjs",
   "typings": "dist/index.d.ts",
   "type": "module",
   "files": [
@@ -17,7 +17,7 @@
   "exports": {
     ".": {
       "import": "./dist/index.module.js",
-      "require": "./dist/index.js",
+      "require": "./dist/index.cjs",
       "types": "./dist/index.d.ts"
     }
   },
