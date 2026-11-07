@@ -1,3 +1,4 @@
+import { ucfirst } from 'onekijs-framework';
 import React from 'react';
 import { addClassname } from '../../../utils/style';
 import { TimeComponentProps } from '../typings';
@@ -37,6 +38,29 @@ const TimeComponent: React.FC<TimeComponentProps> = ({
           displaySeconds={displaySeconds}
           displayHeaders={false}
         />
+      </div>
+    );
+  }
+
+  if (type['range']) {
+    // a time range without dates: one selector for the start and one for the end
+    return (
+      <div className={addClassname('o-time-container-range', className)}>
+        {(['from', 'to'] as const).map((edge) => (
+          <div key={edge}>
+            <div className="o-time-edge-title">{ucfirst(edge)}</div>
+            <TimeSelectorComponent
+              value={edge === 'from' ? from : to}
+              onChange={onChange}
+              size="small"
+              edge={edge}
+              displayHours={displayHours}
+              displayMinutes={displayMinutes}
+              displaySeconds={displaySeconds}
+              displayHeaders={false}
+            />
+          </div>
+        ))}
       </div>
     );
   }

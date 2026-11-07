@@ -209,13 +209,6 @@ export default function Example() {
 `TimePicker` displays only the time selectors. Its value is a string `HH:mm:ss`. It accepts `displayHours`,
 `displayMinutes` and `displaySeconds`.
 
-:::caution
-
-In this version, `TimePicker` and `TimeRangePicker` do not call `onChange` when the user changes the time, and their
-selectors do not display the time of the `value`. Use a `DateTimePicker` meanwhile.
-
-:::
-
 ```tsx live height=320
 import { useState } from 'react';
 import { TimePicker } from 'onekijs-ui';
@@ -233,7 +226,8 @@ export default function Example() {
 
 ## TimeRangePicker
 
-`TimeRangePicker` lets the user choose a start time and an end time. Its value is a string `HH:mm:ss to HH:mm:ss`.
+`TimeRangePicker` lets the user choose a start time and an end time, with a selector for each of them. Its value is a
+string `HH:mm:ss to HH:mm:ss`.
 
 ```tsx live height=320
 import { useState } from 'react';
@@ -353,24 +347,28 @@ Each picker has a `Form*` version bound to the field `name` of the form: the for
 changes. It must be inside a `<Form>`. Its initial value comes from the initial values of the form, or from
 `defaultValue` (default: `null`), in the format of the picker (or of its `adapter`).
 
-```tsx live height=480
+```tsx live height=640
 import { Form, useFormController } from 'onekijs';
 import {
   FormDatePicker,
   FormDateRangePicker,
   FormDateTimePicker,
+  FormTimePicker,
+  FormTimeRangePicker,
   SubmitButton,
   useQuickRanges,
 } from 'onekijs-ui';
 
 export default function Example() {
-  const form = useFormController({ start: '2024-09-02 09:00:00' });
+  const form = useFormController({ start: '2024-09-02 09:00:00', openingHours: '08:00:00 to 18:00:00' });
   const quickRanges = useQuickRanges(['Last week', 'Last month']);
   return (
     <Form controller={form} onSubmit={(values) => alert(JSON.stringify(values))}>
       <FormDatePicker name="birthday" label="Birthday" required nullable />
       <FormDateTimePicker name="start" label="Start" displaySeconds={false} />
       <FormDateRangePicker name="period" label="Reported period" quickRanges={quickRanges} />
+      <FormTimePicker name="alarm" label="Alarm" displaySeconds={false} nullable />
+      <FormTimeRangePicker name="openingHours" label="Opening hours" displaySeconds={false} />
       <SubmitButton showErrors>Save</SubmitButton>
     </Form>
   );

@@ -33,7 +33,7 @@ const IconComponent: React.FC<InputProps> = () => {
   );
 };
 
-const parseDate = (value: string | null | undefined): DatePickerDate => {
+const parseDate = (value: string | null | undefined, type: DatePickerType): DatePickerDate => {
   let date,
     time,
     year,
@@ -43,7 +43,8 @@ const parseDate = (value: string | null | undefined): DatePickerDate => {
     minute,
     second = undefined;
   if (value) {
-    [date, time] = value.trim().split(' ');
+    // a time picker has no date part: the value is only the time (HH:mm:ss)
+    [date, time] = type.date ? value.trim().split(' ') : [undefined, value.trim()];
     [year, month, day] = date ? date.split('-') : [undefined, undefined, undefined];
     [hour, minute, second] = time ? time.split(':') : [undefined, undefined, undefined];
   }
@@ -52,6 +53,7 @@ const parseDate = (value: string | null | undefined): DatePickerDate => {
 
 const isValidValue = (value: string | null, type: DatePickerType): boolean => {
   const isValidDate = (value: string): boolean => {
+    if (!type.date) return isValidTime(value.trim());
     const d = new Date(value);
     return !isNaN(d as any);
   };
@@ -175,8 +177,8 @@ const PickerComponent: FC<PickerComponentProps> = ({
   // this setting is used to detect if the user changes the from or the to
   const nextSelectEdgeRef = useRef<'from' | 'to'>('to');
 
-  const from = parseDate(fromString?.trim());
-  const previousFrom = parseDate(validFromRef.current);
+  const from = parseDate(fromString?.trim(), type);
+  const previousFrom = parseDate(validFromRef.current, type);
   if (!type['date'] || !isValidDate(`${from['day']}-${from['month']}-${from['year']}`)) {
     from.year = previousFrom.year;
     from.month = previousFrom.month;
@@ -202,8 +204,8 @@ const PickerComponent: FC<PickerComponentProps> = ({
     validFromRef.current += `${from['time']}`;
   }
 
-  const to = parseDate(toString?.trim());
-  const previousTo = parseDate(validToRef.current);
+  const to = parseDate(toString?.trim(), type);
+  const previousTo = parseDate(validToRef.current, type);
   if (!type['date'] || !isValidDate(`${to['day']}-${to['month']}-${to['year']}`)) {
     to.year = previousTo.year;
     to.month = previousTo.month;
