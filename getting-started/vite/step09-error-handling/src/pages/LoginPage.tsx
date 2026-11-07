@@ -13,7 +13,7 @@ const Wrapper = styled.div`
 
 export default function LoginPage() {
   // submit(values) sends the username and the password to the loginEndpoint of the settings.
-  // On success, the user is redirected to the page he wanted to display
+  // On success, the user is redirected to the page they wanted to display
   const [error, loading, submit] = useLogin();
   const form = useFormController();
 

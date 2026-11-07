@@ -35,7 +35,12 @@ const entries = {
 
 const configFile = ts.readConfigFile(path.join(repoDir, 'packages/onekijs-ui/tsconfig.json'), ts.sys.readFile);
 const parsed = ts.parseJsonConfigFileContent(configFile.config, ts.sys, path.join(repoDir, 'packages/onekijs-ui'));
-const program = ts.createProgram(Object.values(entries), { ...parsed.options, noEmit: true });
+// onekijs-ui imports onekijs-framework: read its sources, not its build (which can be older than the comments)
+const program = ts.createProgram(Object.values(entries), {
+  ...parsed.options,
+  noEmit: true,
+  paths: { 'onekijs-framework': [entries.framework] },
+});
 const checker = program.getTypeChecker();
 
 const exportsOf = (file) => {
