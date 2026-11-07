@@ -11,7 +11,7 @@ first page. It takes about five minutes.
 ## 1. Create a Vite application
 
 ```bash
-npm create vite@latest my-app -- --template react-swc-ts
+npm create vite@latest my-app -- --template react-ts
 cd my-app
 ```
 
@@ -25,26 +25,30 @@ npm install onekijs onekijs-ui onekijs-theme-clarity styled-components
 
 ## 3. Enable the decorators
 
-The services of Oneki.js are declared with decorators (`@service`, `@reducer`, `@saga`). Enable them in the React plugin
-of Vite:
+The services of Oneki.js are declared with TypeScript decorators (`@service`, `@reducer`, `@saga`). Replace the React
+plugin of Vite by its [SWC](https://swc.rs) version, which compiles them:
+
+```bash
+npm uninstall @vitejs/plugin-react
+npm install -D @vitejs/plugin-react-swc
+```
 
 ```ts title="vite.config.ts"
-import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react-swc';
+import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react({ tsDecorators: true })],
 });
 ```
 
-and in the TypeScript configuration:
+and enable them in the TypeScript configuration of the application:
 
 ```json title="tsconfig.app.json"
 {
   "compilerOptions": {
     // ...
-    "experimentalDecorators": true,
-    "emitDecoratorMetadata": true
+    "experimentalDecorators": true
   }
 }
 ```

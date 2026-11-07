@@ -11,24 +11,24 @@ const features: { title: string; description: string; to: string }[] = [
     title: 'State without boilerplate',
     description:
       'Local and global state, services with reducers and sagas, dependency injection. Redux, Redux Saga and Immer work for you, hidden.',
-    to: '/docs/guides/overview',
+    to: '/docs/guides/state-management/choose',
   },
   {
     title: 'Data in one hook',
     description:
       'useGet, usePost, ... and collections that filter, sort, search and page local arrays or remote APIs.',
-    to: '/docs/guides/overview',
+    to: '/docs/guides/data-fetching/overview',
   },
   {
     title: 'Security included',
     description:
       'Login form, external login, OAuth2 and OpenID Connect with PKCE. Secure a page or an API call in one line.',
-    to: '/docs/guides/overview',
+    to: '/docs/guides/security/concepts',
   },
   {
     title: 'Forms that scale',
     description: 'Fields, synchronous and asynchronous validations, rules between fields and a form controller.',
-    to: '/docs/guides/overview',
+    to: '/docs/guides/forms/overview',
   },
   {
     title: 'Components for business apps',
@@ -39,7 +39,7 @@ const features: { title: string; description: string; to: string }[] = [
   {
     title: 'Vite or Next.js',
     description: 'A client-side application with Vite and React Router, or server rendering with the Next.js App Router.',
-    to: '/docs/introduction',
+    to: '/docs/guides/nextjs/setup',
   },
 ];
 
