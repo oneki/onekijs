@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## Unreleased
+
+### Bug Fixes
+
+- **onekijs-ui, onekijs-theme-clarity:** `ClarityTheme` and `TailwindTheme` no longer let the raw `theme` prop override the merged theme; `TailwindTheme` now honours the `theme` prop.
+- **onekijs-theme-clarity:** `onekijs-theme-clarity/font.css` now imports `@clr/city/css/index.css` with a standard path (the previous webpack-only `~` import could not be resolved by Vite or Next.js).
+
+### Features
+
+- **onekijs-ui:** implement `Slider` (native range input: controlled/uncontrolled `value`, `onChange(value)`, `min`, `max`, `step`, `disabled`, `size`, `showValue`, `formatValue`, `marks`) with a new `theme.slider` token block, and add `FormSlider`.
+- **onekijs-ui:** add `FormTimePicker`, `FormTimeRangePicker` and `FormTreeSelect`.
+- **onekijs-ui:** export `CalendarIcon`, `CloseIcon`, `DebugIcon`, `FilterIcon`, `HideIcon`, `InfoIcon`, `RemoveIcon`, `ShowIcon`, `WarningIcon`, `FormBlockDisplayer` and the `IconProps`, `TogglerIconProps`, `LabelProps`, `TooltipProps`, `FormBlockProps`, `SliderMark`, `FormSliderProps`, `FormTimePickerProps`, `FormTimeRangePickerProps`, `TimeRangePickerProps`, `FormTreeSelectProps` types.
+
+### Chores
+
+- **onekijs-ssr:** deprecated (Pages Router helpers only); removed from the Next.js getting-started steps.
+- **onekijs-ui:** remove the unused `react-window`, `react-window-infinite-loader`, `react-virtualized-auto-sizer` and `@clr/city` dependencies.
+- Fix copy-pasted package descriptions and remove the stale `onekijs-theme-clarity/next/package.json`.
+
 ## [1.0.6](https://github.com/oneki/onekijs/compare/v1.0.5...v1.0.6) (2026-10-29)
 
 **Note:** Version bump only for package root
