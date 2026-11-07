@@ -18,7 +18,6 @@ Les chemins sont relatifs à `packages/`.
 | 6 | `onekijs-ui/src/components/datetime/components/PickerComponent.tsx:~37,~52` | Pour un `TimePicker`/`TimeRangePicker`, `"10:00:00"` est pris pour une date et `new Date("10:00:00")` est invalide : `onChange` n'est jamais appelé. `FormTimePicker`/`FormTimeRangePicker` sont inutilisables. |
 | 7 | `onekijs-framework/src/form/utils.ts:46-51` | `extractValidators` consomme `min`/`max` comme validateurs : `<FormSlider min max>` affiche toujours 0–100. |
 | 8 | `onekijs-ui/src/components/wizard/components/WizardContainer.tsx:126` | Un `Wizard` hors d'un `<Form>` plante dès que son bouton Submit est rendu (`useSubmit` sans formulaire). |
-| 9 | `onekijs-framework/src/core/xhr.ts:79` | L'option `headers` remplace les en-têtes calculés au lieu de les fusionner : `Accept`, `Content-Type` et `Authorization` sont perdus. |
 | 10 | `onekijs-framework/src/core/BasicError.ts:16-18` (via `FetchService.ts:67`) | Le `onError` de `useGet`/`usePost`/… reçoit `code: 'Error'` et la stack : le statut HTTP et le corps de la réponse sont perdus. |
 | 11 | `onekijs-framework/src/auth/LoginService.ts:291`, `AuthService.ts:436` | `headers.auth = { basic }` est mis dans les en-têtes du fetch : avec `clientAuth: 'basic'` (le défaut), le `clientSecret` n'est jamais envoyé dans `Authorization`. |
 | 12 | `onekijs-framework/src/auth/AuthService.ts:455,459` | Le refresh token est écrasé par l'ancien (casse la rotation) et l'`expires_in` de l'ancien token est réutilisé. |

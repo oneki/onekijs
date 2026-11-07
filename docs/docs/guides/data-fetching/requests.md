@@ -59,19 +59,18 @@ another origin.
 ## Headers
 
 `Accept: application/json` is always sent, and `Content-Type: application/json` for a request with a body.
-Add your own headers with the `headers` option, as a plain object.
-
-:::caution
-In the current version, the `headers` option **replaces** the headers computed by Oneki.js (`Accept`, `Content-Type`
-and the `Authorization` header of the `auth` option) instead of being merged with them. When you pass `headers`,
-include all the headers you need:
+Add your own headers with the `headers` option, as a plain object. They are merged with the headers computed by
+Oneki.js: a header of the `headers` option replaces the computed header with the same name (names are
+case-insensitive), the others are kept.
 
 ```ts
+// sends Accept: application/json, Content-Type: application/json and X-Request-Id: 42
 const [post] = usePost('/api/users', {
-  headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Request-Id': '42' },
+  headers: { 'X-Request-Id': '42' },
 });
 ```
-:::
+
+An `Authorization` header in `headers` wins over the `auth` option (see [Authentication](#authentication)).
 
 ## Body and content type
 
@@ -87,7 +86,7 @@ For `POST`, `PUT` and `PATCH`, the body is serialized according to the `Content-
 import { asyncPost } from 'onekijs';
 
 await asyncPost('/oauth/token', { grant_type: 'client_credentials' }, {
-  headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+  headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
 });
 ```
 

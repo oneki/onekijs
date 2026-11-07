@@ -22,34 +22,51 @@ export const encodeFormData = (data: unknown): string => {
  * - The `Accept: application/json` header is always sent. For POST, PUT and PATCH, the body is serialized
  *   according to the `Content-Type` header: `application/json` (default) or `application/x-www-form-urlencoded`.
  * - `options.auth` adds an `Authorization` header (Bearer token or Basic credentials).
- * - The standard options of `fetch` (`credentials`, `mode`, `signal`, `headers`, ...) are passed to `fetch`.
- *   Note: `options.headers` replaces all the headers computed above.
+ * - `options.headers` is merged with the headers computed above: a header of `options.headers` replaces the
+ *   computed header with the same name (case-insensitive).
+ * - The other standard options of `fetch` (`credentials`, `mode`, `signal`, ...) are passed to `fetch`.
  */
 export async function xhr(url: string, method: string, body?: unknown, options: FetchOptions = {}): Promise<Response> {
   url = urlBuilder(url, options.params || {}, options.query || {});
   const fetchOptions: RequestInit = {
     method,
   };
-  const headers = Object.assign(
-    {
-      Accept: 'application/json',
-    },
-    options.headers,
-  ) as AnonymousObject;
+  // header names are case-insensitive: a header replaces any header with the same name
+  const headers: AnonymousObject<string> = {};
+  const getHeader = (name: string): string | undefined =>
+    headers[Object.keys(headers).find((k) => k.toLowerCase() === name.toLowerCase()) ?? ''];
+  const setHeader = (name: string, value: string) => {
+    Object.keys(headers)
+      .filter((k) => k.toLowerCase() === name.toLowerCase())
+      .forEach((k) => delete headers[k]);
+    headers[name] = value;
+  };
+
+  setHeader('Accept', 'application/json');
+  if (typeof Headers !== 'undefined' && options.headers instanceof Headers) {
+    options.headers.forEach((value, name) => setHeader(name, value));
+  } else if (Array.isArray(options.headers)) {
+    options.headers.forEach(([name, value]) => setHeader(name, value));
+  } else if (options.headers) {
+    Object.keys(options.headers).forEach((name) => setHeader(name, (options.headers as AnonymousObject<string>)[name]));
+  }
+
   if (['POST', 'PUT', 'PATCH'].includes(method)) {
-    headers['Content-Type'] = headers['Content-Type'] || 'application/json';
+    const contentType = getHeader('Content-Type') || 'application/json';
+    setHeader('Content-Type', contentType);
     if (body) {
-      if (headers['Content-Type'] === 'application/json') {
+      if (contentType === 'application/json') {
         fetchOptions.body = JSON.stringify(body);
-      } else if (headers['Content-Type'] === 'application/x-www-form-urlencoded') {
+      } else if (contentType === 'application/x-www-form-urlencoded') {
         fetchOptions.body = encodeFormData(body);
       } else {
-        throw Error(`Unsupported content-type ${headers['Content-Type']}`);
+        throw Error(`Unsupported content-type ${contentType}`);
       }
     }
   }
 
-  if (options.auth) {
+  // an Authorization header of options.headers wins over options.auth
+  if (options.auth && !getHeader('Authorization')) {
     if (get(options, 'auth.token.access_token')) {
       headers.Authorization = `Bearer ${options.auth.token.access_token}`;
     } else if (get(options, 'auth.token')) {
@@ -59,10 +76,9 @@ export async function xhr(url: string, method: string, body?: unknown, options: 
     }
   }
   fetchOptions.headers = headers;
-  // sanitize options
+  // sanitize options (the headers are already merged above)
   const validOptions = [
     'method',
-    'headers',
     'body',
     'mode',
     'credentials',
