@@ -58,16 +58,24 @@ export default class AuthService extends DefaultGlobalService {
       // if the token is null or the config specifies to persist nothing,
       // we remove to token from the persistent storage
       oauth2Keys.forEach((k: string) => {
-        removeItem(`onekijs.${identity}.${k}`, storage(k));
+        removeItem(`onekijs.${identity}.${k}`, storage(k), idp.cookiePath);
       });
-      removeItem(`onekijs.${identity}.token`, storage('token'));
+      removeItem(`onekijs.${identity}.token`, storage('token'), idp.cookiePath);
       // remove the token from the redux state.
       del(this.state, `auth.${identity}.token`);
     } else if (persist === 'memory') {
       set(this.state, `auth.${identity}.token`, token);
     } else if (typeof token === 'string') {
       // it's not a oauth2 token but a simple "string" token. Persist as it is
-      setItem(`onekijs.${identity}.token`, token, storage('token'), idp.cookieCrypt, idp.cookieTTL, idp.cookiePath);
+      setItem(
+        `onekijs.${identity}.token`,
+        token,
+        storage('token'),
+        idp.cookieCrypt,
+        idp.cookieTTL,
+        idp.cookiePath,
+        idp.cookieSecure,
+      );
       // persist the token in the redux state. It can be added as a bearer to any ajax request.
       set(this.state, `auth.${identity}.token`, token);
     } else {
@@ -81,6 +89,7 @@ export default class AuthService extends DefaultGlobalService {
             idp.cookieCrypt,
             idp.cookieTTL,
             idp.cookiePath,
+            idp.cookieSecure,
           );
         }
       });
@@ -94,6 +103,7 @@ export default class AuthService extends DefaultGlobalService {
           idp.cookieCrypt,
           idp.cookieTTL,
           idp.cookiePath,
+          idp.cookieSecure,
         );
       }
       if (token.no_mfa_token) {
@@ -310,8 +320,16 @@ export default class AuthService extends DefaultGlobalService {
 
         const expires_at = parseInt(yield getItem(`onekijs.${identity}.expires_at`, storage));
         const clockSkew = idp.clockSkew || 60;
-        const access_token: string | undefined | null = yield getItem(`onekijs.${identity}.access_token`, persist);
-        const refresh_token: string | undefined | null = yield getItem(`onekijs.${identity}.refresh_token`, persist);
+        const access_token: string | undefined | null = yield getItem(
+          `onekijs.${identity}.access_token`,
+          persist,
+          idp.cookieCrypt,
+        );
+        const refresh_token: string | undefined | null = yield getItem(
+          `onekijs.${identity}.refresh_token`,
+          persist,
+          idp.cookieCrypt,
+        );
         if (access_token && expires_at >= Date.now() + clockSkew * 1000) {
           // the token is still valid
           const token: AnonymousObject = {
@@ -333,7 +351,11 @@ export default class AuthService extends DefaultGlobalService {
           // eslint-disable-next-line @typescript-eslint/no-empty-function
           result = yield this.refreshToken({ refresh_token }, idp, true, () => {});
         } else {
-          const token: AnonymousObject | string | undefined = yield getItem(`onekijs.${identity}.token`, persist);
+          const token: AnonymousObject | string | undefined = yield getItem(
+            `onekijs.${identity}.token`,
+            persist,
+            idp.cookieCrypt,
+          );
           if (token) {
             result = yield this.saveToken(token, idp);
           }

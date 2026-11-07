@@ -43,7 +43,7 @@ and the application context (`router`, `settings`, `store`, `i18n`); it can be a
 | `codeChallengeMethod` | `IdpCodeChallengeMethod` |  | OAuth2 / OIDC with PKCE: the method used to compute the code challenge. Only `S256` is supported. |
 | `cookieCrypt` | `boolean` |  | `persist: 'cookie'`: encrypt the cookie that holds the token. The key is generated in the browser, so the server cannot read the cookie. |
 | `cookiePath` | `string` |  | `persist: 'cookie'`: the path of the cookie |
-| `cookieSecure` | `boolean` |  | Not used: the cookies created by Oneki.js are always `Secure` |
+| `cookieSecure` | `boolean` | `true` | `persist: 'cookie'`: add the `Secure` attribute to the cookie, so that the browser only sends it over HTTPS. Set it to `false` only for a development server in plain HTTP on another host than `localhost`. |
 | `cookieTTL` | `number` |  | `persist: 'cookie'`: the lifetime of the cookie in seconds. Empty: the cookie is removed when the browser is closed. |
 | `external` | `boolean` |  | Set by the `type`: `true` if the user logs in on an external page. Don't set it. |
 | `externalLoginEndpoint` | `string \| ((idp: Idp, context: AppContext) => string)` |  | `external` type: the URL of the external login page. The user is redirected to it, with the callback URL in the query parameter named by `postLoginRedirectKey`. A relative URL is prefixed by `settings.server.baseUrl`. |

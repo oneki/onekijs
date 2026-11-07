@@ -9,14 +9,25 @@ import { isNull } from './object';
  * @param {boolean} crypt : encrypt the cookie (not usable by the server)
  * @param {integer} ttl : time to live of the cookie (in seconds)
  * @param {string} path : scope of the cookie
+ * @param {boolean} secure : add the Secure attribute (the cookie is only sent over HTTPS). Defaults to true
  */
-export async function addCookie(name: string, value?: string, crypt = true, ttl?: number, path = '/'): Promise<void> {
+export async function addCookie(
+  name: string,
+  value?: string,
+  crypt = true,
+  ttl?: number,
+  path = '/',
+  secure = true,
+): Promise<void> {
   if (crypt) {
     value = await encrypt(value);
   }
-  let cookie = `${name}=${value};path=${path};SameSite=Strict;Secure`;
+  let cookie = `${name}=${value};path=${path};SameSite=Strict`;
+  if (secure) {
+    cookie += ';Secure';
+  }
   if (ttl) {
-    cookie += `expires=${getCookieExpireTime(ttl)};`;
+    cookie += `;expires=${getCookieExpireTime(ttl)}`;
   }
   document.cookie = cookie;
 }
@@ -62,12 +73,15 @@ export const getCookieExpireTime = (ttl: number): string => {
 export async function getItem(key: string, storage = 'any', secure = true): Promise<unknown> {
   if (!storage) storage = 'any';
 
+  // with 'any', the next storage is tried while the key is not found
   if (['localStorage', 'any'].includes(storage)) {
-    return localStorage.getItem(key);
+    const value = localStorage.getItem(key);
+    if (storage !== 'any' || !isNull(value)) return value;
   }
 
   if (['sessionStorage', 'any'].includes(storage)) {
-    return sessionStorage.getItem(key);
+    const value = sessionStorage.getItem(key);
+    if (storage !== 'any' || !isNull(value)) return value;
   }
 
   if (['cookie', 'any'].includes(storage)) {
@@ -106,10 +120,10 @@ export function onStorageChange(key: string, listener: (newValue: any, oldValue:
  * Remove a browser cookie (created on the browser side)
  *
  * @param {string} name : name of the cookie
- * @param {string} path : scope of the cookie
+ * @param {string} path : scope of the cookie (the path used to create it)
  */
 export const removeCookie = (name: string, path = '/'): void => {
-  document.cookie = `onekijs.${name}= ;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=${path};`;
+  document.cookie = `${name}= ;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=${path};`;
 };
 
 /**
@@ -118,8 +132,9 @@ export const removeCookie = (name: string, path = '/'): void => {
  *
  * @param {string} key : name of the key to get the value from
  * @param {string} storage : localStorage, sessionStorage, cookie, any (defaults to any)
+ * @param {string} path : scope of the cookie (the path used to create it). Defaults to /
  */
-export function removeItem(key: string, storage?: string | null): void {
+export function removeItem(key: string, storage?: string | null, path = '/'): void {
   if (!storage) storage = 'any';
 
   if (['localStorage', 'any'].includes(storage)) {
@@ -130,7 +145,7 @@ export function removeItem(key: string, storage?: string | null): void {
   }
   if (['cookie', 'any'].includes(storage)) {
     sessionStorage.removeItem(key);
-    removeCookie(key);
+    removeCookie(key, path);
   }
 }
 
@@ -143,6 +158,7 @@ export function removeItem(key: string, storage?: string | null): void {
  * @param {*} crypt : encrypt the value (only if cookie). Defaults to true
  * @param {*} ttl : time to live of the cookie (in seconds). If null, the cookie is removed when the browser is closed
  * @param {*} path : scope of the cookie. Defaults to /
+ * @param {*} secure : add the Secure attribute to the cookie (only sent over HTTPS). Defaults to true
  */
 export async function setItem(
   key: string,
@@ -151,12 +167,13 @@ export async function setItem(
   crypt = true,
   ttl?: number,
   path = '/',
+  secure = true,
 ): Promise<void> {
   if (storage === 'localStorage') {
     localStorage.setItem(key, value);
   } else if (storage === 'sessionStorage') {
     sessionStorage.setItem(key, value);
   } else if (storage === 'cookie') {
-    await addCookie(key, value, crypt, ttl, path);
+    await addCookie(key, value, crypt, ttl, path, secure);
   }
 }

@@ -129,7 +129,12 @@ export interface IdpSettings extends AnonymousObject {
   cookieCrypt?: boolean;
   /** `persist: 'cookie'`: the path of the cookie */
   cookiePath?: string;
-  /** Not used: the cookies created by Oneki.js are always `Secure` */
+  /**
+   * `persist: 'cookie'`: add the `Secure` attribute to the cookie, so that the browser only sends it over HTTPS. Set it
+   * to `false` only for a development server in plain HTTP on another host than `localhost`.
+   *
+   * @defaultValue true
+   */
   cookieSecure?: boolean;
   /** `persist: 'cookie'`: the lifetime of the cookie in seconds. Empty: the cookie is removed when the browser is closed. */
   cookieTTL?: number;
