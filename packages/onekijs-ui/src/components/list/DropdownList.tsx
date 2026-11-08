@@ -43,7 +43,7 @@ const DropdownList = styled(List)`
     ${backgroundColor('transparent', { hover: 'gray-200' })}
     ${userSelect('none')}
     ${minHeight('32px')}
-    &.list-item-highlighted {
+    &.o-list-item-highlighted {
       ${backgroundColor('gray-200')}
       ${color('inherit')}
     }
