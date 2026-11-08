@@ -30,6 +30,7 @@ type TreeListItemProps<T = any, I extends TreeItem<T> = TreeItem<T>> = {
   onMouseEnter?: TreeItemHandler<T, I>;
   onMouseLeave?: TreeItemHandler<T, I>;
   defer?: () => void;
+  visibleUids?: Set<string>;
 };
 
 const TreeListItemComponent = <T extends any = any, I extends TreeItem<T> = TreeItem<T>>({
@@ -40,6 +41,7 @@ const TreeListItemComponent = <T extends any = any, I extends TreeItem<T> = Tree
   onClick,
   onMouseEnter,
   onMouseLeave,
+  visibleUids,
 }: TreeListItemProps<T, I>) => {
   const className = typeof itemClassName !== 'function' ? itemClassName : item ? itemClassName(item) : undefined;
   const service = useTreeService();
@@ -113,7 +115,7 @@ const TreeListItemComponent = <T extends any = any, I extends TreeItem<T> = Tree
     }
   };
 
-  const children = item?.children || [];
+  const children = (item?.children || []).filter((uid) => !visibleUids || visibleUids.has(uid));
 
   return (
     <div ref={itemRef}>
@@ -166,10 +168,12 @@ const TreeListItemComponent = <T extends any = any, I extends TreeItem<T> = Tree
                   key={`virtual-item-${childItem?.uid || childIndex}`}
                   index={childIndex}
                   item={childItem as I}
+                  itemClassName={itemClassName}
                   ItemComponent={ItemComponent}
                   onClick={onClick}
                   onMouseEnter={onMouseEnter}
                   onMouseLeave={onMouseLeave}
+                  visibleUids={visibleUids}
                 />
               );
             })}
@@ -194,7 +198,13 @@ const TreeListComponent = <T = any, I extends TreeItem<T> = TreeItem<T>>({
 
   const rootItems = items.filter((item) => item && item.level === 0) as I[];
 
-  const { TreeItemComponent: ItemComponent = TreeItemComponent } = useTreeConfig<T, I>();
+  const { TreeItemComponent: ItemComponent = TreeItemComponent, treeItemClassName } = useTreeConfig<T, I>();
+  const service = useTreeService<T, I>();
+  // a filtered local tree displays the items returned by its query only (not the siblings of the matching items)
+  const visibleUids =
+    service.state.local && service.isFiltered()
+      ? new Set(items.filter((item) => item !== undefined).map((item) => (item as I).uid))
+      : undefined;
 
   return (
     <div>
@@ -204,10 +214,12 @@ const TreeListComponent = <T = any, I extends TreeItem<T> = TreeItem<T>>({
             key={`tree-item-${rooItem?.uid || index}`}
             item={rooItem}
             index={index}
+            itemClassName={treeItemClassName}
             ItemComponent={ItemComponent}
             onClick={onItemClick}
             onMouseEnter={onItemMouseEnter}
             onMouseLeave={onItemMouseLeave}
+            visibleUids={visibleUids}
           />
         );
       })}

@@ -38,6 +38,9 @@ export type TreeConfig<T = any, I extends TreeItem<T> = TreeItem<T>> = {
    * rendered (virtual scrolling)
    */
   height?: string | number;
+  /**
+   * A class added to every item (`o-tree-item`), or a function that returns the class of an item
+   */
   treeItemClassName?: string | ((item: I) => string);
   /**
    * Replaces the component that renders an item (the toggler and the content, indented by level)

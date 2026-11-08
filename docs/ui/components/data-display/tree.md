@@ -50,7 +50,7 @@ export default function Example() {
 :::note Folders and leaves
 An item is a **leaf** when its `children` is an empty array. An item without `children` is a **folder** whose children
 are not loaded yet: the tree loads them when the user expands it (see [Lazy loading](#lazy-loading-of-the-children)).
-Give `children: []` to your leaves, or return a `type` (`'folder'` or `'leaf'`) from the adapter.
+Give `children: []` (or `folder: false`) to your leaves, or return a `type` (`'folder'` or `'leaf'`) from the adapter.
 :::
 
 ## Adapter
@@ -92,7 +92,8 @@ export default function Example() {
 ## Selection and events
 
 A click on an item selects it and unselects the others; a second click unselects it. The item gets the class
-`o-tree-item-selected`.
+`o-tree-item-selected`. Only the `selectable` items can be selected: by default the leaves (a `selectable` property in
+the data, or returned by the adapter, changes it).
 
 `onSelect` and `onUnselect` are called when the user clicks on an item that is not selected (or is selected). They
 replace the default behaviour: the tree no longer changes the selection. `onHighlight` / `onUnhighlight` (the mouse
@@ -249,6 +250,9 @@ export default function Example() {
 }
 ```
 
+With a URL as `dataSource` (or `useTreeController(url)`), the tree fetches the root items from the URL, and the
+children of a folder from the same URL with the query parameter `parent=<id of the folder>`.
+
 In an application, the fetcher calls your API, for example with `asyncGet` from `onekijs`:
 
 ```tsx
@@ -367,7 +371,7 @@ export default function Example() {
 
 ## Props
 
-<!-- props:start TreeProps exclude=treeItemClassName,fetchOnce -->
+<!-- props:start TreeProps exclude=fetchOnce -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `adapter` | `TreeItemAdapter<T>` |  | Builds the item from its data: `id`, `text`, `children`, `icon`, `type`, `expanded`, ... By default, these are the properties of the same name of the data |
@@ -390,6 +394,7 @@ export default function Example() {
 | `paddingRight` | `number` | `0` | A space after each item, in pixels |
 | `selected` | `T[]` |  | The items selected at creation (their data, matched by id). Ignored when a `controller` is given |
 | `TreeIconComponent` | `React.FC<TreeItemProps<T, I>>` |  | Renders the icon of an item. By default, the `icon` of the item, or a folder / file icon |
+| `treeItemClassName` | `string \| ((item: I) => string)` |  | A class added to every item (`o-tree-item`), or a function that returns the class of an item |
 | `TreeItemComponent` | `React.FC<TreeItemProps<T, I>>` |  | Replaces the component that renders an item (the toggler and the content, indented by level) |
 | `TreeItemContentComponent` | `React.FC<TreeItemProps<T, I>>` |  | Replaces the content of an item (icon and text). Receives the item and must call `onClick` to keep the selection working |
 | `TreeTogglerComponent` | `React.FC<TreeItemToggleProps<T, I>>` |  | Replaces the arrow that expands or collapses a folder |

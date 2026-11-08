@@ -168,6 +168,7 @@ const VirtualTreeListItemComponent = <T extends any = any, I extends TreeItem<T>
                 <VirtualTreeListItemComponent
                   key={`virtual-item-${child.item?.uid || child.index}`}
                   virtualItem={child}
+                  itemClassName={itemClassName}
                   ItemComponent={ItemComponent}
                   onClick={onClick}
                   onMouseEnter={onMouseEnter}
@@ -203,7 +204,7 @@ const VirtualTreeListComponent = <T extends any = any, I extends TreeItem<T> = T
   const service = useTreeService<T, I>();
   const expandedStatusRef = useRef<AnonymousObject<boolean>>({});
   const nextExpandedStatus: AnonymousObject<boolean> = {};
-  const { TreeItemComponent: ItemComponent = TreeItemComponent } = useTreeConfig<T, I>();
+  const { TreeItemComponent: ItemComponent = TreeItemComponent, treeItemClassName } = useTreeConfig<T, I>();
 
   // we create a fake rootItem because we need a structure with one root item only
   // the virtualTreeItems will be the children of this root item
@@ -290,6 +291,7 @@ const VirtualTreeListComponent = <T extends any = any, I extends TreeItem<T> = T
           <VirtualTreeListItemComponent
             key={`virtual-item-${virtualTreeItem.item?.uid || virtualTreeItem.index}`}
             virtualItem={virtualTreeItem}
+            itemClassName={treeItemClassName}
             ItemComponent={ItemComponent}
             onClick={onItemClick}
             onMouseEnter={onItemMouseEnter}

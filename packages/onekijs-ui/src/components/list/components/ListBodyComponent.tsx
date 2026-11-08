@@ -70,6 +70,8 @@ const ListBodyComponent = <T extends any = any, I extends ListItem<T> = ListItem
           onItemSelect(item, index);
         } else if (onItemUnselect && item.selected) {
           onItemUnselect(item, index);
+        } else if (item.selectable === false) {
+          // the default selection ignores the items that are not selectable (the folders of a tree)
         } else if (multiSelect && !item.selected) {
           service.addSelected('item', item);
         } else if (multiSelect && item.selected) {

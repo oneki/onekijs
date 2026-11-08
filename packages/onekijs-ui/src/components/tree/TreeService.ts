@@ -41,10 +41,10 @@ class TreeService<T = any, I extends TreeItem<T> = TreeItem<T>, S extends TreeSt
       this.setMeta('item', item, 'expanded', false);
       if (this.state.expanded) {
         this.state.expanded = this.state.expanded.filter((uid) => uid !== item.uid);
-        this.setParam('expanded', this.state.expanded);
+        this._setTreeParam('expanded', this.state.expanded);
       }
     }
-    this.refresh();
+    this._refreshTree();
   }
 
   @reducer
@@ -56,16 +56,16 @@ class TreeService<T = any, I extends TreeItem<T> = TreeItem<T>, S extends TreeSt
       this.setMeta('item', item, 'expanded', false);
       if (this.state.expanded) {
         this.state.expanded = this.state.expanded.filter((uid) => uid !== item.uid);
-        this.setParam('expanded', this.state.expanded);
+        this._setTreeParam('expanded', this.state.expanded);
       }
     }
 
     this.setMeta('item', item, 'collapsing', false);
     if (this.state.collapsing) {
       this.state.collapsing = this.state.collapsing.filter((uid) => uid !== item.uid);
-      this.setParam('collapsing', this.state.collapsing);
+      this._setTreeParam('collapsing', this.state.collapsing);
     }
-    this.refresh();
+    this._refreshTree();
   }
 
   @reducer
@@ -74,15 +74,15 @@ class TreeService<T = any, I extends TreeItem<T> = TreeItem<T>, S extends TreeSt
     this.setMeta('item', item, 'collapsing', true);
     if (this.state.expanding) {
       this.state.expanding = this.state.expanding.filter((uid) => uid !== item.uid);
-      this.setParam('expanding', this.state.expanding);
+      this._setTreeParam('expanding', this.state.expanding);
     }
     if (this.state.collapsing) {
       this.state.collapsing.push(item.uid);
     } else {
       this.state.collapsing = [item.uid];
     }
-    this.setParam('collapsing', this.state.collapsing);
-    this.refresh();
+    this._setTreeParam('collapsing', this.state.collapsing);
+    this._refreshTree();
   }
 
   @saga(SagaEffect.Every)
@@ -100,9 +100,9 @@ class TreeService<T = any, I extends TreeItem<T> = TreeItem<T>, S extends TreeSt
     this.setMeta('item', item, 'expanding', false);
     if (this.state.expanding) {
       this.state.expanding = this.state.expanding.filter((uid) => uid !== item.uid);
-      this.setParam('expanding', this.state.expanding);
+      this._setTreeParam('expanding', this.state.expanding);
     }
-    this.refresh();
+    this._refreshTree();
   }
 
   @saga(SagaEffect.Every)
@@ -160,7 +160,7 @@ class TreeService<T = any, I extends TreeItem<T> = TreeItem<T>, S extends TreeSt
     } else if (!this.state.filterExpanded.includes(item.uid)) {
       this.state.filterExpanded.push(item.uid);
     }
-    this.setParam('filterExpanded', `${generateUniqueId()}`); // to force refresh and avoid cache
+    this._setTreeParam('filterExpanded', `${generateUniqueId()}`); // to force refresh and avoid cache
   }
 
   _buildItem(data: T | null | undefined, adaptee: unknown, context?: AnonymousObject): I {
@@ -200,7 +200,6 @@ class TreeService<T = any, I extends TreeItem<T> = TreeItem<T>, S extends TreeSt
     const c = getChildren(data);
     ensureFieldValue(treeAdaptee, 'children', c);
     ensureFieldValue(treeAdaptee, 'icon', getIcon(data));
-    const type = getType(c);
     ensureFieldValue(
       treeAdaptee,
       'type',
@@ -222,7 +221,7 @@ class TreeService<T = any, I extends TreeItem<T> = TreeItem<T>, S extends TreeSt
       treeAdaptee.children === undefined
         ? treeAdaptee.type === 'leaf'
           ? []
-          : undefined
+          : currentItem?.children // the children loaded on demand (remote tree) are kept
         : treeAdaptee.children.map((child) => {
             if (context !== undefined) {
               context.level = level + 1;
@@ -244,7 +243,7 @@ class TreeService<T = any, I extends TreeItem<T> = TreeItem<T>, S extends TreeSt
       context.position = position;
     }
     ensureFieldValue(result, 'level', level);
-    ensureFieldValue(result, 'selectable', get<any>(data, 'selectable', type === 'leaf'));
+    ensureFieldValue(result, 'selectable', get<any>(data, 'selectable', treeAdaptee.type === 'leaf'));
     ensureFieldValue(result, 'expanded', get<any>(data, 'expanded', false));
     // ensureFieldValue(result, 'children', children);
     result.children = children;
@@ -302,9 +301,9 @@ class TreeService<T = any, I extends TreeItem<T> = TreeItem<T>, S extends TreeSt
       } else {
         this.state.expanded = [item.uid];
       }
-      this.setParam('expanded', this.state.expanded);
+      this._setTreeParam('expanded', this.state.expanded);
     }
-    this.refresh();
+    this._refreshTree();
   }
 
   @reducer
@@ -323,7 +322,7 @@ class TreeService<T = any, I extends TreeItem<T> = TreeItem<T>, S extends TreeSt
       } else {
         this.state.expanded = [item.uid];
       }
-      this.setParam('expanded', this.state.expanded);
+      this._setTreeParam('expanded', this.state.expanded);
     }
 
     if (this.state.expanding) {
@@ -331,13 +330,13 @@ class TreeService<T = any, I extends TreeItem<T> = TreeItem<T>, S extends TreeSt
     } else {
       this.state.expanding = [item.uid];
     }
-    this.setParam('expanding', this.state.expanding);
+    this._setTreeParam('expanding', this.state.expanding);
     if (this.state.collapsing) {
       this.state.collapsing = this.state.collapsing.filter((uid) => uid !== item.uid);
-      this.setParam('collapsing', this.state.collapsing);
+      this._setTreeParam('collapsing', this.state.collapsing);
     }
 
-    this.refresh();
+    this._refreshTree();
   }
 
   @saga(SagaEffect.Every)
@@ -348,6 +347,9 @@ class TreeService<T = any, I extends TreeItem<T> = TreeItem<T>, S extends TreeSt
     const query = this.getQuery();
     try {
       query.params = Object.assign({}, query.params, { parent: item.id });
+      // internal params of the collection
+      delete query.params.noCache;
+      delete query.params.noLoading;
       const oQuery = this.serializeQuery(query);
       const sQuery = Object.keys(oQuery)
         .map((k) => `${k}=${oQuery[k]}`)
@@ -442,6 +444,24 @@ class TreeService<T = any, I extends TreeItem<T> = TreeItem<T>, S extends TreeSt
     });
     this.setMeta('item', item, 'children', childrenItems);
     this.setMeta('item', item, 'loadingStatus', LoadingStatus.Loaded);
+  }
+
+  // The expanded, expanding, collapsing and filterExpanded params make a local tree recompute its visible items.
+  // A remote tree keeps them out of its query: they are not sent to the server and don't trigger a new request (the
+  // children are read from the index)
+  @reducer
+  _refreshTree(): void {
+    if (this.state.local) {
+      this.refresh();
+    }
+  }
+
+  @reducer
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  _setTreeParam(key: string, value: any): void {
+    if (this.state.local) {
+      this.setParam(key, value);
+    }
   }
 
   @reducer
