@@ -79,8 +79,9 @@ export default function Example() {
 | `sort` | `asc` or `desc`, for a collection of strings or numbers. | `desc` |
 | any other | The parameters of `setParam` / `initialParams`. An array is sent as its values separated by `,`. | `archived=true` |
 
-The values are URL-encoded once. On the server, `deserializeFilterOrCriteria` (exported by Oneki.js, and usable in Node.js)
-parses the `filter` parameter back into a filter object.
+The values are URL-encoded once. On the server, `parseQuery` (exported by Oneki.js, and usable in Node.js) parses the
+query parameters back into a query object (`parseQuery(new URL(req.url, 'http://x').searchParams)`), and
+`deserializeFilterOrCriteria` parses only a `filter` parameter.
 
 ## The response expected
 

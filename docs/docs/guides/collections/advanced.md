@@ -47,9 +47,9 @@ export default function Example() {
 }
 ```
 
-The same functions run in Node.js: an API written in JavaScript can parse the query string with `parseQuery` (it
-expects the filter as JSON encoded in base64, the format of `urlSerializer`) or `deserializeFilterOrCriteria` (the
-`filter` parameter sent by the collections), and execute it with `defaultQueryEngine`.
+The same functions run in Node.js: an API written in JavaScript can parse the query string sent by the collections
+with `parseQuery` (or only its `filter` parameter with `deserializeFilterOrCriteria`), and execute it with
+`defaultQueryEngine`.
 
 ## Brokers
 

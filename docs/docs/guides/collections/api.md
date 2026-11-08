@@ -167,7 +167,7 @@ A sort on several fields with the same direction can also be written `{ id, dir,
 | `applyFilter(item, filter)`, `applyCriteria(item, criteria)`, `applyOperator(operator, left, right)` | Evaluate a filter. |
 | `defaultSerializer(query)` | The query parameters sent to a server. |
 | `urlSerializer(query)` | The query parameters written in the URL of the page (`mutateUrl`). |
-| `parseQuery(params)` | Parses query parameters in the `urlSerializer` format. |
+| `parseQuery(params)` | Parses query parameters (`URLSearchParams` or an object of decoded values) into a `Query`. The filter can be in the `defaultSerializer` format (sent to a server) or in the `urlSerializer` format (base64, in the URL of the page). |
 | `deserializeFilterOrCriteria(text)` | Parses a filter in the `defaultSerializer` format (`and(role eq "admin";age gte 30)`). |
 | `formatFilter(filter)` | Normalizes a criteria, an array or a string into a `QueryFilter`. |
 | `defaultComparator(a, b)` | The default comparator (case-insensitive for strings). |

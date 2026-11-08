@@ -572,15 +572,16 @@ const handleQueryEntry = (key: string, value: string, result: Query): void => {
   }
 };
 
+/**
+ * Parses a filter of a query string: the text format sent to the server by the collections (`defaultSerializer`:
+ * `role eq "admin"`, `and(role eq "admin";age gt 30)`) or the base64 JSON written in the URL of the page
+ * (`urlSerializer`). A base64 string never contains a space or a parenthesis, so it never matches the text format.
+ */
 export const parseQueryFilter = (filter: string): QueryFilter => {
-  // const result = getQueryFilter(filter);
-  // if (result === undefined) {
-  //   return {
-  //     operator: 'and',
-  //     criterias: getQueryFilterOrCriterias(filter),
-  //   };
-  // }
-  // return result;
+  const textFilter = deserializeFilterOrCriteria(filter);
+  if (textFilter !== undefined) {
+    return formatFilter(textFilter) as QueryFilter;
+  }
   return JSON.parse(atob(filter));
 };
 
