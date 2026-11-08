@@ -441,6 +441,7 @@ export {
   UseWizardController,
   WizardModalProps,
   WizardProps,
+  WizardOptions,
   WizardState
 } from './components/wizard/typings';
 export { default as WizardModal } from './components/wizard/WizardModal';
