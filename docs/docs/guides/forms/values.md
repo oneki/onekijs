@@ -104,11 +104,10 @@ The controller also has a **context**: an object stored next to the values but n
 the screen, ...). Give it with the `initialContext` option, read it with `form.getContext(key?)` and change it with
 `form.setContext(key, value)`. The [rules](./rules.md) can use it in their conditions.
 
-:::caution reset()
-`form.reset()` puts the initial values back in the state, but in the current version the fields that are displayed are
-not updated and are no longer validated. To start again with an empty form, remount the component that creates the
-controller (change its `key`).
-:::
+`form.reset()` starts the form again: the fields get their initial value back (or their `defaultValue`), the values
+that are not in the initial values are removed (the rows added to a table, ...), and the fields are no longer touched,
+so their errors are hidden until the user touches them again. The fields stay mounted and keep being validated. When
+the initial values come from a URL or a function, they are loaded again.
 
 ## Submit
 

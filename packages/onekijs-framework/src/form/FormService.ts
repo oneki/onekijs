@@ -1073,53 +1073,61 @@ export default class FormService<T extends object = any> extends DefaultService<
 
   @reducer
   reset(): void {
-    let props = Object.getOwnPropertyNames(this.fields);
-    for (let i = 0; i < props.length; i++) {
-      delete this.fields[props[i] as NestedKeyOf<T>];
-    }
-
-    props = Object.getOwnPropertyNames(this.decorators);
-    for (let i = 0; i < props.length; i++) {
-      delete this.decorators[props[i]];
-    }
-
-    this.prevValues = {};
-    this.prevValidations = {};
-    this.prevSubmitting = false;
-    this.prevMetadata = {};
-    this.triggered = {};
-
-    this.defaultValues = {};
-    this.defaultMetadata = {};
-
-    this.listeners = {
-      valueChange: {},
-      validationChange: {},
-      submittingChange: {},
-      metadataChange: {},
-    };
-    this.pendingDispatch = {
-      valueChange: new Set<string>(),
-      validationChange: new Set<string>(),
-      submittingChange: new Set<string>(),
-      metadataChange: new Set<string>(),
-    };
-    this.fieldIndex = {};
-    this.watchIndex = {};
-    this.listenerIndex = {};
+    // the listeners are kept: they belong to components that are still mounted (the fields, useFormWatcher, useRule...)
+    this.state.validations = {};
     if (
       this.state.initialValues === undefined ||
       (this.state.initialValues && typeof this.state.initialValues === 'object')
     ) {
-      this.state.values = this.state.initialValues as T;
+      // the fields stay mounted: they keep their registration and get their initial (or default) value back
+      Object.keys(this.fields).forEach((fieldName) => {
+        const field = this.fields[fieldName as NestedKeyOf<T>] as Field<T>;
+        field.touched = field.touchOn === TouchOn.Load;
+        field.validations = [];
+      });
+      const values: AnonymousObject = {};
+      // the values that are not in the initial values are removed
+      Object.keys(this.state.values || {}).forEach((key) => (values[key] = undefined));
+      Object.assign(values, clone(this.state.initialValues || {}));
+      // the default values of the fields, except the fields of the rows added after the initialization
+      Object.keys(this.defaultValues).forEach((fieldName) => {
+        const path = fieldName.split('.');
+        const removedRow = path.some(
+          (key, i) => /^\d+$/.test(key) && get(values, path.slice(0, i + 1).join('.')) === undefined,
+        );
+        if (!removedRow) {
+          values[fieldName] = clone(this.defaultValues[fieldName as NestedKeyOf<T>]);
+        }
+      });
+      this.setValues(values as AnonymousPathObject<T>);
     } else {
+      // the fields are unmounted while the initial values are loaded and are initialized again
+      let props = Object.getOwnPropertyNames(this.fields);
+      for (let i = 0; i < props.length; i++) {
+        delete this.fields[props[i] as NestedKeyOf<T>];
+      }
+
+      props = Object.getOwnPropertyNames(this.decorators);
+      for (let i = 0; i < props.length; i++) {
+        delete this.decorators[props[i]];
+      }
+
+      this.prevValues = {};
+      this.prevValidations = {};
+      this.prevSubmitting = false;
+      this.prevMetadata = {};
+      this.triggered = {};
+
+      this.defaultValues = {};
+      this.defaultMetadata = {};
+      this.fieldIndex = {};
+      this.placeholderFields = {};
+      this.initializing = true;
+
       this.state.values = undefined;
       this.state.fetching = true;
       this.callSaga('loadInitialValues', this.state.initialValues);
     }
-    this.state.validations = {};
-    this.placeholderFields = {};
-    this.initializing = true;
   }
 
   serializeValidationCode(code: ValidationCode): ValidationStatus {
@@ -1294,6 +1302,8 @@ export default class FormService<T extends object = any> extends DefaultService<
 
       if (Array.isArray(currentValue) && Array.isArray(nextValue) && currentValue.length > nextValue.length) {
         for (let i = currentValue.length - 1; i >= nextValue.length; i--) {
+          // remove() reads the rows in the values: row i must be the last one
+          set(this.state.values, key as NestedKeyOf<T>, currentValue.slice(0, i + 1) as PathType<T, NestedKeyOf<T>>);
           this.remove(key as NestedKeyOf<T>, i, false);
         }
       }

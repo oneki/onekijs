@@ -62,7 +62,7 @@ The object returned by `useFormController` (and by `useForm()` inside the form).
 | `add(name, value?)`, `insert(name, index, value?)`, `remove(name, index)` | Change a list of values. |
 | `state.values`, `state.initialValues` | The values, the initial values. |
 | `getContext(key?)`, `setContext(key, value)` | The context of the form. |
-| `reset()` | Restores the initial values (see the caution in [Values and submit](./values.md#change-the-values)). |
+| `reset()` | Restores the initial values (or loads them again) and the untouched state of the fields (see [Values and submit](./values.md#change-the-values)). |
 
 ### Submit
 
