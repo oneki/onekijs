@@ -28,9 +28,21 @@ The parameter of `@saga` says what happens when the saga is called while a previ
 | `SagaEffect.Latest` | A new call cancels the running one. Only the last call completes. | Search, load the details of the selected row. |
 | `SagaEffect.Every` | Every call runs, in parallel. | Independent operations: send a notification, delete an item. |
 | `SagaEffect.Leading` | A call made while one is running is ignored. | Submit a form (avoid double submissions). |
-| `SagaEffect.Serial` (or `@saga()`) | One call at a time: a call made while one is running is ignored (as `Leading`). | |
+| `SagaEffect.Serial` (or `@saga()`) | One call at a time: a call made while one is running waits in a queue, and the calls run one after the other, in order. None is dropped. | Operations that must not overlap and not be lost: save successive edits, append to a log. |
 | `SagaEffect.Debounce` | The saga runs once the calls stop for `delay` ms, with the arguments of the last call. | Search as you type. |
 | `SagaEffect.Throttle` | The saga runs at most once every `delay` ms. | Save a draft, track the scroll. |
+
+For example, a saga that takes 100 ms, called 5 times in a row: with `Serial` the 5 calls run one after the other
+(the last one ends after 500 ms), with `Every` they run together (all end after 100 ms), with `Leading` only the first
+one runs, with `Latest` only the last one completes.
+
+```ts
+@saga(SagaEffect.Serial)
+*save(draft: Draft) {
+  // a call made while a save is running starts when it ends: the saves never overlap and arrive in order
+  yield asyncPut('/api/draft', draft);
+}
+```
 
 `Debounce` and `Throttle` take a delay in milliseconds as second parameter (200 ms without it):
 
@@ -78,8 +90,9 @@ export default function OrderForm() {
 }
 ```
 
-A call cancelled by `Latest`, or ignored by `Leading`, `Serial`, `Debounce` or `Throttle`, returns a promise that never
-settles: don't wait for it.
+Each call gets its own promise: with `Serial`, the promise of a queued call settles when that call has run (after
+the calls made before it). A call cancelled by `Latest`, or ignored by `Leading`, `Debounce` or `Throttle`, returns a
+promise that never settles: don't wait for it.
 
 :::tip
 An error thrown by a saga that nobody catches ends up as an unhandled promise rejection: `<App>` sends it as an

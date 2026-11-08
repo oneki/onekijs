@@ -1,5 +1,6 @@
 import { produce } from 'immer';
-import { apply, debounce, take, throttle } from 'redux-saga/effects';
+import { buffers, Channel } from 'redux-saga';
+import { actionChannel, apply, call, debounce, take, throttle } from 'redux-saga/effects';
 import { AnyFunction } from '../types/core';
 import {
   Service,
@@ -201,10 +202,16 @@ export default class DefaultService<S extends State = AnyState> implements Servi
         yield effect(actionType, wrapper);
       };
     } else {
+      // serial: the calls are queued in a channel and run one after the other, in order (none is dropped)
       this[sagas][actionType] = function* () {
-        while (true) {
-          const action: unknown = yield take(actionType);
-          yield wrapper(action);
+        const queue: Channel<any> = yield actionChannel(actionType, buffers.expanding());
+        try {
+          while (true) {
+            const action: unknown = yield take(queue);
+            yield call(wrapper, action);
+          }
+        } finally {
+          queue.close();
         }
       };
     }

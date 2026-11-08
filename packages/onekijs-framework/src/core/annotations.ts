@@ -52,6 +52,9 @@ export const service = function (target: any): any {
   }
 };
 
+/**
+ * Function form of `@saga(SagaEffect.Serial)`: the calls are queued and run one after the other, in order.
+ */
 export const serial: (saga: AnyFunction) => AnyFunction = function (func) {
   (func as any).saga = {};
   return func;
