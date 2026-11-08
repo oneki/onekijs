@@ -2,12 +2,28 @@ import { cancel, delay, fork } from '@redux-saga/core/effects';
 import { Task } from '@redux-saga/types';
 import { DefaultService, reducer, saga, SagaEffect, service, useService } from 'onekijs-framework';
 import { clearSelection, markBodyAsSelectable, markBodyAsUnselectable } from '../../utils/dom';
-import { ResizerHandle, ResizerHandler, ResizerState } from './typings';
+import { ResizerHandle, ResizerHandler, ResizerLimits, ResizerState } from './typings';
+
+// a limit in pixels ('240px' or 240), undefined otherwise (0: no limit)
+const toPixels = (limit?: string | number): number | undefined => {
+  if (limit === undefined || `${limit}` === '0') return undefined;
+  const match = `${limit}`.match(/^([0-9.]+)(px)?$/);
+  return match ? parseFloat(match[1]) : undefined;
+};
+
+const clamp = (value: number, min?: string | number, max?: string | number): number => {
+  const minPx = toPixels(min);
+  const maxPx = toPixels(max);
+  if (minPx !== undefined && value < minPx) return minPx;
+  if (maxPx !== undefined && value > maxPx) return maxPx;
+  return value;
+};
 
 @service
 export class ResizerService extends DefaultService<ResizerState> {
   protected hoverTask: Task | null = null;
   protected currentHandle?: ResizerHandle;
+  protected limits: ResizerLimits = {};
 
   @reducer
   setSize(width: number, height: number, lastX: number, lastY: number): void {
@@ -54,15 +70,26 @@ export class ResizerService extends DefaultService<ResizerState> {
       const diffY = e.screenY - this.state.lastY;
       const isEast = ['e', 'ne', 'se'].includes(this.currentHandle);
       const isNorth = ['n', 'ne', 'nw'].includes(this.currentHandle);
-      const nextWidth = this.state.width + (isEast ? diffX : -diffX);
-      const nextHeight = this.state.height + (isNorth ? -diffY : diffY);
+      const nextWidth = clamp(this.state.width + (isEast ? diffX : -diffX), this.limits.minWidth, this.limits.maxWidth);
+      const nextHeight = clamp(
+        this.state.height + (isNorth ? -diffY : diffY),
+        this.limits.minHeight,
+        this.limits.maxHeight,
+      );
       yield this.setSize(nextWidth, nextHeight, e.screenX, e.screenY);
     }
   }
 
   @reducer
-  startResize(handle: ResizerHandle, target: React.RefObject<HTMLDivElement | null>, x: number, y: number): void {
+  startResize(
+    handle: ResizerHandle,
+    target: React.RefObject<HTMLDivElement | null>,
+    x: number,
+    y: number,
+    limits: ResizerLimits = {},
+  ): void {
     this.currentHandle = handle;
+    this.limits = limits;
     this.state.active = true;
     this.state.lastX = x;
     this.state.lastY = y;

@@ -21,6 +21,7 @@ import {
   getDashboardPanelContainerSize,
   getDashboardPanelSize,
   getFloatingKey,
+  sizeLimits,
 } from '../utils/dashboardLength';
 
 const Component: React.FC<DashboardVerticalPanelComponentProps> = (props) => {
@@ -99,9 +100,16 @@ const style: ComponentStyle<DashboardVerticalPanelComponentProps> = (props) => {
     containerTransition = panel.resizing ? 'width 0.1s' : 'width 0.3s';
     sizes.forEach((size) => {
       const containerWidth = getDashboardPanelContainerSize('width', size, props.panel);
-      containerWidths[size] =
-        containerWidth === null ? '' : `width: ${getDashboardPanelContainerSize('width', size, props.panel)};`;
-      widths[size] = `width: ${getDashboardPanelSize('width', size, props.panel)};`;
+      const expanded = !panel[getCollapseKey(size)];
+      // the limits of the width do not apply to a collapsed panel
+      const limits = expanded ? sizeLimits('width', panel.minWidth, panel.maxWidth) : sizeLimits('width', 0, 0);
+      // auto: the width of the panel when the container does not manage it (floating panel, collapseWidth)
+      containerWidths[size] = `width: ${containerWidth === null ? 'auto' : containerWidth}; ${
+        containerWidth === null ? sizeLimits('width', 0, 0) : limits
+      }`;
+      const panelWidth = getDashboardPanelSize('width', size, props.panel);
+      // auto: the width of the content, even when the container of the collapsed panel is 0px wide
+      widths[size] = `width: ${panelWidth === 'auto' ? 'max-content' : panelWidth}; ${limits}`;
       if (panel[getFloatingKey(size)]) {
         positions[size] = 'position: absolute; top: 0; left: 0; z-index: 1001;';
       } else {
@@ -112,12 +120,12 @@ const style: ComponentStyle<DashboardVerticalPanelComponentProps> = (props) => {
         if (!panel.resizing) {
           transition = 'transform 0.3s';
         }
-        const fullWidth = getDashboardPanelSize('width', size, props.panel, true);
+        // -100%: the width of the panel, even if it is auto
         if (panel[getCollapseKey(size)]) {
-          translates[size] = `transform: translate(${panel.area === 'left' ? `-${fullWidth}` : '0'}, 0);`;
+          translates[size] = `transform: translate(${panel.area === 'left' ? '-100%' : '0'}, 0);`;
         } else {
           translates[size] = `transform: translate(${
-            panel.area === 'left' ? '0' : `${isFloating ? `-${fullWidth}` : '0'}`
+            panel.area === 'left' ? '0' : `${isFloating ? '-100%' : '0'}`
           }, 0);`;
         }
       }
@@ -181,7 +189,13 @@ const dashboardVerticalPanel = (area: DashboardVerticalArea): FCC<DashboardVerti
     return (
       <StyledComponent {...state} {...props} area={area} panel={panel}>
         {props.resizable && !service.isCollapse(area) && (
-          <Resizer onResize={onResize} handles={[area === 'left' ? 'e' : 'w']} gap={panel?.resizerGap}>
+          <Resizer
+            onResize={onResize}
+            handles={[area === 'left' ? 'e' : 'w']}
+            gap={panel?.resizerGap}
+            minWidth={panel?.minWidth}
+            maxWidth={panel?.maxWidth}
+          >
             {panel?.content ? <>{panel.content}</> : props.children}
           </Resizer>
         )}

@@ -9,6 +9,7 @@ import DashboardOverlay from './DashboardOverlay';
 const DashboardComponent: FCC<DashboardProps & { service: DashboardService }> = ({
   ContainerComponent = DashboardContainer,
   OverlayComponent = DashboardOverlay,
+  className,
   children,
   service,
 }) => {
@@ -16,6 +17,7 @@ const DashboardComponent: FCC<DashboardProps & { service: DashboardService }> = 
     <DashboardServiceContext.Provider value={service}>
       <DashboardStateContext.Provider value={service.state}>
         <ContainerComponent
+          className={className}
           areas={service.state.areas}
           header={service.state.header}
           footer={service.state.footer}

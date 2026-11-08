@@ -17,10 +17,18 @@ export interface ResizerProps {
   gap?: number;
 }
 
+export interface ResizerLimits {
+  minWidth?: string | 0;
+  maxWidth?: string | 0;
+  minHeight?: string | 0;
+  maxHeight?: string | 0;
+}
+
 export interface ResizeSplitterProps {
   onResize: ResizerHandler;
   target: React.RefObject<HTMLDivElement | null>;
   gap: number;
+  limits?: ResizerLimits;
 }
 
 export interface ResizeVerticalSplitterProps extends ResizeSplitterProps {

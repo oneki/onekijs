@@ -7,16 +7,25 @@ const getClassNames = (handle: ResizerHandle, active?: boolean, hover?: boolean)
   return `o-resizer-horizontal-splitter o-resizer-${handle}-splitter${active || hover ? ' o-resizer-active' : ''}`;
 };
 
-const ResizerHorizontalSplitter: FCC<ResizeHorizontalSplitterProps> = ({ children, target, handle, onResize }) => {
+const ResizerHorizontalSplitter: FCC<ResizeHorizontalSplitterProps> = ({
+  children,
+  target,
+  handle,
+  onResize,
+  gap,
+  limits,
+}) => {
   const [resizerState, resizerService] = useResizerService(onResize);
   const style: React.CSSProperties = {
     position: 'absolute',
+    left: 0,
   };
 
+  // gap: the distance (in px) between the splitter and the edge
   if (handle === 's') {
-    style.bottom = 0;
+    style.bottom = gap;
   } else {
-    style.top = 40;
+    style.top = gap;
   }
 
   useEventListener('mousemove', (e) => resizerService.onResize(e));
@@ -27,7 +36,7 @@ const ResizerHorizontalSplitter: FCC<ResizeHorizontalSplitterProps> = ({ childre
       style={style}
       onMouseEnter={() => resizerService.onEnter()}
       onMouseLeave={() => resizerService.onLeave()}
-      onMouseDown={(e) => resizerService.startResize(handle, target, e.screenX, e.screenY)}
+      onMouseDown={(e) => resizerService.startResize(handle, target, e.screenX, e.screenY, limits)}
       onMouseUp={() => resizerService.stopResize()}
     >
       {children}

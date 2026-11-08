@@ -19,7 +19,6 @@ export const getDashboardPanelSize = (
   if (!panel) return 0;
 
   let isCollapsed = isTrue(panel[getCollapseKey(size)]);
-  let isCollapsing = isTrue(panel.collapsing);
 
   const collapseSize =
     type === 'width'
@@ -27,7 +26,8 @@ export const getDashboardPanelSize = (
       : (panel as DashboardHorizontalPanel)?.collapseHeight;
 
   if (isTrue(panel[getFloatingKey(size)]) || parseInt(`${collapseSize}`) === 0) {
-    if (isCollapsed && !isCollapsing && !full) return 0;
+    // the panel keeps its size: it slides out of the dashboard (translate) and its container is collapsed. With a
+    // size of 0, its content would overflow on the body
     isCollapsed = false;
   }
 
@@ -63,4 +63,14 @@ export const getDashboardPanelContainerSize = (
   }
 
   return type === 'width' ? (panel as DashboardVerticalPanel).width : (panel as DashboardHorizontalPanel).height;
+};
+
+// the CSS of the min and max sizes of a panel (0 or 'none': no limit)
+export const sizeLimits = (
+  type: 'width' | 'height',
+  min: string | number | undefined,
+  max: string | number | undefined,
+): string => {
+  const isLimit = (value: string | number | undefined) => value !== undefined && value !== 'none' && `${value}` !== '0';
+  return `min-${type}: ${isLimit(min) ? min : 0}; max-${type}: ${isLimit(max) ? max : 'none'};`;
 };

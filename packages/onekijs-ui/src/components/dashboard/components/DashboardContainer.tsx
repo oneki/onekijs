@@ -1,5 +1,5 @@
-import { AnonymousObject, DefaultBasicError, FCC } from 'onekijs-framework';
-import React, { Children, useEffect, useRef } from 'react';
+import { AnonymousObject, FCC } from 'onekijs-framework';
+import React, { Children, ReactNode, useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import { addClassname } from '../../../utils/style';
 import { DashboardArea, DashboardContainerProps } from '../typings';
@@ -43,59 +43,34 @@ export const getDashboardTemplate = (dashboardContainerProps: DashboardContainer
   `;
 };
 
+type DashboardElement = React.ReactPortal | React.ReactElement<unknown, string | React.JSXElementConstructor<any>>;
+
 class Matrix {
   private areas: DashboardArea[][] = [
     ['none', 'none', 'none'],
     ['none', 'none', 'none'],
     ['none', 'none', 'none'],
   ];
-  private elements: AnonymousObject<
-    React.ReactPortal | React.ReactElement<unknown, string | React.JSXElementConstructor<any>>
-  > = {};
+  private elements: AnonymousObject<DashboardElement> = {};
 
-  fill(
-    area: DashboardArea,
-    element: React.ReactPortal | React.ReactElement<unknown, string | React.JSXElementConstructor<any>>,
-  ) {
+  // A panel takes the cells of its side that are not taken by a panel declared before it. The body takes the cells
+  // that no panel takes
+  fill(area: DashboardArea, element: DashboardElement) {
     this.elements[area] = element;
-    switch (area) {
-      case 'header':
-        for (let i = 0; i < 3; i++) {
-          if (['none', 'body'].includes(this.areas[0][i])) {
-            this.areas[0][i] = 'header';
-          }
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        const cell = this.areas[i][j];
+        if (
+          (cell === 'none' && area === 'body') ||
+          (['none', 'body'].includes(cell) &&
+            ((area === 'header' && i === 0) ||
+              (area === 'footer' && i === 2) ||
+              (area === 'left' && j === 0) ||
+              (area === 'right' && j === 2)))
+        ) {
+          this.areas[i][j] = area;
         }
-        break;
-      case 'footer':
-        for (let i = 0; i < 3; i++) {
-          if (['none', 'body'].includes(this.areas[2][i])) {
-            this.areas[2][i] = 'footer';
-          }
-        }
-        break;
-      case 'left':
-        for (let i = 0; i < 3; i++) {
-          if (['none', 'body'].includes(this.areas[i][0])) {
-            this.areas[i][0] = 'left';
-          }
-        }
-        break;
-      case 'right':
-        for (let i = 0; i < 3; i++) {
-          if (['none', 'body'].includes(this.areas[i][2])) {
-            this.areas[i][2] = 'right';
-          }
-        }
-        break;
-      case 'body':
-        for (let i = 0; i < 3; i++) {
-          for (let j = 0; j < 3; j++) {
-            if (this.areas[i][j] === 'none') {
-              this.areas[i][j] = 'body';
-            }
-          }
-        }
-        break;
+      }
     }
   }
 
@@ -103,53 +78,61 @@ class Matrix {
     return this.areas;
   }
 
-  getArea(line: number, col: number) {
-    const type = this.areas[line][col];
-    return {
-      type,
-      width: this._count(type, 'line', line, col),
-      height: this._count(type, 'col', line, col),
-      component: this._getComponent(type),
-      element: this.elements[type],
-    };
-  }
-
-  _count(area: DashboardArea, axis: 'line' | 'col', startLine: number, startCol: number) {
-    let count = 0;
-    if (axis === 'line') {
-      for (let i = startCol; i < 3; i++) {
-        if (this.areas[startLine][i] === area) {
-          ++count;
-        }
-      }
-    } else {
-      for (let i = startLine; i < 3; i++) {
-        if (this.areas[i][startCol] === area) {
-          ++count;
-        }
-      }
-    }
-
-    return count;
-  }
-
-  _getComponent(area: DashboardArea) {
-    switch (area) {
-      case 'header':
-        return HeaderArea;
-      case 'footer':
-        return FooterArea;
-      case 'body':
-        return BodyArea;
-      case 'left':
-        return LeftArea;
-      case 'right':
-        return RightArea;
-    }
-
-    throw new DefaultBasicError(`Cannot find a valid component for area ${area}`);
+  getElement(area: DashboardArea): DashboardElement | undefined {
+    return this.elements[area];
   }
 }
+
+// the areas of the cells of a region of the matrix
+const getAreas = (areas: DashboardArea[][], rows: number[], cols: number[]): Set<DashboardArea> => {
+  const result = new Set<DashboardArea>();
+  rows.forEach((i) => cols.forEach((j) => result.add(areas[i][j])));
+  return result;
+};
+
+const range = (from: number, to: number): number[] => {
+  const result: number[] = [];
+  for (let i = from; i <= to; i++) result.push(i);
+  return result;
+};
+
+/**
+ * Renders a region of the matrix: a panel that covers a whole side of the region (and nothing else in it) is
+ * separated from the rest of the region, in a vertical layer (header, footer) or an horizontal layer (left, right),
+ * and the rest of the region is rendered the same way
+ */
+const renderRegion = (matrix: Matrix, r0: number, r1: number, c0: number, c1: number): ReactNode => {
+  const areas = matrix.getAreas();
+  const regionAreas = getAreas(areas, range(r0, r1), range(c0, c1));
+  if (regionAreas.size === 1) {
+    return matrix.getElement(areas[r0][c0]) ?? null;
+  }
+  const key = `${r0}${r1}${c0}${c1}`;
+  // [strip rows, strip cols, rest rows, rest cols, the strip is first, the layer is vertical]
+  const cuts: [number[], number[], [number, number, number, number], boolean, boolean][] = [
+    [[r0], range(c0, c1), [r0 + 1, r1, c0, c1], true, true],
+    [[r1], range(c0, c1), [r0, r1 - 1, c0, c1], false, true],
+    [range(r0, r1), [c0], [r0, r1, c0 + 1, c1], true, false],
+    [range(r0, r1), [c1], [r0, r1, c0, c1 - 1], false, false],
+  ];
+  for (const [stripRows, stripCols, rest, first, vertical] of cuts) {
+    const stripAreas = getAreas(areas, stripRows, stripCols);
+    const [area] = Array.from(stripAreas);
+    if (stripAreas.size !== 1 || area === 'body' || area === 'none') continue;
+    if (getAreas(areas, range(rest[0], rest[1]), range(rest[2], rest[3])).has(area)) continue;
+    const strip = <React.Fragment key={area}>{matrix.getElement(area)}</React.Fragment>;
+    const restNode = <React.Fragment key="rest">{renderRegion(matrix, ...rest)}</React.Fragment>;
+    return (
+      <div
+        className={vertical ? 'o-dashboard-vertical-layer' : 'o-dashboard-horizontal-layer'}
+        key={`${key}${vertical ? 'v' : 'h'}`}
+      >
+        {first ? [strip, restNode] : [restNode, strip]}
+      </div>
+    );
+  }
+  return null;
+};
 
 const DashboardContainerComponent: FCC<DashboardContainerProps> = (props) => {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -162,6 +145,8 @@ const DashboardContainerComponent: FCC<DashboardContainerProps> = (props) => {
   }, []);
 
   const matrix = new Matrix();
+  // the children that are not a panel (the overlay) are rendered after the panels
+  const others: ReactNode[] = [];
   Children.toArray(props.children).forEach((child) => {
     if (React.isValidElement(child)) {
       switch (child.type) {
@@ -180,437 +165,18 @@ const DashboardContainerComponent: FCC<DashboardContainerProps> = (props) => {
         case DashboardBody:
           matrix.fill('body', child);
           break;
+        default:
+          others.push(child);
       }
     }
   });
 
-  const startArea = matrix.getArea(0, 0);
-
   return (
     <div className={addClassname('o-dashboard', props.className)} ref={ref}>
-      <startArea.component matrix={matrix} line={0} col={0} />
+      {renderRegion(matrix, 0, 2, 0, 2)}
+      {others}
     </div>
   );
-  return null;
-};
-
-type DashboardPanelProps = {
-  matrix: Matrix;
-  line: number;
-  col: number;
-};
-
-const HeaderArea: React.FC<DashboardPanelProps> = ({ matrix, line, col }) => {
-  const area = matrix.getArea(line, col);
-
-  if (area.width === 1) {
-    const area11 = matrix.getArea(1, 1);
-    const area02 = matrix.getArea(0, 2);
-    const area20 = matrix.getArea(2, 0);
-    const area22 = matrix.getArea(2, 2);
-    const area21 = matrix.getArea(2, 1);
-
-    if (area22.type != 'right' && area20.type != 'footer') {
-      return (
-        <div className="o-dashboard-vertical-layer" key="hvl">
-          <div className="o-dashboard-horizontal-layer" key="hhl">
-            <div className="o-dashboard-vertical-layer" key="hvl2">
-              {area.element}
-              <area11.component matrix={matrix} line={1} col={1} key="area11" />
-            </div>
-            <area02.component matrix={matrix} line={0} col={2} key="area02" />
-          </div>
-          <area21.component matrix={matrix} line={2} col={1} key="area21" />
-        </div>
-      );
-    } else if (area22.type != 'right') {
-      return (
-        <div className="o-dashboard-horizontal-layer" key="hhl">
-          <div className="o-dashboard-vertical-layer" key="hvl">
-            {area.element}
-            <area11.component matrix={matrix} line={1} col={1} key="area11" />
-          </div>
-          <area02.component matrix={matrix} line={0} col={2} key="area02" />
-        </div>
-      );
-    } else {
-      return (
-        <div className="o-dashboard-vertical-layer" key="hvl">
-          {area.element}
-          <area11.component matrix={matrix} line={1} col={1} key="area11" />
-        </div>
-      );
-    }
-  } else if (area.width === 2) {
-    if (line === 0 && col === 0) {
-      const area22 = matrix.getArea(2, 2);
-      const area10 = matrix.getArea(1, 0);
-      const area02 = matrix.getArea(0, 2);
-      if (area22.type === 'right') {
-        return (
-          <div className="o-dashboard-horizontal-layer" key="hhl">
-            <div className="o-dashboard-vertical-layer" key="hvl">
-              {area.element}
-              <area10.component matrix={matrix} line={1} col={0} key="area10" />
-            </div>
-            <area02.component matrix={matrix} line={0} col={2} key="area02" />
-          </div>
-        );
-      } else if (area22.type === 'footer') {
-        const area20 = matrix.getArea(2, 0);
-        return (
-          <div className="o-dashboard-vertical-layer" key="hvl">
-            <div className="o-dashboard-horizontal-layer" key="hhl">
-              <div className="o-dashboard-vertical-layer" key="hvl2">
-                {area.element}
-                <area10.component matrix={matrix} line={1} col={0} key="area10" />
-              </div>
-              <area02.component matrix={matrix} line={0} col={2} key="area02" />
-            </div>
-            <area20.component matrix={matrix} line={2} col={0} key="area20" />
-          </div>
-        );
-      }
-    } else if (line === 0 && col === 1) {
-      const area11 = matrix.getArea(1, 1);
-      return (
-        <div className="o-dashboard-vertical-layer" key="hvl">
-          {area.element}
-          <area11.component matrix={matrix} line={1} col={1} key="area11" />
-        </div>
-      );
-    }
-  } else if (area.width === 3) {
-    const area10 = matrix.getArea(1, 0);
-    const area20 = matrix.getArea(2, 0);
-    const area22 = matrix.getArea(2, 2);
-    return (
-      <div className="o-dashboard-vertical-layer" key="hvl">
-        {area.element}
-        <area10.component matrix={matrix} line={1} col={0} key="area10" />
-        {area20.type === 'footer' && area22.type === 'footer' && (
-          <area20.component matrix={matrix} line={2} col={0} key="area20" />
-        )}
-      </div>
-    );
-  }
-  return null;
-};
-
-const LeftArea: React.FC<DashboardPanelProps> = ({ matrix, line, col }) => {
-  const area = matrix.getArea(line, col);
-
-  if (area.height === 1) {
-    const area11 = matrix.getArea(1, 1);
-    const area12 = matrix.getArea(1, 2);
-    const area22 = matrix.getArea(2, 2);
-    const area20 = matrix.getArea(2, 0);
-    const area02 = matrix.getArea(0, 2);
-
-    if (area22.type != 'footer' && area02.type != 'right') {
-      return (
-        <div className="o-dashboard-horizontal-layer" key="lhl">
-          <div className="o-dashboard-vertical-layer" key="lvl">
-            <div className="o-dashboard-horizontal-layer" key="lhl2">
-              {area.element}
-              <area11.component matrix={matrix} line={1} col={1} key="area11" />
-            </div>
-            <area20.component matrix={matrix} line={2} col={0} key="area20" />
-          </div>
-          <area12.component matrix={matrix} line={1} col={2} key="area12" />
-        </div>
-      );
-    } else if (area22.type != 'footer') {
-      return (
-        <div className="o-dashboard-vertical-layer" key="lvl">
-          <div className="o-dashboard-horizontal-layer" key="lhl">
-            {area.element}
-            <area11.component matrix={matrix} line={1} col={1} key="area11" />
-          </div>
-          <area20.component matrix={matrix} line={2} col={0} key="area20" />
-        </div>
-      );
-    } else {
-      return (
-        <div className="o-dashboard-horizontal-layer" key="lhl">
-          {area.element}
-          <area11.component matrix={matrix} line={1} col={1} key="area11" />
-        </div>
-      );
-    }
-
-
-
-  } else if (area.height === 2) {
-    if (line === 0 && col === 0) {
-      const area22 = matrix.getArea(2, 2);
-      const area01 = matrix.getArea(0, 1);
-      const area20 = matrix.getArea(2, 0);
-      if (area22.type === 'footer') {
-        return (
-          <div className="o-dashboard-vertical-layer" key="lvl">
-            <div className="o-dashboard-horizontal-layer" key="lhl">
-              {area.element}
-              <area01.component matrix={matrix} line={0} col={1} key="area01" />
-            </div>
-            <area20.component matrix={matrix} line={2} col={0} key="area20" />
-          </div>
-        );
-      } else if (area22.type === 'right') {
-        const area02 = matrix.getArea(0, 2);
-        return (
-          <div className="o-dashboard-horizontal-layer" key="lhl">
-            <div className="o-dashboard-vertical-layer" key="lvl">
-              <div className="o-dashboard-horizontal-layer" key="lhl2">
-                {area.element}
-                <area01.component matrix={matrix} line={0} col={1} key="area01" />
-              </div>
-              <area20.component matrix={matrix} line={2} col={0} key="area20" />
-            </div>
-            <area02.component matrix={matrix} line={0} col={2} key="area02" />
-          </div>
-        );
-      }
-    } else if (line === 1 && col === 0) {
-      const area11 = matrix.getArea(1, 1);
-      return (
-        <div className="o-dashboard-horizontal-layer" key="lhl">
-          {area.element}
-          <area11.component matrix={matrix} line={1} col={1} key="area11" />
-        </div>
-      );
-    }
-  } else if (area.height === 3) {
-    const area01 = matrix.getArea(0, 1);
-    const area02 = matrix.getArea(0, 2);
-    const area22 = matrix.getArea(2, 2);
-
-    return (
-      <div className="o-dashboard-horizontal-layer" key="lhl">
-        {area.element}
-        <area01.component matrix={matrix} line={0} col={1} key="area01" />
-        {area02.type === 'right' && area22.type === 'right' && (
-          <area02.component matrix={matrix} line={0} col={2} key="area02" />
-        )}
-      </div>
-    );
-  }
-  return null;
-};
-
-const RightArea: React.FC<DashboardPanelProps> = ({ matrix, line, col }) => {
-  const area = matrix.getArea(line, col);
-  return area.element;
-};
-
-const FooterArea: React.FC<DashboardPanelProps> = ({ matrix, line, col } ) => {
-  const area = matrix.getArea(line, col);
-  return area.element;
-};
-
-const BodyArea: React.FC<DashboardPanelProps> = ({ matrix, line, col }) => {
-  const area = matrix.getArea(line, col);
-
-  if (area.width === 3) {
-    if (area.height === 3) {
-      return area.element;
-    } else if (area.height === 2) {
-      if (line === 1) {
-        return area.element;
-      } else if (line === 0) {
-        const area20 = matrix.getArea(2, 0);
-        return (
-          <div className="o-dashboard-vertical-layer" key="bvl">
-            {area.element}
-            <area20.component matrix={matrix} line={2} col={0} key="area20" />
-          </div>
-        );
-      }
-    } else if (area.height === 1) {
-      return area.element;
-    }
-  } else if (area.width === 2) {
-    if (area.height === 3) {
-      if (col === 1) {
-        return area.element;
-      } else if (col === 0) {
-        const area02 = matrix.getArea(0, 2);
-        return (
-          <div className="o-dashboard-horizontal-layer" key="bhl">
-            {area.element}
-            <area02.component matrix={matrix} line={0} col={2} key="area02" />
-          </div>
-        );
-      }
-    } else if (area.height === 2) {
-      if (line === 0 && col === 0) {
-        const area22 = matrix.getArea(2, 2);
-        const area02 = matrix.getArea(0, 2);
-        const area20 = matrix.getArea(2, 0);
-        if (area22.type === 'right') {
-          return (
-            <div className="o-dashboard-horizontal-layer" key="bhl">
-              <div className="o-dashboard-vertical-layer" key="bvl">
-                {area.element}
-                <area20.component matrix={matrix} line={2} col={0} key="area20" />
-              </div>
-              <area02.component matrix={matrix} line={0} col={2} key="area02" />
-            </div>
-          );
-        } else if (area22.type === 'footer') {
-          return (
-            <div className="o-dashboard-vertical-layer" key="bvl">
-              <div className="o-dashboard-horizontal-layer" key="bhl">
-                {area.element}
-                <area02.component matrix={matrix} line={0} col={2} key="area02" />
-              </div>
-              <area20.component matrix={matrix} line={2} col={0} key="area20" />
-            </div>
-          );
-        }
-      } else if (line === 0 && col === 1) {
-        const area21 = matrix.getArea(2, 1);
-        return (
-          <div className="o-dashboard-vertical-layer" key="bvl">
-            {area.element}
-            <area21.component matrix={matrix} line={2} col={1} key="area21" />
-          </div>
-        );
-      } else if (line === 1 && col === 0) {
-        const area12 = matrix.getArea(1, 2);
-        const area02 = matrix.getArea(0, 2);
-
-        if (area02.type !== 'right') {
-          return (
-            <div className="o-dashboard-horizontal-layer" key="bhl">
-              {area.element}
-              <area12.component matrix={matrix} line={1} col={2} key="area12" />
-            </div>
-          );
-        } else {
-          return area.element;
-        }
-
-      } else if (line === 1 && col === 1) {
-        return area.element;
-      }
-    } else if (area.height === 1) {
-      if (line === 1 && col === 0) {
-        const area12 = matrix.getArea(1, 2);
-        return (
-          <div className="o-dashboard-horizontal-layer" key="bhl">
-            {area.element}
-            <area12.component matrix={matrix} line={1} col={2} key="area12" />
-          </div>
-        );
-      } else if (line === 1 && col === 1) {
-        const area20 = matrix.getArea(2, 0);
-        const area21 = matrix.getArea(2, 1);
-        if (area20.type === 'left') {
-          return (
-            <div className="o-dashboard-vertical-layer" key="bvl">
-              {area.element}
-              <area21.component matrix={matrix} line={2} col={1} key="area21" />
-            </div>
-          );
-        } else {
-          area.element;
-        }
-      }
-    }
-  } else if (area.width === 1) {
-    if (area.height === 3) {
-      return area.element;
-    } else if (area.height === 2) {
-      if (line === 0 && col === 1) {
-        const area02 = matrix.getArea(0, 2);
-        const area22 = matrix.getArea(2, 2);
-        const area21 = matrix.getArea(2, 1);
-        const area20 = matrix.getArea(2, 0);
-        if (area22.type === 'right') {
-          if (area20.type === 'left') {
-            return (
-              <div className="o-dashboard-vertical-layer" key="bvl">
-                {area.element}
-                <area21.component matrix={matrix} line={2} col={1} key="area21" />
-              </div>
-            );
-          } else {
-            return area.element;
-          }
-
-        } else {
-          if (area20.type === 'left') {
-            return (
-              <div className="o-dashboard-vertical-layer" key="bvl">
-                <div className="o-dashboard-horizontal-layer" key="bhl">
-                  {area.element}
-                  <area02.component matrix={matrix} line={0} col={2} key="area02" />
-                </div>
-                <area21.component matrix={matrix} line={2} col={1} key="area21" />
-              </div>
-            );
-          } else {
-            return (
-              <div className="o-dashboard-horizontal-layer" key="bhl">
-                {area.element}
-                <area02.component matrix={matrix} line={0} col={2} key="area02" />
-              </div>
-            );
-          }
-
-        }
-
-      } else if (line === 1 && col === 1) {
-        return area.element;
-      }
-    } else if (area.height === 1) {
-      const area02 = matrix.getArea(0, 2);
-      const area20 = matrix.getArea(2, 0);
-      const area22 = matrix.getArea(2, 2);
-      const area21 = matrix.getArea(2, 1);
-      const area12 = matrix.getArea(1, 2);
-      if (area02.type !== 'right' && area22.type === 'right' && area20.type === 'left') {
-        return (
-          <div className="o-dashboard-horizontal-layer" key="bhl">
-            <div className="o-dashboard-vertical-layer" key="bvl">
-              {area.element}
-              <area21.component matrix={matrix} line={2} col={1} key="area21" />
-            </div>
-            <area12.component matrix={matrix} line={1} col={2} key="area12" />
-          </div>
-        );
-      } else if (area02.type !== 'right' && area22.type === 'footer' && area20.type === 'left') {
-        return (
-          <div className="o-dashboard-vertical-layer" key="bvl">
-            <div className="o-dashboard-horizontal-layer" key="bhl">
-              {area.element}
-              <area21.component matrix={matrix} line={2} col={1} key="area21" />
-            </div>
-            <area12.component matrix={matrix} line={1} col={2} key="area12" />
-          </div>
-        );
-      } else if (area02.type != 'right' && area22.type != 'right') {
-        return (
-          <div className="o-dashboard-horizontal-layer" key="bhl">
-            {area.element}
-            <area12.component matrix={matrix} line={1} col={2} key="area012" />
-          </div>
-        );
-      } else if (area20.type != 'footer' && area22.type != 'footer') {
-        return (
-          <div className="o-dashboard-vertical-layer" key="bhvl">
-            {area.element}
-            <area21.component matrix={matrix} line={2} col={1} key="area012" />
-          </div>
-        );
-      } else {
-        return area.element;
-      }
-    }
-  }
-
-  return null;
 };
 
 const DashboardContainer = styled(DashboardContainerComponent)`
@@ -621,6 +187,7 @@ const DashboardContainer = styled(DashboardContainerComponent)`
   overflow-x: hidden;
   overflow-y: hidden;
   display: flex;
+  position: relative;
 
   .o-dashboard-horizontal-layer {
     display: flex;

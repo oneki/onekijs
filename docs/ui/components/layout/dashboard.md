@@ -108,8 +108,7 @@ panel is collapsed on small and medium screens (see [Responsive behaviour](#resp
 
 :::tip
 Give a `width` to the side panels (and a `height` to the header and the footer) when they can be collapsed. With the
-default size (`auto`), `DashboardToggler` cannot animate the panel, and the content of a collapsed panel overflows on
-the body.
+default size (`auto`, the size of the content), the panel is collapsed without an animation.
 :::
 
 ## Placing the panels
@@ -147,10 +146,8 @@ export default function Example() {
 }
 ```
 
-:::caution
-Declare `DashboardFooter` after `DashboardLeft` and `DashboardRight`. When the footer comes before a side panel, the
-dashboard renders a broken layout (the body or a panel is misplaced or missing).
-:::
+Any order works: a footer declared before the side panels takes the full width at the bottom, and the side panels stop
+above it.
 
 ## Collapsing a panel
 
@@ -271,11 +268,8 @@ export default function Example() {
 }
 ```
 
-:::caution
-The dashboard declares an overlay (`DashboardOverlay`, the `OverlayComponent` prop) meant to darken the body while a
-floating panel is open and to close the panel on a click. In this version, the overlay is not rendered: close a
-floating panel with the toggler or the controller.
-:::
+While a floating panel is open, an overlay darkens the dashboard: a click on it closes the floating panels
+(`controller.collapseFloating()`). Replace it with the `OverlayComponent` prop (it receives `show` and `onClick`).
 
 ## Responsive behaviour
 
@@ -309,7 +303,8 @@ controller.
 ## Resizable panels
 
 With `resizable`, the inner edge of an expanded panel has a handle: drag it to change the width of a side panel (or
-the height of the header and the footer).
+the height of the header and the footer). `minWidth` and `maxWidth` (`minHeight` and `maxHeight` for the header and the
+footer) limit the size of the expanded panel, and `resizerGap` moves the handle away from the edge (in px).
 
 ```tsx live height=420
 import styled from 'styled-components';
@@ -322,8 +317,8 @@ const Container = styled(DashboardContainer)`
 export default function Example() {
   return (
     <Dashboard ContainerComponent={Container}>
-      <DashboardLeft width="220px" resizable collapse={false} floating={false}>
-        <div style={{ padding: 16 }}>Drag my right edge</div>
+      <DashboardLeft width="220px" minWidth="150px" maxWidth="400px" resizable collapse={false} floating={false}>
+        <div style={{ padding: 16 }}>Drag my right edge (from 150px to 400px)</div>
       </DashboardLeft>
       <DashboardBody>
         <div style={{ padding: 16 }}>Body</div>
@@ -493,7 +488,7 @@ export default function Layout() {
 ### Theme tokens
 
 The background color of each area comes from `theme.dashboard.<area>.bgColor` (`header`, `footer`, `left`, `right`,
-`body`). The `backgroundColor` prop of the panels is ignored: change the color in the theme.
+`body`). The `backgroundColor` prop of a panel overrides it for this panel.
 
 ```tsx
 import { ClarityTheme } from 'onekijs-theme-clarity';
@@ -513,19 +508,20 @@ const theme = {
 - `ContainerComponent` replaces the root element: extend `DashboardContainer` with styled-components (for its height,
   for example).
 - The areas have the classes `o-dashboard`, `o-dashboard-header`, `o-dashboard-footer`, `o-dashboard-left`,
-  `o-dashboard-right` and `o-dashboard-body`. `className` on `DashboardHeader`, `DashboardFooter` and `DashboardBody`
-  adds a class to the area.
+  `o-dashboard-right` and `o-dashboard-body`. `className` on `Dashboard`, `DashboardHeader`, `DashboardFooter` and
+  `DashboardBody` adds a class to the area.
 
 ## Props
 
 ### Dashboard
 
-<!-- props:start DashboardProps exclude=className -->
+<!-- props:start DashboardProps -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
+| `className` | `string` |  | A CSS class added to the root element (`o-dashboard`) |
 | `ContainerComponent` | `React.FC<DashboardContainerProps>` | `DashboardContainer` | The component that renders the root element of the dashboard and places the panels. Extend `DashboardContainer` to change its style (for example its height, `100vh` by default) |
 | `controller` | `DashboardService` |  | The controller created by `useDashboardController`, to collapse, expand or float the panels from your code |
-| `OverlayComponent` | `React.FC<DashboardOverlayProps>` | `DashboardOverlay` | The component meant to be displayed over the body while a floating panel is expanded (a click on it collapses the floating panels). Not rendered in this version |
+| `OverlayComponent` | `React.FC<DashboardOverlayProps>` | `DashboardOverlay` | The component displayed over the body while a floating panel is expanded (a click on it collapses the floating panels) |
 <!-- props:end -->
 
 ### DashboardLeft, DashboardRight
@@ -534,7 +530,7 @@ const theme = {
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `animation` | `number` | `300` | The duration (in ms) of the collapse / expand animation, used by `controller.collapse()` to sequence the animation (the CSS transition itself lasts 0.3s). `0` disables this sequencing |
-| `backgroundColor` | `ColorPropertyTheme \| string` |  | Not supported: the value is ignored. Change the color in the theme (`theme.dashboard.<area>.bgColor`) |
+| `backgroundColor` | `ColorPropertyTheme \| string` |  | The background color of the panel (a color of the theme or a CSS color). Overrides `theme.dashboard.<area>.bgColor` |
 | `collapse` | `boolean` |  | The initial collapsed state of the panel on every size of dashboard. Overridden by `collapseSmall`, `collapseMedium` and `collapseLarge` |
 | `collapseLarge` | `boolean` | `false` | The initial collapsed state of the panel when the dashboard is at least 992px wide |
 | `collapseMedium` | `boolean` | `true` | The initial collapsed state of the panel when the dashboard is between 768px and 991px wide |
@@ -544,10 +540,10 @@ const theme = {
 | `floatingLarge` | `boolean` | `false` | Displays the panel over the body when the dashboard is at least 992px wide |
 | `floatingMedium` | `boolean` | `false` | Displays the panel over the body when the dashboard is between 768px and 991px wide |
 | `floatingSmall` | `boolean` | `true` | Displays the panel over the body when the dashboard is less than 768px wide |
-| `maxWidth` | `string \| 0` |  | Not supported: the value is stored but not applied |
-| `minWidth` | `string \| 0` |  | Not supported: the value is stored but not applied |
+| `maxWidth` | `string \| 0` |  | The maximum width of the expanded panel (`'400px'`), also when it is resized |
+| `minWidth` | `string \| 0` |  | The minimum width of the expanded panel (`'150px'`), also when it is resized |
 | `resizable` | `boolean` | `false` | Adds a handle on the inner edge of the panel to resize it with the mouse |
-| `resizerGap` | `number` | `0` | Not supported: the value is stored but not applied |
+| `resizerGap` | `number` | `0` | The distance (in px) between the resize handle of a `resizable` panel and its inner edge |
 | `width` | `string \| 0` | `'auto'` | The width of the panel (`'240px'`). `auto` uses the width of the content |
 <!-- props:end -->
 
@@ -557,7 +553,7 @@ const theme = {
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `animation` | `number` | `300` | The duration (in ms) of the collapse / expand animation, used by `controller.collapse()` to sequence the animation (the CSS transition itself lasts 0.3s). `0` disables this sequencing |
-| `backgroundColor` | `ColorPropertyTheme \| string` |  | Not supported: the value is ignored. Change the color in the theme (`theme.dashboard.<area>.bgColor`) |
+| `backgroundColor` | `ColorPropertyTheme \| string` |  | The background color of the panel (a color of the theme or a CSS color). Overrides `theme.dashboard.<area>.bgColor` |
 | `className` | `string` |  |  |
 | `collapse` | `boolean` |  | The initial collapsed state of the panel on every size of dashboard. Overridden by `collapseSmall`, `collapseMedium` and `collapseLarge` |
 | `collapseHeight` | `string \| 0` | `0` | The height of the panel when it is collapsed. With `0`, a collapsed panel slides out of the dashboard |
@@ -569,10 +565,10 @@ const theme = {
 | `floatingMedium` | `boolean` | `false` | Displays the panel over the body when the dashboard is between 768px and 991px wide |
 | `floatingSmall` | `boolean` | `true` | Displays the panel over the body when the dashboard is less than 768px wide |
 | `height` | `string \| 0` | `'auto'` | The height of the panel (`'60px'`). `auto` uses the height of the content |
-| `maxHeight` | `string \| 0` |  | Not supported: the value is stored but not applied |
-| `minHeight` | `string \| 0` |  | Not supported: the value is stored but not applied |
+| `maxHeight` | `string \| 0` |  | The maximum height of the expanded panel (`'200px'`), also when it is resized |
+| `minHeight` | `string \| 0` |  | The minimum height of the expanded panel (`'40px'`), also when it is resized |
 | `resizable` | `boolean` | `false` | Adds a handle on the inner edge of the panel to resize it with the mouse |
-| `resizerGap` | `number` | `0` | Not supported: the value is stored but not applied |
+| `resizerGap` | `number` | `0` | The distance (in px) between the resize handle of a `resizable` panel and its inner edge |
 <!-- props:end -->
 
 ### DashboardBody

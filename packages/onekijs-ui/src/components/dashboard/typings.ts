@@ -71,11 +71,11 @@ type DashboardHorizontalProps = {
    */
   height?: string | 0;
   /**
-   * Not supported: the value is stored but not applied
+   * The maximum height of the expanded panel (`'200px'`), also when it is resized
    */
   maxHeight?: string | 0;
   /**
-   * Not supported: the value is stored but not applied
+   * The minimum height of the expanded panel (`'40px'`), also when it is resized
    */
   minHeight?: string | 0;
 };
@@ -89,6 +89,10 @@ export type DashboardHorizontalPanelProps = StylableProps & DashboardSidePanelPr
 
 export type DashboardProps = StylableProps & {
   /**
+   * A CSS class added to the root element (`o-dashboard`)
+   */
+  className?: string;
+  /**
    * The component that renders the root element of the dashboard and places the panels. Extend
    * `DashboardContainer` to change its style (for example its height, `100vh` by default)
    *
@@ -96,8 +100,8 @@ export type DashboardProps = StylableProps & {
    */
   ContainerComponent?: React.FC<DashboardContainerProps>;
   /**
-   * The component meant to be displayed over the body while a floating panel is expanded (a click on it collapses
-   * the floating panels). Not rendered in this version
+   * The component displayed over the body while a floating panel is expanded (a click on it collapses the floating
+   * panels)
    *
    * @defaultValue DashboardOverlay
    */
@@ -130,7 +134,8 @@ export type DashboardSidePanelProps = {
    */
   animation?: number;
   /**
-   * Not supported: the value is ignored. Change the color in the theme (`theme.dashboard.<area>.bgColor`)
+   * The background color of the panel (a color of the theme or a CSS color). Overrides
+   * `theme.dashboard.<area>.bgColor`
    */
   backgroundColor?: ColorPropertyTheme | string;
   /**
@@ -186,7 +191,7 @@ export type DashboardSidePanelProps = {
    */
   resizable?: boolean;
   /**
-   * Not supported: the value is stored but not applied
+   * The distance (in px) between the resize handle of a `resizable` panel and its inner edge
    *
    * @defaultValue 0
    */
@@ -243,11 +248,11 @@ type DashboardVerticalProps = {
    */
   collapseWidth?: string | 0;
   /**
-   * Not supported: the value is stored but not applied
+   * The maximum width of the expanded panel (`'400px'`), also when it is resized
    */
   maxWidth?: string | 0;
   /**
-   * Not supported: the value is stored but not applied
+   * The minimum width of the expanded panel (`'150px'`), also when it is resized
    */
   minWidth?: string | 0;
   /**
