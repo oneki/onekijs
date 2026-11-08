@@ -129,7 +129,10 @@ export default class NextRouter extends BaseRouter {
     this.nativeRouter = nativeRouter;
     this.route = pathname;
     this.params = params;
-    this._pushLocation(location);
+    // sync is called on every render of the App: add a location to the history only when the URL changes
+    if (!this.location || this.location.relativeurl !== location.relativeurl) {
+      this._pushLocation(location);
+    }
   }
 
   private goto(type: 'push' | 'replace', urlOrLocation: string | Location, options: RouterPushOptions): void {
