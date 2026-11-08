@@ -5,11 +5,11 @@ import useSecurePostPutPatch from './useSecurePostPutPatch';
  * Same as `usePut`, with the token of the logged-in user in the `Authorization` header
  * (`Bearer <access_token>`). The token is read in the global state (`auth.<identity>`).
  */
-const useSecurePut = <T = any>(
+const useSecurePut = <T = any, R = T>(
   url: string,
-  options: AppFetchOptions<T> = {},
-): [(body: T, extraOptions?: AppExtraFetchOptions<T>) => Promise<void>, boolean] => {
-  return useSecurePostPutPatch(url, 'PUT', options);
+  options: AppFetchOptions<R> = {},
+): [(body: T, extraOptions?: AppExtraFetchOptions<R>) => Promise<void>, boolean] => {
+  return useSecurePostPutPatch<T, R>(url, 'PUT', options);
 };
 
 export default useSecurePut;

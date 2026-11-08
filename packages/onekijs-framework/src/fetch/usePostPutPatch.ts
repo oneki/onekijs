@@ -8,18 +8,18 @@ import { useFetchOptions } from './useFetchOptions';
 /**
  * The implementation of `usePost`, `usePut` and `usePatch`, with the method as a parameter.
  */
-const usePostPutPatch = <T = any>(
+const usePostPutPatch = <T = any, R = T>(
   url: string,
   method: FetchMethod,
-  options: AppFetchOptions<T> = {},
-): [(body: Partial<T>, extraOptions?: AppExtraFetchOptions<T>) => Promise<void>, boolean] => {
+  options: AppFetchOptions<R> = {},
+): [(body: Partial<T>, extraOptions?: AppExtraFetchOptions<R>) => Promise<void>, boolean] => {
   const fetchOptions = useFetchOptions(options);
 
   const [state, service] = useService(FetchService, {
     loading: false,
   } as FetchState);
   const executor = useCallback(
-    async (body: Partial<T>, extraOptions: AppExtraFetchOptions<T> = {}) => {
+    async (body: Partial<T>, extraOptions: AppExtraFetchOptions<R> = {}) => {
       extraOptions = Object.assign({}, fetchOptions, extraOptions);
       await service.fetch(extraOptions.url || url, method, body, extraOptions);
     },

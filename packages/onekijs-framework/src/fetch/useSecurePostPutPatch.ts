@@ -9,16 +9,16 @@ import usePostPutPatch from './usePostPutPatch';
  * (`Bearer <access_token>`). The token is read in the global state (`auth.<identity>`, or the key given by
  * `settings.auth.key`).
  */
-const useSecurePostPutPatch = <T = any>(
+const useSecurePostPutPatch = <T = any, R = T>(
   url: string,
   method: FetchMethod,
-  options: AppFetchOptions<T> = {},
-): [(body: T, extraOptions?: AppExtraFetchOptions<T>) => Promise<void>, boolean] => {
+  options: AppFetchOptions<R> = {},
+): [(body: T, extraOptions?: AppExtraFetchOptions<R>) => Promise<void>, boolean] => {
   const identity = options.identity ?? 'default';
   const authKey = useSetting<string>('auth.key') || `auth.${identity}`;
   const auth = useGlobalProp(authKey);
   options.auth = auth;
-  return usePostPutPatch(url, method, options);
+  return usePostPutPatch<T, R>(url, method, options);
 };
 
 export default useSecurePostPutPatch;

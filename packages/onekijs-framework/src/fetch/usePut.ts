@@ -6,11 +6,11 @@ import usePostPutPatch from './usePostPutPatch';
  *
  * @returns `[put, loading]`, see `usePost`
  */
-const usePut = <T = any>(
+const usePut = <T = any, R = T>(
   url: string,
-  options: AppFetchOptions<T> = {},
-): [(body: T, extraOptions?: AppExtraFetchOptions<T>) => Promise<void>, boolean] => {
-  return usePostPutPatch(url, 'PUT', options);
+  options: AppFetchOptions<R> = {},
+): [(body: T, extraOptions?: AppExtraFetchOptions<R>) => Promise<void>, boolean] => {
+  return usePostPutPatch<T, R>(url, 'PUT', options);
 };
 
 export default usePut;

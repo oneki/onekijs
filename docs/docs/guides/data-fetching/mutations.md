@@ -10,9 +10,9 @@ sidebar_position: 3
 function that sends the request when you call it: when the user submits a form, clicks a button, ...
 
 ```ts
-const [post, loading] = usePost<T>(url, options);
-const [put, loading] = usePut<T>(url, options);
-const [patch, loading] = usePatch<T>(url, options);
+const [post, loading] = usePost<T, R>(url, options);
+const [put, loading] = usePut<T, R>(url, options);
+const [patch, loading] = usePatch<T, R>(url, options);
 const [del, loading] = useDelete(url, options);
 
 post(body, extraOptions?); // returns a Promise<void>
@@ -20,7 +20,8 @@ del(extraOptions?);        // returns nothing
 ```
 
 The body is serialized in JSON (see [Requests](./requests.md#body-and-content-type) for a form-encoded body).
-`loading` is `true` while a request is in progress.
+`loading` is `true` while a request is in progress. `T` is the type of the body and `R` the type of the response, given
+to `onSuccess` (`T` by default).
 
 ## Create a resource
 
@@ -35,7 +36,8 @@ type User = { id: number; firstname: string; lastname: string };
 
 export default function Example() {
   const [created, setCreated] = useState<User>();
-  const [post, loading] = usePost<User>('/api/users', {
+  // the body has no id, the response is the created user
+  const [post, loading] = usePost<Omit<User, 'id'>, User>('/api/users', {
     onSuccess: (user) => setCreated(user),
   });
 
@@ -180,9 +182,9 @@ console.log('saved');
 ## API
 
 ```ts
-function usePost<T = any>(url: string, options?: AppFetchOptions<T>): [(body: T, extraOptions?: AppExtraFetchOptions<T>) => Promise<void>, boolean];
-function usePut<T = any>(url: string, options?: AppFetchOptions<T>): [(body: T, extraOptions?: AppExtraFetchOptions<T>) => Promise<void>, boolean];
-function usePatch<T = any>(url: string, options?: AppFetchOptions<T>): [(body: T, extraOptions?: AppExtraFetchOptions<T>) => Promise<void>, boolean];
+function usePost<T = any, R = T>(url: string, options?: AppFetchOptions<R>): [(body: T, extraOptions?: AppExtraFetchOptions<R>) => Promise<void>, boolean];
+function usePut<T = any, R = T>(url: string, options?: AppFetchOptions<R>): [(body: T, extraOptions?: AppExtraFetchOptions<R>) => Promise<void>, boolean];
+function usePatch<T = any, R = T>(url: string, options?: AppFetchOptions<R>): [(body: T, extraOptions?: AppExtraFetchOptions<R>) => Promise<void>, boolean];
 function useDelete(url: string, options?: AppFetchOptions): [(extraOptions?: AppExtraFetchOptions) => void, boolean];
 ```
 

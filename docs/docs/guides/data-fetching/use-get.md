@@ -236,10 +236,7 @@ export default function Example() {
 }
 ```
 
-:::note
-`UseGetOptions` has no `onSuccess`: the response is the value returned by the hook. Use `useEffect` on `data` to react
-to a new response.
-:::
+`onSuccess` is called with each response (the response is also the value returned by the hook).
 
 ## API
 
@@ -261,6 +258,7 @@ function useSecureGet<T = any>(url: string, options?: UseGetOptions<T>): [T, boo
 | `fetcher` | `Fetcher<R>` |  | Replaces the function that sends the request (`asyncHttp` by default). It receives the URL, the method, the body and these options and returns the parsed response. |
 | `identity` | `string` | `'default'` | The identity whose token is sent by `useSecureGet`. |
 | `onError` | `AppErrorCallback` |  | Called with the error when the request fails, or a route: the application navigates to it. Without this option, the error is not caught (`<App>` displays it as an error notification). |
+| `onSuccess` | `AppSuccessCallback<T>` |  | Called with the parsed response when the request succeeds, or a route: the application navigates to it. |
 | `params` | `AnonymousObject<string>` |  | Values of the path parameters of the URL: `{ id: 5 }` replaces `:id` in `/api/users/:id`. |
 | `pollingMs` | `number` |  | Fetches the URL again every `pollingMs` milliseconds (after the previous response). |
 | `query` | `AnonymousObject<string>` |  | Query parameters appended to the URL (encoded with `encodeURIComponent`): `{ q: 'a b' }` adds `?q=a%20b`. |
