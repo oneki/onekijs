@@ -59,9 +59,12 @@ export default function Navbar() {
 }
 ```
 
-`href` is used as is (a string, or a location of Oneki.js). `replace`, `scroll` and `prefetch` are passed to
-`next/link`. `activeClassName`, `activeStyle` and `isActive` are not supported with Next.js: compare the path yourself
-with `usePathname()` of `next/navigation`. You can also use `next/link` directly.
+`href` is a string or a location of Oneki.js. As with `router.push`, the prefix of the current locale is added when the
+locales are in the path: `<Link href="/cart">` points to `/fr/cart` on a French page, and `locale="en"` points to the
+English page. A URL of another origin renders a plain `<a>`. `replace`, `scroll` and `prefetch` are passed to
+`next/link`, and the props of the Vite version work the same way: `activeClassName`, `activeStyle`, `exact`,
+`isActive` and `state` (see [the Link props](../routing/navigation.md#link-props)). You can also use `next/link`
+directly: it doesn't add the locale.
 
 ## The URL
 
