@@ -19,7 +19,7 @@ Add them as props of the field:
 | `email` | is an email address | `Invalid email` |
 | `regex="^[a-z]+$"` | matches the regular expression (a string or a `RegExp`) | `Invalid value. Should match the regular expression ...` |
 | `minLength={3}` / `maxLength={20}` | has at least / at most n characters (n elements for an array) | `Invalid value. Must contain at least 3 characters` |
-| `min={18}` / `max={99}` | is a number greater / lower than or equal to n (for an array: at least / at most n elements) | `Invalid value. Must be greater than or equal to 18` |
+| `min={18}` / `max={99}` | is a number greater / lower than or equal to n (a number or a numeric string; for an array: at least / at most n elements) | `Invalid value. Must be greater than or equal to 18` |
 | `integer` | is an integer | `Invalid value. Must be an integer` |
 
 Each validator has a `<name>Message` prop to change the message: `requiredMessage`, `emailMessage`, `regexMessage`,
@@ -44,11 +44,6 @@ export default function Example() {
   );
 }
 ```
-
-:::caution min on an empty field
-In the current version, `min` considers an empty field as `0`: an optional field with `min={18}` is in error while it
-is empty. Make the field `required`, or write a [custom validator](#custom-validators).
-:::
 
 ## When the errors are displayed
 
