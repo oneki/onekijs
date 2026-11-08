@@ -276,7 +276,7 @@ const CalendarComponent: FC<CalendarComponentProps> = ({
           width="20px"
           closeArrowPosition="w"
           onClick={() => {
-            if (fromMonth === 0) {
+            if (currentMonth === 0) {
               setCurrentMonth(11);
               setCurrentYear(currentYear - 1);
             } else {
@@ -307,7 +307,7 @@ const CalendarComponent: FC<CalendarComponentProps> = ({
           width="20px"
           closeArrowPosition="e"
           onClick={() => {
-            if (fromMonth === 11) {
+            if (currentMonth === 11) {
               setCurrentMonth(0);
               setCurrentYear(currentYear + 1);
             } else {
