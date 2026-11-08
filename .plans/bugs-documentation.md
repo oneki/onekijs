@@ -1,17 +1,28 @@
 # Bugs trouvés pendant l'écriture de la documentation
 
 Liste établie en novembre 2026 pendant la réécriture de la documentation (branche `feature/docs`). Chaque point a été
-constaté dans le code ou reproduit dans le playground. **Aucun n'est corrigé.** Les pages de la doc qui contournent un
-bug ont une note « In the current version … » à retirer une fois le bug corrigé.
+constaté dans le code ou reproduit dans le playground. Les pages de la doc qui contournent un bug ont une note
+« In the current version … » à retirer une fois le bug corrigé.
 
 Les chemins sont relatifs à `packages/`.
 
 ## Critiques : une fonctionnalité documentée ne marche pas
 
+Les 20 bugs critiques de la première liste sont corrigés (voir la section `Unreleased` du CHANGELOG). Restent :
+
 | # | Où | Problème |
 | - | -- | -------- |
+| 21 | champs des formulaires (`FormInput`, …) | Une saisie très rapide (sans délai entre les touches, comme un test automatisé) perd des caractères : `"Emma Martin"` devient `"maMrin"`. Correct avec 50 ms entre les touches. Probablement parce que la valeur ne revient au champ que via les listeners du formulaire, exécutés dans un effet. Antérieur aux corrections. |
+| 22 | `onekijs-framework/src/auth/AuthService.ts` | Si l'`expires_in` d'un token est inférieur ou égal au `clockSkew` (60 s par défaut), le token est rafraîchi en boucle. |
+| 23 | `onekijs-framework/src/form/FormService.ts` (`validateAsync`) | Une seule saga `Latest` pour tous les champs : une validation asynchrone sur un champ annule celle d'un autre champ, qui reste `Loading`. |
+| 24 | `onekijs-framework/src/auth/useLogout.ts` / `LogoutService` | Ouvrir directement la page de logout (rechargement complet, ou lien externe) n'appelle jamais le `logoutEndpoint` : seul `userinfo` est appelé et la page reste sur « Logging out... ». Via un `Link` interne, le logout fonctionne. Constaté dans `getting-started/vite/step11-services`, déjà présent avant les corrections. |
 
 ## Importants
+
+- **Nouveaux** (trouvés pendant les corrections) :
+  - Les validateurs reçoivent `undefined` au montage, avant que la valeur par défaut du champ soit dans le formulaire (`setMetadata` → `validateAll`).
+  - `onekijs` ne réexporte pas les hooks du data router de React Router (`useLoaderData`, `useActionData`, `useNavigation`, `useRouteError`, `useFetcher`) ; réexporter `Form` entrerait en conflit avec le `Form` d'Oneki.
+  - Le `Link` d'`onekijs-next` n'ajoute pas le préfixe de locale à son `href` (contrairement au `Link` de Vite).
 
 - **Formulaires** :
   - `form.disable(name)` sur un `FormBlock` laisse les champs actifs (seul `required` est désactivé).

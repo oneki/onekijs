@@ -16,6 +16,35 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 - **onekijs-framework:** the ES module build can be imported by Node: `text-encoding-shim` (a UMD module) is now loaded through its default export instead of named imports that Node cannot detect ("does not provide an export named 'TextEncoder'").
 - **onekijs-theme-clarity:** `onekijs-theme-clarity/font.css` now imports `@clr/city/css/index.css` with a standard path (the previous webpack-only `~` import could not be resolved by Vite or Next.js).
 
+- **onekijs:** `<App><DataRouterProvider router={...} /></App>` works: the data router was not detected (the children of `<App>` were already wrapped in `<Suspense>`) and React Router failed with "You cannot render a <Router> inside another <Router>".
+- **onekijs-next:** navigating (`router.push`, `changeLocale`, the redirects of `secure()` and after a login) keeps the locale prefix of the URL and the `state` and `locale` options.
+- **onekijs-next:** `useParams()` returns the dynamic segments of the route (`{ locale, id }`), not the query string (use `useQuery()` for it).
+- **onekijs-framework:** async validators (`{ async: true, validator }`) work: `callSaga` passed the arguments of the saga as a single array ("validator is not a function"). Resetting a form during the async load of its initial values works too.
+- **onekijs-framework:** a reducer that throws no longer leaves a revoked immer draft as the state of the service (or of the global store): the real error is shown instead of "Cannot perform 'has' on a proxy that has been revoked", and the service keeps working.
+- **onekijs-framework:** debounced and throttled sagas without a delay (`@saga(SagaEffect.Debounce)`, `debounce(fn)`) get a default delay of 200 ms instead of crashing.
+- **onekijs-framework:** the fields of a `FormCard`, `FormBlock`, `FormStep` or `FormTable` no longer trigger "Cannot update a component while rendering a different component": the container re-renders only when a new field registers, after the render of the field.
+- **onekijs-framework:** the `headers` option of the fetch hooks and of `xhr` is merged with the computed headers (`Accept`, `Content-Type`, `Authorization`) instead of replacing them; a header given by the caller wins (names compared case-insensitively).
+- **onekijs-framework:** the `onError` of `useGet`, `usePost`, ... (and of the collections) receives the `HTTPError` with the HTTP status, the message and the body of the response, instead of a generic error with the stack.
+- **onekijs-framework:** with `clientAuth: 'basic'` (the default), the client id and secret are sent in an `Authorization: Basic` header (form-urlencoded then base64, RFC 6749 §2.3.1) for the code exchange and the refresh; they were sent as an invalid `auth` header.
+- **onekijs-framework:** after a refresh, the new refresh token and the new `expires_in` are kept (refresh token rotation, RFC 6749 §6); the old refresh token is reused only when the server returns none.
+- **onekijs-framework:** the `useSecure*` hooks send the current token, also when it is loaded or refreshed after the first render.
+- **onekijs-framework:** the cookies get their expiry (a `;` was missing before `expires=`) and are removed: `removeCookie` added the `onekijs.` prefix twice. `removeItem` takes the path of the cookie (the IDP's `cookiePath` is used), `getItem(key, 'any')` falls back to the next storage, the token cookies are decrypted only with `cookieCrypt`, and `cookieSecure` is applied (still `Secure` by default).
+- **onekijs-ui:** the row events of `Table` fire (`onRowClick`, `onRowEnter`, `onRowLeave`, and `onRowOver`/`onRowOut` on mouseover/mouseout). Without `onRowClick`, a click selects or unselects the row; in a `FormTable` in selection mode, it checks or unchecks the row in the form.
+- **onekijs-ui:** `TimePicker` and `TimeRangePicker` (and their Form versions) are usable: a time-only value was parsed as a date and `onChange` was never called. `TimeRangePicker` shows a From and a To selector.
+- **onekijs-ui:** `FormSlider` gives `min` and `max` to its slider (they also still validate the value).
+- **onekijs-ui:** a `Wizard` outside a `<Form>` no longer crashes on its last step: its done button calls `onDone`.
+- **onekijs-ui:** an uncontrolled `Input` or `Textarea` calls `onChange`.
+- **onekijs-ui:** the style variants whose name contains several words (`focusWithin`, `firstChild`, `focusVisible`, `mdFocusWithin`, ...) generate their CSS.
+- **onekijs-ui:** the CSS helpers write the right property: `flexBasis`, `gridColumnEnd`, `outlineWidth`, `fontStretch`, `textEmphasisColor`, `borderBottomOpacity`, `container`; new `textIndent` (`textIdent` is kept as a deprecated alias).
+
+### Behaviour changes to check when upgrading
+
+- `onekijs-next`: `useParams()` no longer returns the query string parameters.
+- `onError` of the fetch hooks: for an HTTP error, the argument is the `HTTPError` (`code` is the HTTP status).
+- `removeCookie(name)` no longer adds the `onekijs.` prefix to `name`; `removeItem`, `addCookie` and `setItem` have new optional trailing parameters (`path`, `secure`).
+- `Table`: a click on a row selects it when there is no `onRowClick`.
+- `@saga(SagaEffect.Debounce | Throttle)` without a delay now waits 200 ms.
+
 ### Features
 
 - **onekijs-ui:** implement `Slider` (native range input: controlled/uncontrolled `value`, `onChange(value)`, `min`, `max`, `step`, `disabled`, `size`, `showValue`, `formatValue`, `marks`) with a new `theme.slider` token block, and add `FormSlider`.
