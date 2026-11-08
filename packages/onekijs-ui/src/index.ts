@@ -303,7 +303,7 @@ export { default as useQuickRanges } from './components/datetime/hooks/useQuickR
 export { timestampMilliSecondRangeAdapter, timestampRangeAdapter, timestampSecondRangeAdapter, default as useTimestampRangeAdapter } from './components/datetime/hooks/useTimestampRangeAdapter';
 export { datePickerStyle } from './components/datetime/style';
 export {
-  BasePickerProps, CalendarComponentProps, CalendarDay, DateAdapter, DatePickerContext,
+  BasePickerProps, CalendarComponentProps, CalendarDay, DateAdapter, DateLimits, DatePickerContext,
   DatePickerDate, DatePickerProps, DatePickerType, DateQuickRange, DateRange, DateRangeAdapter, DateRangePickerProps, DateStringRange, DateTimePickerProps,
   DateTimeRangePickerProps, DefaultQuickRange, DisplayTime, FormDatePickerProps,
   FormDateRangePickerProps, FormDateTimePickerProps, FormDateTimeRangePickerProps, FormTimePickerProps, FormTimeRangePickerProps, PickerComponentProps, QuickRange, QuickTimeRangeComponentProps, TimeComponentProps, TimePickerProps, TimeRangeComponentProps, TimeRangePickerProps,

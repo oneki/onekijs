@@ -16,9 +16,10 @@ import {
   boxShadow,
 } from '../../styles/border';
 import { display } from '../../styles/display';
+import { opacity } from '../../styles/effects';
 import { flexDirection } from '../../styles/flex';
 import { gridTemplateColumns } from '../../styles/grid';
-import { cursor, userSelect } from '../../styles/interactivity';
+import { cursor, pointerEvents, userSelect } from '../../styles/interactivity';
 import { zIndex } from '../../styles/position';
 import { height, width } from '../../styles/size';
 import {
@@ -98,6 +99,11 @@ export const datePickerStyle: ComponentStyle<StylableProps> = () => {
       ${borderWidth('2px')}
       ${borderStyle('solid')}
       ${fontWeight('medium')}
+    }
+
+    .o-calendar-day-disabled {
+      ${opacity(0.4)}
+      ${pointerEvents('none')}
     }
 
     .o-calendar-day-in-range {

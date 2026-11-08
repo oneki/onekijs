@@ -1,10 +1,15 @@
-import { FC, useEffect, useRef, useState } from 'react';
+import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { days, months } from '../../../utils/date';
 import { addClassname } from '../../../utils/style';
 import TogglerIcon from '../../icon/TogglerIcon';
 import Select from '../../select';
 import { CalendarComponentProps, CalendarDay, DatePickerDate } from '../typings';
 import { isSameDay } from '../util';
+
+// YYYY-MM-DD: comparable as a string
+const toDayString = (year: number, month: number, day: number): string => {
+  return `${String(year).padStart(4, '0')}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+};
 
 const isCurrent = (d: Date, year: number, month: number, day: number): boolean => {
   return d.getFullYear() === year && d.getMonth() === month && d.getDate() === day;
@@ -93,7 +98,13 @@ const CalendarComponent: FC<CalendarComponentProps> = ({
 }) => {
   const maxYear = maxDate.getFullYear();
   const minYear = minDate.getFullYear();
-  const years = useRef([...Array(maxYear).keys()].slice(minYear));
+  const years = useMemo(() => [...Array(maxYear + 1).keys()].slice(minYear), [minYear, maxYear]);
+  const minDay = toDayString(minYear, minDate.getMonth(), minDate.getDate());
+  const maxDay = toDayString(maxYear, maxDate.getMonth(), maxDate.getDate());
+  const isDisabled = (calendarDay: CalendarDay): boolean => {
+    const day = toDayString(calendarDay.year, calendarDay.month, calendarDay.day);
+    return day < minDay || day > maxDay;
+  };
   const d = new Date();
 
   const lastExternalFromMonth = useRef(from['month']);
@@ -295,7 +306,7 @@ const CalendarComponent: FC<CalendarComponentProps> = ({
         />
         <Select
           key="year"
-          dataSource={years.current}
+          dataSource={years}
           value={currentYear}
           nullable={false}
           className="o-calendar-select-year"
@@ -333,8 +344,11 @@ const CalendarComponent: FC<CalendarComponentProps> = ({
               calendarDay.active ? ' o-calendar-day-active' : ''
             }${calendarDay.inRange ? ` o-calendar-day-in-range${transientTo ? '-transient' : ''}` : ''}${
               calendarDay.month === currentMonth ? ' o-calendar-day-in-month' : ''
-            }${calendarDay.current ? ' o-calendar-day-current' : ''}`}
+            }${calendarDay.current ? ' o-calendar-day-current' : ''}${
+              isDisabled(calendarDay) ? ' o-calendar-day-disabled' : ''
+            }`}
             onClick={() => {
+              if (isDisabled(calendarDay)) return;
               const nextDateString = `${calendarDay.year}-${String(calendarDay.month + 1).padStart(2, '0')}-${String(
                 calendarDay.day,
               ).padStart(2, '0')}`;

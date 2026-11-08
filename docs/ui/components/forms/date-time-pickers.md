@@ -55,7 +55,7 @@ export default function Example() {
 
 By default, the input is read only and the value can only be chosen in the calendar:
 
-- `nullable` displays a cross that clears the value.
+- `nullable` displays a cross that clears the value (hidden while the picker is empty).
 - `combo` lets the user type the date in the input. The value changes when the text is a valid date.
 - `openOnFocus` opens the calendar when the input gets the focus (with the keyboard, for example).
 
@@ -69,6 +69,35 @@ export default function Example() {
     <div>
       <DatePicker value={birthday} onChange={setBirthday} nullable combo placeholder="YYYY-MM-DD" />
       <p>Value: {birthday ?? 'null'}</p>
+    </div>
+  );
+}
+```
+
+### Limits, size and status
+
+`minDate` and `maxDate` (`Date` objects) limit the days that can be chosen in the calendar of the date pickers: the
+other days are disabled, and the selector of the year starts and stops at their years. `size` (`xsmall` ... `xlarge`)
+and `status` (`ValidationStatus.Error`, `Warning`, `Ok`) change the input as for an [Input](./input.md#status-and-disabled).
+In a `Form*Picker`, the status comes from the validation of the field.
+
+```tsx live height=420
+import { useState } from 'react';
+import { ValidationStatus } from 'onekijs';
+import { DatePicker } from 'onekijs-ui';
+
+export default function Example() {
+  const [date, setDate] = useState<string | null>('2024-05-12');
+  return (
+    <div style={{ display: 'grid', gap: 12 }}>
+      <DatePicker
+        value={date}
+        onChange={setDate}
+        minDate={new Date(2024, 4, 6)}
+        maxDate={new Date(2024, 4, 24)}
+        placeholder="Between May 6 and May 24, 2024"
+      />
+      <DatePicker value={date} onChange={setDate} size="small" status={ValidationStatus.Error} />
     </div>
   );
 }
@@ -428,6 +457,8 @@ export default function Example() {
 | `displayMinutes` | `boolean` | `true` | Displays the selector of the minutes. When hidden, the minutes are `00` |
 | `displaySeconds` | `boolean` | `true` | Displays the selector of the seconds. When hidden, the seconds are `00` |
 | `dropdownWidthModifier` | `DropdownWidthModifier` | `'min'` | The width of the dropdown compared to the input: `min` (at least the width of the input), `same` or `max` (at most the width of the input) |
+| `maxDate` | `Date` |  | The last day that can be chosen in the calendar (the time is ignored): the days after it are disabled, and the selector of the year stops at its year. By default, today's date in 2100 |
+| `minDate` | `Date` |  | The first day that can be chosen in the calendar (the time is ignored): the days before it are disabled, and the selector of the year starts at its year. By default, today's date in 1900 |
 | `nullable` | `boolean` | `false` | Displays a cross that clears the value |
 | `onBlur` | `() => void` |  | Called when the picker loses the focus |
 | `onChange` | `(value: T \| null) => void` |  | Called with the new value (`null` when the picker is cleared) |
@@ -435,6 +466,8 @@ export default function Example() {
 | `openOnFocus` | `boolean` | `false` | Opens the dropdown when the input gets the focus |
 | `placeholder` | `string` |  | The text displayed when the picker is empty |
 | `placement` | `Placement` | `'bottom-start'` | The position of the dropdown relative to the input |
+| `size` | `TshirtSize` | `'medium'` | The size of the input (its height and font size) |
+| `status` | `ValidationStatus` |  | The validation status of the input: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok` color the border. In a `Form*Picker`, the status comes from the validation of the field and this prop is ignored |
 | `value` | `T \| null` |  | The selected date, in the format of the `adapter` |
 <!-- props:end -->
 

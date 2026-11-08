@@ -1,6 +1,6 @@
 import { Placement } from '@popperjs/core';
-import { AnonymousObject, FormFieldProps } from 'onekijs-framework';
-import { StylableProps } from '../../styles/typings';
+import { AnonymousObject, FormFieldProps, ValidationStatus } from 'onekijs-framework';
+import { StylableProps, TshirtSize } from '../../styles/typings';
 import { DropdownWidthModifier } from '../dropdown/typings';
 import { FieldDisplayerProps, FieldLayoutProps } from '../field/typings';
 
@@ -67,6 +67,17 @@ export type BasePickerProps = StylableProps & {
    * @defaultValue 'bottom-start'
    */
   placement?: Placement;
+  /**
+   * The size of the input (its height and font size)
+   *
+   * @defaultValue 'medium'
+   */
+  size?: TshirtSize;
+  /**
+   * The validation status of the input: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok`
+   * color the border. In a `Form*Picker`, the status comes from the validation of the field and this prop is ignored
+   */
+  status?: ValidationStatus;
 };
 
 export type CalendarComponentProps = StylableProps & {
@@ -96,6 +107,10 @@ export type DateAdapter<T extends any = any> = {
 };
 
 export type DatePickerContext = {
+  /**
+   * `true` when the picker has no value: the cross of a nullable picker is hidden
+   */
+  empty?: boolean;
   open: boolean;
   setOpen: (open: boolean) => void;
   triggerRef: React.Dispatch<React.SetStateAction<HTMLElement | null>>;
@@ -114,7 +129,20 @@ export type DatePickerDate = {
   second?: string;
 };
 
-export type DatePickerProps<T extends any = any> = BasePickerProps & {
+export type DateLimits = {
+  /**
+   * The last day that can be chosen in the calendar (the time is ignored): the days after it are disabled, and the
+   * selector of the year stops at its year. By default, today's date in 2100
+   */
+  maxDate?: Date;
+  /**
+   * The first day that can be chosen in the calendar (the time is ignored): the days before it are disabled, and the
+   * selector of the year starts at its year. By default, today's date in 1900
+   */
+  minDate?: Date;
+};
+
+export type DatePickerProps<T extends any = any> = BasePickerProps & DateLimits & {
   /**
    * Converts the value. Without adapter, the value is a string (`YYYY-MM-DD`, or `YYYY-MM-DD HH:mm:ss` with the time). `date`: a `Date`; `timestamp`: a number of milliseconds; or a custom `{ fromDate, toDate }` object
    */
@@ -158,7 +186,7 @@ export type DateRangeAdapter<T extends any = any> = {
   toDateRange: (value: T) => DateStringRange;
 };
 
-export type DateRangePickerProps<T extends any = any> = BasePickerProps & {
+export type DateRangePickerProps<T extends any = any> = BasePickerProps & DateLimits & {
   /**
    * Converts the value. Without adapter, the value is `{ from, to, label }` with strings (`YYYY-MM-DD`, or `YYYY-MM-DD HH:mm:ss` with the time). `date`: `from` and `to` are `Date` objects; `timestamp`: numbers of milliseconds; or a custom `{ fromDateRange, toDateRange }` object
    */
@@ -276,6 +304,7 @@ export type FormTimeRangePickerProps = TimeRangePickerProps &
   };
 
 export type PickerComponentProps = BasePickerProps &
+  DateLimits &
   DisplayTime & {
     closeOnQuickSelect?: boolean;
     type: DatePickerType;

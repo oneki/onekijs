@@ -14,10 +14,10 @@ import QuickTimeRangeComponent from './QuickTimeRangeComponent';
 import TimeComponent from './TimeComponent';
 
 const IconComponent: React.FC<InputProps> = () => {
-  const { nullable, setOpen, onChange, open } = useDatePickerContext();
+  const { nullable, empty, setOpen, onChange, open } = useDatePickerContext();
   return (
     <span className="o-datepicker-icon">
-      {nullable && (
+      {nullable && !empty && (
         <div
           className="o-datepicker-remover"
           onClick={() => {
@@ -133,6 +133,8 @@ const PickerComponent: FC<PickerComponentProps> = ({
   disabled,
   dropdownWidthModifier = 'min',
   label,
+  maxDate,
+  minDate,
   nullable = false,
   onBlur: forwardBlur,
   onChange: forwardChange,
@@ -141,6 +143,8 @@ const PickerComponent: FC<PickerComponentProps> = ({
   placeholder,
   placement = 'bottom-start',
   quickRanges,
+  size,
+  status,
   type,
   displayHours = true,
   displayMinutes = true,
@@ -162,6 +166,8 @@ const PickerComponent: FC<PickerComponentProps> = ({
   }
 
   const [fromString, toString] = value ? value.split(/ to\s*/) : [];
+  // the value of an empty range is ' to '
+  const empty = !label && !fromString?.trim() && !toString?.trim();
 
   const validFromRef = useRef<string | undefined>(undefined);
   const validToRef = useRef<string | undefined>(undefined);
@@ -334,9 +340,10 @@ const PickerComponent: FC<PickerComponentProps> = ({
       setOpen,
       triggerRef,
       nullable,
+      empty,
       onChange,
     };
-  }, [open, setOpen, triggerRef, nullable, onChange]);
+  }, [open, setOpen, triggerRef, nullable, empty, onChange]);
 
   useEffect(() => {
     if (
@@ -392,6 +399,8 @@ const PickerComponent: FC<PickerComponentProps> = ({
                   from={from}
                   to={to}
                   type={type}
+                  minDate={minDate}
+                  maxDate={maxDate}
                   onChange={onChangeDate}
                   nextSelectEdge={nextSelectEdgeRef.current}
                 />
@@ -422,6 +431,8 @@ const PickerComponent: FC<PickerComponentProps> = ({
             onBlur={onBlur}
             autoFocus={autoFocus}
             disabled={disabled}
+            size={size}
+            status={status}
             SuffixComponent={IconComponent}
             readOnly={!combo}
             onClick={() => {
