@@ -49,7 +49,8 @@ export default class I18nService extends DefaultGlobalService {
     if (isLocaleSimple(this.context.settings)) {
       yield this.setLocale(locale);
     } else {
-      yield router.push(location, { locale });
+      // the router sets the domain or the path of the new locale in the location: give it a copy of the current one
+      yield router.push({ ...location, query: { ...location.query } }, { locale });
     }
   }
 
