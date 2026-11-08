@@ -38,15 +38,23 @@ export default class Container implements ServiceFactory {
     if (instance) {
       return instance;
     }
-    const types = Reflect.getMetadata('design:paramtypes', ctor) || [];
-    const args = types.map((type: any) => {
-      if (!type[ID]) {
-        throw new DefaultBasicError(`Cannot find a valid class for service ${type}`);
+    const ActualClass = this.getServiceClass(ctor);
+    // the services injected in the constructor: the static property `inject` of the class, or else the types of the
+    // parameters emitted by TypeScript (emitDecoratorMetadata), which SWC and Babel don't emit
+    const staticInject = (ActualClass as any).inject;
+    if (staticInject !== undefined && !Array.isArray(staticInject)) {
+      throw new DefaultBasicError(`The static property inject of the service ${ActualClass.name} must be an array`);
+    }
+    const types = staticInject || Reflect.getMetadata('design:paramtypes', ActualClass) || [];
+    const args = types.map((type: any, index: number) => {
+      if (!type || !type[ID]) {
+        throw new DefaultBasicError(
+          `Cannot find a valid class for the parameter ${index} of the constructor of the service ${ActualClass.name} (a class decorated with @service is expected): ${type}`,
+        );
       }
       return this.instanceRegistry[type[ID]] || this.createService(type, context, context.store.getState());
     });
 
-    const ActualClass = this.getServiceClass(ctor);
     const service = new ActualClass(...args);
     service.context = context;
 

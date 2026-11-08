@@ -1,6 +1,6 @@
 ---
 title: Dependency injection
-description: Use a global service from another service with inject, and replace the implementation of a service.
+description: Use a global service from another service with inject or in the constructor, and replace the implementation of a service.
 sidebar_position: 5
 ---
 
@@ -80,10 +80,111 @@ Don't inject a local service: it is connected to the state of a component by `us
 instance does not have.
 :::
 
-:::note Constructor injection
-The container can also inject the parameters of the constructor, from the metadata of their types
-(`design:paramtypes`). This requires a compiler that emits the decorator metadata: `@vitejs/plugin-react-swc` and
-`@babel/plugin-proposal-decorators` don't. Use `inject()`.
+## Constructor injection
+
+A service can also receive the services it needs as parameters of its constructor. List their classes, in the order
+of the parameters, in the static property `inject`:
+
+```ts title="src/services/CheckoutService.ts"
+import { DefaultGlobalService, NotificationService, saga, SagaEffect, service } from 'onekijs';
+import CartService from './CartService';
+
+@service
+export default class CheckoutService extends DefaultGlobalService {
+  // the classes of the parameters of the constructor, in the same order
+  static inject = [CartService, NotificationService];
+
+  private cartService: CartService;
+  private notificationService: NotificationService;
+
+  constructor(cartService: CartService, notificationService: NotificationService) {
+    super(); // always call super() first
+    this.cartService = cartService;
+    this.notificationService = notificationService;
+  }
+
+  @saga(SagaEffect.Leading)
+  *checkout() {
+    yield this.cartService.empty();
+    this.notificationService.success('Your order has been sent');
+  }
+}
+```
+
+`static inject` is a plain property: it needs no decorator metadata and no configuration, so it works with every
+compiler. The same code runs in a Vite application (SWC, `react({ tsDecorators: true })`) and in a Next.js
+application compiled by Babel. For Next.js, import from `onekijs-next`:
+
+```ts title="src/modules/products/services/AvailabilityService.ts"
+import {
+  asyncGet,
+  DefaultLocalService,
+  NotificationService,
+  reducer,
+  saga,
+  SagaEffect,
+  service,
+} from 'onekijs-next';
+
+interface AvailabilityState {
+  loading: boolean;
+  available?: boolean;
+}
+
+@service
+export default class AvailabilityService extends DefaultLocalService<AvailabilityState> {
+  static inject = [NotificationService];
+
+  private notificationService: NotificationService;
+
+  constructor(notificationService: NotificationService) {
+    super();
+    this.notificationService = notificationService;
+  }
+
+  @reducer
+  setAvailable(available: boolean): void {
+    this.state.available = available;
+    this.state.loading = false;
+  }
+
+  @saga(SagaEffect.Latest)
+  *checkAvailability(productId: number) {
+    try {
+      const data: { available: boolean } = yield asyncGet(`/api/products/${productId}/availability`);
+      yield this.setAvailable(data.available);
+    } catch (error) {
+      this.notificationService.error(error);
+    }
+  }
+}
+```
+
+```json title=".babelrc"
+{
+  "presets": ["next/babel"],
+  "plugins": [["@babel/plugin-proposal-decorators", { "legacy": true }]]
+}
+```
+
+The service is used as any other one (`useLocalService(AvailabilityService, { loading: false })`): the container
+creates the injected services (or reuses the instance of a global service) and passes them to the constructor.
+
+- The parameters are assigned in the body of the constructor, after `super()`. The shorthand
+  `constructor(private cartService: CartService)` works too, except with the option `erasableSyntaxOnly` of
+  TypeScript (enabled in the Vite template), which forbids it.
+- The services are passed to the constructor, so they can be used there. The properties initialized with `inject()`
+  are only replaced after the constructor.
+- `static inject` is inherited: a subclass registered with the [`services` prop of `<App>`](#replace-a-service) gets
+  the same parameters, unless it declares its own list.
+- The array is evaluated when the module of the service is loaded: if two modules import each other, one of the
+  classes may not be defined yet at that time. Use `inject()` (evaluated when the service is created) in one of them.
+
+:::note Decorator metadata
+Without `static inject`, the container reads the types of the parameters from the metadata emitted by the TypeScript
+compiler (`emitDecoratorMetadata`, `design:paramtypes`). SWC (`@vitejs/plugin-react-swc`) and Babel don't emit it:
+use `static inject` or `inject()`. Parameter decorators (`constructor(@inject(CartService) cartService)`) are not an
+option either: Babel doesn't support them.
 :::
 
 ## Replace a service

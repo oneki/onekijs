@@ -185,8 +185,10 @@ npm install --save-dev @babel/plugin-proposal-decorators
 }
 ```
 
-Babel doesn't emit the metadata of the decorators (`emitDecoratorMetadata`): the parameters of the constructor of a
-service are not injected. Inject the other services with `inject()` in a property:
+Babel doesn't emit the metadata of the decorators (`emitDecoratorMetadata`): the types of the parameters of the
+constructor of a service are not known. Inject the other services with `inject()` in a property, or list the classes
+of the parameters of the constructor in `static inject` (see
+[constructor injection](../services/dependency-injection.md#constructor-injection)):
 
 ```ts title="src/modules/products/AvailabilityService.ts"
 import { asyncGet, DefaultLocalService, inject, NotificationService, reducer, saga, SagaEffect, service } from 'onekijs-next';
@@ -198,7 +200,7 @@ interface AvailabilityState {
 
 @service
 export default class AvailabilityService extends DefaultLocalService<AvailabilityState> {
-  // instead of constructor(notificationService: NotificationService)
+  // or: static inject = [NotificationService] and constructor(notificationService: NotificationService)
   notificationService = inject(NotificationService);
 
   @reducer

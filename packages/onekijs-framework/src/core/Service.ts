@@ -2,6 +2,7 @@ import { produce } from 'immer';
 import { buffers, Channel } from 'redux-saga';
 import { actionChannel, apply, call, debounce, take, throttle } from 'redux-saga/effects';
 import { AnyFunction } from '../types/core';
+import { Class } from '../types/object';
 import {
   Service,
   combinedReducers,
@@ -58,6 +59,28 @@ export const handler = {
 };
 
 export default class DefaultService<S extends State = AnyState> implements Service {
+  /**
+   * The services injected in the parameters of the constructor, in the order of the parameters. It needs no
+   * decorator metadata, so it works with every compiler (SWC, Babel, TypeScript). Without it, the container reads the
+   * types of the parameters from the metadata emitted by TypeScript (`emitDecoratorMetadata`), if any.
+   *
+   * @example
+   * ```ts
+   * @service
+   * export class CheckoutService extends DefaultGlobalService {
+   *   static inject = [CartService, NotificationService];
+   *   private cartService: CartService;
+   *   private notificationService: NotificationService;
+   *
+   *   constructor(cartService: CartService, notificationService: NotificationService) {
+   *     super();
+   *     this.cartService = cartService;
+   *     this.notificationService = notificationService;
+   *   }
+   * }
+   * ```
+   */
+  declare static inject?: Class<Service<any>>[];
   public [reducers]: any;
   public [types]: any;
   public [sagas]: any;
