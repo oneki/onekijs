@@ -114,7 +114,8 @@ export default class LogoutService extends DefaultLocalService<LogoutState> {
           // call the server
           const method = idp.logoutMethod || 'GET';
           yield asyncHttp(absoluteUrl(idp.logoutEndpoint, get(settings, 'server.baseUrl')), method, undefined, {
-            auth: store.getState().auth[identity],
+            // the auth state is empty when the logout page is the first page loaded (no token, no security context)
+            auth: get(store.getState(), `auth.${identity}`),
           });
         }
 
