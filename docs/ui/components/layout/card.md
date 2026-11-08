@@ -119,11 +119,27 @@ export default function Example() {
 }
 ```
 
+## Icon
+
+`icon` displays an icon before the title. An `<svg>` without a size takes the size of `theme.card.iconWidth` and
+`iconHeight` (16px), and the color of `iconColor`. An icon of Oneki UI keeps its own size and color.
+
+```tsx live
+import { Card, InfoIcon } from 'onekijs-ui';
+
+export default function Example() {
+  return (
+    <Card title="About" icon={<InfoIcon />}>
+      <p>Oneki.js helps you build business applications with React.</p>
+    </Card>
+  );
+}
+```
+
 ## Custom title
 
 `TitleComponent` replaces the header of the card. It receives the `title`, the `icon`, the state of the card
-(`open`, `collapsable`) and the `onToggle` function to call on a click. It is also the way to display the `icon` of
-the card: the default title does not display it.
+(`open`, `collapsable`) and the `onToggle` function to call on a click.
 
 Reuse the classes `o-card-title-container` and `o-card-title` to keep the style of the theme.
 
@@ -143,7 +159,7 @@ function TitleWithIcon({ title, icon, open, collapsable, onToggle }: CardTitlePr
 export default function Example() {
   return (
     <Card title="About" icon={<InfoIcon width="16px" height="16px" />} TitleComponent={TitleWithIcon}>
-      <p>The icon is displayed by the custom title, the toggler is on the right.</p>
+      <p>The toggler is on the right of the custom title.</p>
     </Card>
   );
 }
@@ -155,7 +171,8 @@ export default function Example() {
 
 The style of the cards comes from `theme.card`: `bgColor`, `borderColor`, `borderRadius`, `borderStyle`,
 `borderWidth`, `shadow`, the font of the title (`fontColor`, `fontSize`, `fontWeight`, `fontCase`, `letterSpacing`),
-the paddings (`paddingX`, `paddingY`) and the line under the title (`titleBorderBottomWidth`).
+the paddings (`paddingX`, `paddingY`), the line under the title (`titleBorderBottomWidth`) and the icon
+(`iconColor`, `iconWidth`, `iconHeight`).
 
 ```tsx
 import { ClarityTheme } from 'onekijs-theme-clarity';
@@ -173,7 +190,7 @@ const theme = {
 ### Styles
 
 `Card` is a styled component: extend it with styled-components. Its elements have the classes `o-card`,
-`o-card-title-container`, `o-card-title` and `o-card-content`.
+`o-card-title-container`, `o-card-title-icon`, `o-card-title` and `o-card-content`.
 
 ```tsx live
 import styled from 'styled-components';
@@ -206,7 +223,7 @@ export default function Example() {
 | `bordered` | `boolean` | `true` | Displays a border and a shadow around the card |
 | `className` | `string` |  | A CSS class added to the root element of the card (`o-card`) |
 | `collapsable` | `boolean` | `true` | Allows the user to open and close the card with a click on its title. A toggler icon is displayed before the title |
-| `icon` | `ReactNode` |  | An icon given to the `TitleComponent`. The default title (`CardTitle`) does not display it |
+| `icon` | `ReactNode` |  | An icon displayed before the title (by the default `TitleComponent`) |
 | `onToggle` | `() => void` |  | Called when the user clicks on the title of a collapsable card. When defined, the card is controlled: update `open` in this function |
 | `open` | `boolean` | `true` | Indicates whether the card is open. Without `onToggle`, it is only the initial state. With `onToggle`, the card is controlled: it displays this value |
 | `title` | `string \| ReactNode` |  | **Required.** The title of the card, displayed in its header |

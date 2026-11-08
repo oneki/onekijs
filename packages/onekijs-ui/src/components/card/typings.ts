@@ -37,7 +37,7 @@ export type CardProps = {
    */
   TitleComponent?: FC<CardTitleProps>;
   /**
-   * An icon given to the `TitleComponent`. The default title (`CardTitle`) does not display it
+   * An icon displayed before the title (by the default `TitleComponent`)
    */
   icon?: ReactNode;
   /**

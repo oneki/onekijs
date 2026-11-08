@@ -16,6 +16,8 @@ import { display } from '../../styles/display';
 import { flexGrow } from '../../styles/flex';
 import { cursor, userSelect } from '../../styles/interactivity';
 import { overflow } from '../../styles/overflow';
+import { height, width } from '../../styles/size';
+import { fill } from '../../styles/svg';
 import { marginLeft, marginTop, paddingBottom, paddingX, paddingY } from '../../styles/spacing';
 import { transitionDuration, transitionProperty, transitionTimingFunction } from '../../styles/transition';
 import { ComponentStyle } from '../../styles/typings';
@@ -57,6 +59,17 @@ export const cardStyle: ComponentStyle<CardProps> = ({
       ${paddingX(t.paddingX)}
       ${paddingY(t.paddingY)}
       ${letterSpacing(t.letterSpacing)}
+      .o-card-title-icon {
+        ${display('flex')}
+        ${alignItems('center')}
+        ${marginLeft('sm')}
+        ${color(t.iconColor)}
+        & > svg {
+          ${width(t.iconWidth)}
+          ${height(t.iconHeight)}
+          ${fill('currentColor')}
+        }
+      }
       .o-card-title {
         ${flexGrow(1)}
         ${marginLeft('sm')}
