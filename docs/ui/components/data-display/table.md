@@ -720,7 +720,7 @@ Every part of the table has a class: `o-table`, `o-table-header`, `o-table-heade
 
 ### Table
 
-<!-- props:start TableProps exclude=fit,serializer -->
+<!-- props:start TableProps exclude=fit -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `adapter` | `TableItemAdapter<T>` |  | Builds the metadata of the item of a row from its data: `id`, `text`, `disabled`, ... By default, the `id` is the `id` property of the row |
@@ -762,6 +762,7 @@ Every part of the table has a class: `o-table`, `o-table-header`, `o-table-heade
 | `rowClassName` | `string \| ((item: I \| undefined, rowIndex: number, columns: TableColumn<T, I>[]) => string)` |  | A CSS class added to each row, or a function that returns the class of a row |
 | `RowComponent` | `React.FC<TableBodyRowProps<T, I>>` |  | Replaces the component that renders a row |
 | `selected` | `T[]` |  | The rows selected at creation (their data, matched by id): their item has `selected: true`. The table does not display the selection (see `rowClassName`). Ignored when a `controller` is given |
+| `serializer` | `(data: T[], format: TableSerializerFormat) => string` |  | Replaces the export of the rows (`controller.serialize(rows, format)`): receives the rows and the format (`csv` or `json`) and returns the exported text. By default, the columns with a `serializer` are exported |
 | `sortable` | `boolean` | `true` | Sorts the rows when the user clicks on the title of a column. A column can override it with its own `sortable` |
 | `stripRows` | `boolean` |  | Alternates the background color of the rows |
 | `tail` | `boolean` |  | Keeps the table scrolled to the last row when new rows arrive (see `follow`), until the user scrolls up |
@@ -777,7 +778,7 @@ Every part of the table has a class: `o-table`, `o-table-header`, `o-table-heade
 
 ### Column
 
-<!-- props:start TableColumnSpec exclude=maxWidth -->
+<!-- props:start TableColumnSpec -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `CellComponent` | `Cell<T, I>` |  | The component that renders a cell. It receives the item of the row (`item`), its data (`data`), the column and the indexes. By default, the cell displays the value of the property `id` of the row |
@@ -791,6 +792,7 @@ Every part of the table has a class: `o-table`, `o-table-header`, `o-table-heade
 | `headerClassName` | `string \| ((column: TableColumn<T, I>) => string)` |  | A CSS class added to the title of the column |
 | `help` | `ReactNode` |  | A help text displayed in a tooltip next to the title |
 | `id` | `string` |  | **Required.** The property of the row displayed in the column. Accepts a path (`address.city`). It is also the field used to sort and filter the column |
+| `maxWidth` | `string` |  | The maximal width of the column (`'300px'`) |
 | `minWidth` | `string` |  | The minimal width of the column (`'150px'`) |
 | `serializer` | `TableCellSerializer<T, I>` |  | Converts the value of a cell when the table is exported (`controller.serialize(data, 'csv' \| 'json')`). Only the columns with a serializer are exported. The column factories (`textColumn`, ...) set one by default |
 | `sortable` | `boolean` |  | Sorts the rows when the user clicks on the title. Overrides the `sortable` of the table |

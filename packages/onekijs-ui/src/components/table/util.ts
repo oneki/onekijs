@@ -3,6 +3,11 @@ import { CSSProperties } from 'react';
 import { TableColumn, TableItem } from './typings';
 
 export const getCellWidth = (column: TableColumn<any, TableItem<any>>, fit?: boolean, grow?: string): CSSProperties => {
+  const style = getCellBaseWidth(column, fit, grow);
+  return column.maxWidth ? Object.assign({}, style, { maxWidth: column.maxWidth }) : style;
+};
+
+const getCellBaseWidth = (column: TableColumn<any, TableItem<any>>, fit?: boolean, grow?: string): CSSProperties => {
   const style: CSSProperties = {};
   if (column.computedWidth) {
     return column.computedWidth;

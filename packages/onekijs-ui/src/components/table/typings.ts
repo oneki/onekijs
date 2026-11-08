@@ -365,6 +365,10 @@ export type TableConfig<T = any, I extends TableItem<T> = TableItem<T>> = {
    * Replaces the component that renders a row
    */
   RowComponent?: React.FC<TableBodyRowProps<T, I>>;
+  /**
+   * Replaces the export of the rows (`controller.serialize(rows, format)`): receives the rows and the format (`csv` or
+   * `json`) and returns the exported text. By default, the columns with a `serializer` are exported
+   */
   serializer?: (data: T[], format: TableSerializerFormat) => string;
   /**
    * Sorts the rows when the user clicks on the title of a column. A column can override it with its own `sortable`
@@ -512,6 +516,9 @@ export type TableColumnSpec<T, I extends TableItem<T> = TableItem<T>> = {
    * sort and filter the column
    */
   id: string;
+  /**
+   * The maximal width of the column (`'300px'`)
+   */
   maxWidth?: string;
   /**
    * The minimal width of the column (`'150px'`)
