@@ -263,6 +263,7 @@ export default class AuthService extends DefaultGlobalService {
         securityContext = yield asyncGet(absoluteUrl(userinfoEndpoint, get(settings, 'server.baseUrl')), {
           // we add a bearer auth if a token was saved in the redux store
           auth: get(this.state, `auth.${identity}`),
+          credentials: idp.credentials,
         });
       }
 

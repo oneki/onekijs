@@ -98,7 +98,9 @@ The logout page is described in [Login and logout pages](./login-logout-pages.md
 
 The requests are sent with `fetch` and its default `credentials` (`same-origin`): a session cookie is sent and stored
 only if the API has the same origin as the application. During development, serve the API on the same origin with a
-proxy (the `server.proxy` option of Vite, for example).
+proxy (the `server.proxy` option of Vite, for example). For an API on another origin, set `credentials: 'include'` on
+the IDP: the login, MFA, user info and logout requests then send and store the cookies of the API, which must allow it
+(CORS with `Access-Control-Allow-Credentials: true`, and a cookie with `SameSite=None; Secure`).
 
 ### Choose what the login returns
 

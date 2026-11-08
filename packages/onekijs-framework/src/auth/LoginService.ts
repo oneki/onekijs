@@ -446,6 +446,7 @@ export default class LoginService extends DefaultLocalService<LoginState> {
           headers: {
             'Content-Type': contentType,
           },
+          credentials: idp.credentials,
         });
       }
 
@@ -608,6 +609,7 @@ export default class LoginService extends DefaultLocalService<LoginState> {
             'content-type': 'application/json',
             authorization: `${token_type ? `${token_type} ` : ''}${data.token ?? get(this.state.mfa, 'token')}`,
           },
+          credentials: idp.credentials,
         });
       }
 

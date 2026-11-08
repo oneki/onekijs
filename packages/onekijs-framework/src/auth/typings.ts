@@ -138,6 +138,14 @@ export interface IdpSettings extends AnonymousObject {
   cookieSecure?: boolean;
   /** `persist: 'cookie'`: the lifetime of the cookie in seconds. Empty: the cookie is removed when the browser is closed. */
   cookieTTL?: number;
+  /**
+   * The `credentials` option of `fetch` for the requests sent to the `loginEndpoint`, the `totpEndpoint`, the
+   * `userinfoEndpoint` and the `logoutEndpoint`. Set it to `include` when these endpoints are on another origin and
+   * the server keeps the session in a cookie.
+   *
+   * @defaultValue fetch default ('same-origin')
+   */
+  credentials?: RequestCredentials;
   /** Set by the `type`: `true` if the user logs in on an external page. Don't set it. */
   external?: boolean;
   /**
