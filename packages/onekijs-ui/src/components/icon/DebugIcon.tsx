@@ -38,6 +38,8 @@ export default styled(DebugIconComponent)`
     ${alignItems('center')};
     ${color(cssColor)}
     .o-icon-debug-svg {
+      width: 100%;
+      height: 100%;
       display: inline-block;
       fill: currentColor;
     }

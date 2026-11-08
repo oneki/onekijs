@@ -37,6 +37,8 @@ export default styled(CloseIconComponent)`
     ${alignItems('center')};
     ${color(cssColor)}
     .o-icon-close-svg {
+      width: 100%;
+      height: 100%;
       display: inline-block;
       fill: currentColor;
     }

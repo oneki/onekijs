@@ -40,6 +40,8 @@ export default styled(SuccessIconComponent)`
     ${marginLeft(ml)}
     ${marginRight(mr)}
     .o-icon-success-svg {
+      width: 100%;
+      height: 100%;
       display: inline-block;
       fill: currentColor;
     }

@@ -98,9 +98,8 @@ export default function Example() {
 
 ## Size and color
 
-`width` and `height` set the size of the icon (any CSS length). Without them, most icons are 16px wide; `FolderIcon`,
-`HelpIcon` and `TogglerIcon` are 24px, `CrossIcon` is 32px, and `CalendarIcon`, `CloseAllIcon`, `FilterIcon` and
-`SearchIcon` take the size of their container: always give them a size.
+`width` and `height` set the size of the icon (any CSS length): the drawing scales with them. Without them, the icons
+are 16px; `FolderIcon`, `HelpIcon` and `TogglerIcon` are 24px.
 
 `color` is the name of a color of the theme (`primary`, `danger`, `success`, ...) or any CSS color. By default, an icon
 has the color of the text, except the icons of a level: `SuccessIcon` (`success`), `InfoIcon` (`info`), `WarningIcon`
@@ -126,11 +125,6 @@ export default function Example() {
 
 `marginLeft` and `marginRight` add a space around the icon: a spacing of the theme (`xs`, `sm`, `md`, ...) or a CSS
 length.
-
-:::note
-`CrossIcon` has a fixed grey color and a small drawing in its box: use `CloseIcon` for a cross. The drawing of
-`FileIcon` (16px) and `FolderIcon` (24px) has a fixed size: `width` and `height` change the box around it.
-:::
 
 ## Clickable icons
 

@@ -58,6 +58,8 @@ const iconStyle: ComponentStyle<IconProps> = ({
     align-items: center;
 
     .o-icon-loading-svg {
+      width: 100%;
+      height: 100%;
       animation: 2s linear infinite both ${iconKeyFrame};
     }
 

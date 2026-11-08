@@ -32,6 +32,8 @@ export default styled(InfoIconComponent)`
     ${alignItems('center')};
     ${color(cssColor)}
     .o-icon-info-svg {
+      width: 100%;
+      height: 100%;
       display: inline-block;
       ${fill('currentColor')}
     }

@@ -37,6 +37,8 @@ export default styled(IconComponent)`
     ${color(cssColor)}
     ${cursor('pointer')}
     .o-icon-menu-svg {
+      width: 100%;
+      height: 100%;
       display: inline-block;
       fill: currentColor;
     }

@@ -3,6 +3,7 @@ import styled, { css } from 'styled-components';
 import { alignItems } from '../../styles/alignment';
 import { display } from '../../styles/display';
 import { addClassname } from '../../utils/style';
+import { color } from '../../styles/typography';
 import { IconProps } from './typings';
 import { marginLeft, marginRight } from '../../styles/spacing';
 import { getIconDivProps } from './util';
@@ -23,7 +24,7 @@ export default styled(IconComponent)`
   ${({
     width = '16px',
     height = '16px',
-    color: cssColor = 'currentColor',
+    color: cssColor = 'inherit',
     marginLeft: ml = '0',
     marginRight: mr = '0',
   }) => css`
@@ -33,9 +34,12 @@ export default styled(IconComponent)`
     ${marginRight(mr)}
     ${display('flex')};
     ${alignItems('center')};
+    ${color(cssColor)}
     .o-icon-hide-svg {
+      width: 100%;
+      height: 100%;
       display: inline-block;
-      fill: ${cssColor};
+      fill: currentColor;
     }
   `}
 `;

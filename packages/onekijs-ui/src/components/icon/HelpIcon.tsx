@@ -34,6 +34,8 @@ export default styled(IconComponent)`
     ${alignItems('center')};
     ${color(cssColor)}
     .o-icon-help-svg {
+      width: 100%;
+      height: 100%;
       display: inline-block;
       stroke-width: 0;
       stroke: currentColor;

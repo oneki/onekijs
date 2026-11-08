@@ -37,6 +37,8 @@ export default styled(ErrorIconComponent)`
     ${alignItems('center')};
     ${color(cssColor)}
     .o-icon-error-svg {
+      width: 100%;
+      height: 100%;
       display: inline-block;
       fill: currentColor;
     }

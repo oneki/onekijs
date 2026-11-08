@@ -37,6 +37,8 @@ export default styled(WarningIconComponent)`
     ${marginLeft(ml)}
     ${marginRight(mr)}
     .o-icon-warning-svg {
+      width: 100%;
+      height: 100%;
       display: inline-block;
       fill: currentColor;
     }

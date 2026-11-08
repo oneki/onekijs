@@ -26,7 +26,13 @@ const IconComponent: FC<IconProps> = ({ className, onClick }) => {
 };
 
 export default styled(IconComponent)`
-  ${({ width, height, color: cssColor = 'inherit', marginLeft: ml = '0', marginRight: mr = '0' }) => css`
+  ${({
+    width = '16px',
+    height = '16px',
+    color: cssColor = 'inherit',
+    marginLeft: ml = '0',
+    marginRight: mr = '0',
+  }) => css`
     width: ${width};
     height: ${height};
     ${marginLeft(ml)}
@@ -35,6 +41,8 @@ export default styled(IconComponent)`
     ${alignItems('center')};
     ${color(cssColor)}
     .o-icon-close-all-svg {
+      width: 100%;
+      height: 100%;
       fill: currentColor;
     }
   `}
