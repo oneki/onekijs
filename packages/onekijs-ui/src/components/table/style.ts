@@ -86,17 +86,20 @@ export const tableStyle: ComponentStyle<TableProps<any>> = ({ theme, fit = true 
     .o-table-actions-top {
     }
 
-    .o-table-action-top-left {
+    .o-table-action-top-left,
+    .o-table-action-bottom-left {
       ${flexGrow(1)}
     }
 
-    .o-table-action-top-center {
+    .o-table-action-top-center,
+    .o-table-action-bottom-center {
       ${flexGrow(1)}
       ${display('flex')}
       ${justifyContent('center')}
     }
 
-    .o-table-action-top-right {
+    .o-table-action-top-right,
+    .o-table-action-bottom-right {
       ${flexGrow(1)}
       ${display('flex')}
       ${justifyContent('flex-end')}

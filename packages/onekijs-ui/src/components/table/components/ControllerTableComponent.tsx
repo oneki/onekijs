@@ -213,8 +213,8 @@ const ControllerTableComponent: React.FC<ControllerTableProps> = ({
               />
               {footer && <FooterComponent columns={columns} className={footerClassName} />}
             </div>
+            <ToolbarBottomComponent />
           </div>
-          <ToolbarBottomComponent />
         </TableConfigContext.Provider>
       </TableStateContext.Provider>
     </TableServiceContext.Provider>

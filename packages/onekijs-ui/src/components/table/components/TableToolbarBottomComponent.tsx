@@ -9,7 +9,7 @@ const TableToolbarBottomComponent: React.FC = () => {
       <div className="o-table-action-bottom-center">
         {ToolbarBottomCenterComponent && <ToolbarBottomCenterComponent />}
       </div>
-      <div className="o-table-action-bottom-center">
+      <div className="o-table-action-bottom-right">
         {ToolbarBottomRightComponent && <ToolbarBottomRightComponent />}
       </div>
     </div>
