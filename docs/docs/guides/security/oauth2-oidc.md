@@ -42,8 +42,9 @@ Both use PKCE and `state` by default.
    saves the token, loads the security context from the `userinfoEndpoint`, schedules the refresh of the token if it has a
    `refresh_token`, and redirects the user to the page that required the login.
 
-The callback URL is the `loginCallbackRoute` of the IDP, or the path of the login page followed by `/callback`. It must be
-registered as an allowed redirect URI at the provider: set `loginCallbackRoute` explicitly.
+The callback URL is the `loginCallbackRoute` of the IDP, or `settings.routes.loginCallback`, or else the path of the login
+page followed by `/callback`. It must be registered as an allowed redirect URI at the provider: set `loginCallbackRoute`
+explicitly.
 
 ## With your server: oidc_server
 

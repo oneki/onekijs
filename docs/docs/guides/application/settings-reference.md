@@ -44,7 +44,7 @@ The routes of the application that Oneki.js navigates to.
 | Key | Default | Description |
 | --- | ------- | ----------- |
 | `routes.login` | `'/login'` | Where the default error component of `secure()` sends a user who is not logged in. |
-| `routes.loginCallback` | `'/login/callback'` | Not read by the current version: the callback route of a login is the `loginCallbackRoute` of the identity provider, or the current path followed by `/callback`. |
+| `routes.loginCallback` | not set | The route the identity provider redirects to after an external login, unless it has a `loginCallbackRoute`. Not set: the path of the login page followed by `/callback`. |
 | `routes.logout` | `'/logout'` | Where the user is sent when another tab logs in with another identity provider (`persist: 'localStorage'` only), unless the identity provider has a `logoutRoute`. |
 | `routes.logoutCallback` | `'/logout/callback'` | The route the identity provider redirects to after an external logout, unless it has a `logoutCallbackRoute`. |
 | `routes.home` | `'/'` | Where the user is sent after a logout, and after a login when there is no previous page to go back to. |

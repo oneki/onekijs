@@ -122,9 +122,8 @@ const settings: AppSettings = {
 export default settings;
 ```
 
-The values above are the defaults. `routes.loginCallback` (`/login/callback`) also exists in the default settings, but
-the login doesn't read it: the callback route of a login is the `loginCallbackRoute` of the IDP, or the path of the login
-page followed by `/callback`.
+The values above are the defaults. The callback route of a login is the `loginCallbackRoute` of the IDP, or
+`routes.loginCallback` if you set it, or else the path of the login page followed by `/callback` (`/login/callback`).
 
 ## The pages of this guide
 

@@ -122,7 +122,8 @@ export default function ChooseLoginPage() {
 ```
 
 `/login/form` calls `useLogin()` (the IDP `default`) and `/login/google` calls `useLogin('google')`. With the default
-callback route (the login route followed by `/callback`), the callback page of Google is `/login/google/callback`.
+callback route (the login route followed by `/callback`, when neither the IDP has a `loginCallbackRoute` nor the
+settings a `routes.loginCallback`), the callback page of Google is `/login/google/callback`.
 
 ## Where the user goes next
 

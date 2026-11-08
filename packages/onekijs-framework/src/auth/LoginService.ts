@@ -106,7 +106,9 @@ export default class LoginService extends DefaultLocalService<LoginState> {
       yield this.authService.clear(undefined, undefined, identity, idp.name);
 
       // get the loginCallback route the settings
-      const redirectUri = absoluteUrl(idp.loginCallbackRoute || `${router.pathname}/callback`);
+      const redirectUri = absoluteUrl(
+        idp.loginCallbackRoute || get(settings, 'routes.loginCallback') || `${router.pathname}/callback`,
+      );
       if (!isExternal(idp)) {
         throw Error(`IDP type ${idp.type} is not valid for an external authentication`);
       }
@@ -280,7 +282,9 @@ export default class LoginService extends DefaultLocalService<LoginState> {
             const body: AnonymousObject = {
               grant_type: 'authorization_code',
               client_id: idp.clientId,
-              redirect_uri: absoluteUrl(idp.loginCallbackRoute || `${router.pathname}`),
+              redirect_uri: absoluteUrl(
+                idp.loginCallbackRoute || get(settings, 'routes.loginCallback') || `${router.pathname}`,
+              ),
               code: params.code,
               scope: idp.scope,
             };

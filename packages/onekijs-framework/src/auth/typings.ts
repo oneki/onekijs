@@ -175,7 +175,7 @@ export interface IdpSettings extends AnonymousObject {
   /**
    * The route of the login callback page: the `redirect_uri` sent to the identity provider.
    *
-   * @defaultValue the path of the login page followed by /callback
+   * @defaultValue settings.routes.loginCallback, or else the path of the login page followed by /callback
    */
   loginCallbackRoute?: string;
   /**

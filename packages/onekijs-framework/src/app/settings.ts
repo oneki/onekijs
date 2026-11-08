@@ -75,7 +75,7 @@ export const defaultSettings = {
   },
   routes: {
     login: '/login',
-    loginCallback: '/login/callback',
+    // loginCallback: no default, the callback of a login is the path of the login page followed by /callback
     logout: '/logout',
     logoutCallback: '/logout/callback',
     home: '/',
