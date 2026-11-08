@@ -22,6 +22,9 @@ const ColComponent: FCC<ColProps> = ({ className, size, xs, sm, md, lg, xl, offs
   if (xl !== undefined) {
     classNames.unshift(`o-col-xl-${xl}`);
   }
+  if (offset !== undefined) {
+    classNames.push(`o-col-offset-${offset}`);
+  }
 
   return <div className={addClassname(classNames.join(' '), className)} {...props}></div>;
 };

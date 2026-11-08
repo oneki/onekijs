@@ -5,12 +5,13 @@ import { alignItems } from '../../styles/alignment';
 import { display } from '../../styles/display';
 import { flexDirection, flexWrap } from '../../styles/flex';
 import { boxSizing } from '../../styles/interactivity';
-import { width } from '../../styles/size';
+import { widthFormatter } from '../../styles/size';
 import { marginBottom, marginLeft, marginRight, marginTop, marginX, marginY } from '../../styles/spacing';
 import { ComponentStyle, TLength, Theme } from '../../styles/typings';
+import { cssProperty } from '../../utils/style';
 import { ColProps, RowProps } from './typings';
 
-const getColWidths = (gap: Property.Width, theme: Theme) => {
+const getColWidths = (gap: Property.Width, reverse: boolean, theme: Theme) => {
   const getContent = (size: number, variant?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'): string => {
     const content = `{ flex: 0 0 calc((100% / 12) * ${size}  - ${gap}); max-width: calc((100% / 12) * ${size}  - ${gap}); }`;
     if (variant) {
@@ -21,13 +22,25 @@ const getColWidths = (gap: Property.Width, theme: Theme) => {
     }
   };
   const colWidths: string[] = [];
-  ([undefined, 'sm', 'md', 'lg', 'xl'] as any).forEach((variant?: 'sm' | 'md' | 'lg' | 'xl') => {
+  ([undefined, 'xs', 'sm', 'md', 'lg', 'xl'] as any).forEach((variant?: 'xs' | 'sm' | 'md' | 'lg' | 'xl') => {
     for (let i = 1; i <= 12; i++) {
       colWidths.push(getContent(i, variant));
     }
   });
+  // the offset is added to the half gap of the column (the margins are relative to the width of the row)
+  const marginStart = reverse ? 'margin-right' : 'margin-left';
+  for (let i = 1; i <= 11; i++) {
+    colWidths.push(`& > .o-col-offset-${i} { ${marginStart}: calc((100% / 12) * ${i} + ${gap} / 2); }`);
+  }
   return colWidths.join(' ');
 };
+
+// The row starts gapX/2 before its container (negative left margin): it is gapX wider to end gapX/2 after it, so the
+// half gaps around the columns are outside the container on both sides
+const rowWidth = (gapX: string) =>
+  cssProperty<Property.Width<TLength>>('width', (value, theme) =>
+    gapX === '0px' ? widthFormatter(value, theme) : `calc(${widthFormatter(value, theme)} + ${gapX})`,
+  );
 
 const formatSize = (value: TLength | undefined, defaultValue: string): string => {
   return value === undefined ? defaultValue : value === 0 ? '0px' : value;
@@ -75,7 +88,7 @@ export const rowStyle: ComponentStyle<RowProps> = ({
     ${alignItems(align)}
     ${boxSizing('border-box')}
     ${flexDirection(reverse ? 'row-reverse' : 'row')}
-    ${width(w, variantWidth)}
+    ${rowWidth(gapXStr)(w, variantWidth)}
     ${marginLeft(`calc(${marginLeftStr} - ${gapXStr}/2)`)}
     ${marginRight(`calc(${marginRightStr} - ${gapXStr}/2)`)}
     ${marginTop(`calc(${marginTopStr} - ${gapYStr}/2)`)}
@@ -84,10 +97,13 @@ export const rowStyle: ComponentStyle<RowProps> = ({
       ${marginX(`calc(${gapXStr}/2)`)}
       ${marginY(`calc(${gapYStr}/2)`)}
     }
-    ${(props) => getColWidths(gapXStr, props.theme)}
+    ${(props) => getColWidths(gapXStr, reverse, props.theme)}
   `;
 };
 
 export const colStyle: ComponentStyle<ColProps> = () => {
-  return css``;
+  // the width of a column includes its padding, whatever the global styles of the theme
+  return css`
+    ${boxSizing('border-box')}
+  `;
 };

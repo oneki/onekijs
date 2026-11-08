@@ -9,7 +9,7 @@ export type CssProperty<T> = (
   variants?: AnonymousObject,
 ) => ReturnType<typeof css> | ReturnType<typeof css>[];
 export type Formatter<T> = (value: T, theme: DefaultTheme) => string;
-export type Media = 'all' | 'sm' | 'md' | 'lg' | 'xl';
+export type Media = 'all' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 export enum ColorKeys {
   white = 'white',
   lightest = 'lightest',

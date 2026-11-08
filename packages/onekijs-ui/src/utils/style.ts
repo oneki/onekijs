@@ -99,6 +99,7 @@ export const toCss = <T>(
 
   const responsives: AnonymousObject = {
     all: {},
+    xs: {},
     sm: {},
     md: {},
     lg: {},

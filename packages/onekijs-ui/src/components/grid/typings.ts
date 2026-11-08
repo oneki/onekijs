@@ -29,7 +29,7 @@ export type RowProps = Omit<React.InputHTMLAttributes<HTMLDivElement>, 'width'> 
    */
   width?: Property.Width<TLength>;
   /**
-   * Not supported: the width of the row has no `xs` variant. Use `width`
+   * The width of the row when the window is at least as wide as the `xs` breakpoint of the theme (576px)
    */
   xs?: Property.Width<TLength>;
   /**
@@ -88,12 +88,12 @@ export type RowProps = Omit<React.InputHTMLAttributes<HTMLDivElement>, 'width'> 
 
 export type ColProps = Omit<React.InputHTMLAttributes<HTMLDivElement>, 'size'> & {
   /**
-   * The number of columns (out of 12) taken by the column on all screens, unless a breakpoint prop (`sm`, `md`,
-   * `lg`, `xl`) says otherwise
+   * The number of columns (out of 12) taken by the column on all screens, unless a breakpoint prop (`xs`, `sm`,
+   * `md`, `lg`, `xl`) says otherwise
    */
   size: GridSize;
   /**
-   * Not supported: the grid has no `xs` variant. Use `size` for the smallest screens
+   * The number of columns taken when the window is at least 576px wide (the `xs` breakpoint of the theme)
    */
   xs?: GridSize;
   /**
@@ -113,7 +113,7 @@ export type ColProps = Omit<React.InputHTMLAttributes<HTMLDivElement>, 'size'> &
    */
   xl?: GridSize;
   /**
-   * Not supported: the prop is accepted but ignored. Use an empty `Col` to leave space
+   * The number of columns (out of 12) left empty before the column
    */
   offset?: GridSize;
 };

@@ -23,7 +23,7 @@ const sizeFormatter = (type: 'width' | 'height', value: SizePropertyTheme, theme
   return pxFormatter(value, theme);
 };
 
-const widthFormatter: Formatter<SizePropertyTheme> = (value, theme) => {
+export const widthFormatter: Formatter<SizePropertyTheme> = (value, theme) => {
   return sizeFormatter('width', value, theme);
 };
 

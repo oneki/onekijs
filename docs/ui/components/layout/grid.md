@@ -52,11 +52,8 @@ The row wraps: when the sizes of the columns exceed 12, the next columns start a
 ## Gaps
 
 `gap` is the space between the columns. `gapX` (between the columns of a line) and `gapY` (between the lines) override
-it. The width of a column takes the gap into account, so 12 columns still fit on a line.
-
-:::caution
-With a gap, the last column of a line stops one `gapX` before the right edge of the row (see the example below).
-:::
+it. The width of a column takes the gap into account, so 12 columns still fit on a line, and the first and last columns
+of a line touch the edges of the row.
 
 ```tsx live
 import { Col, Row } from 'onekijs-ui';
@@ -78,12 +75,13 @@ export default function Example() {
 
 ## Responsive sizes
 
-`sm`, `md`, `lg` and `xl` set the size of a column when the window is at least as wide as the breakpoint of the theme.
-`size` is the size on the smallest screens, and each breakpoint overrides the previous ones (mobile first).
+`xs`, `sm`, `md`, `lg` and `xl` set the size of a column when the window is at least as wide as the breakpoint of the
+theme. `size` is the size on the smallest screens, and each breakpoint overrides the previous ones (mobile first).
 
 | Prop   | Applies when the window is at least | Breakpoint of the theme |
 | ------ | ----------------------------------- | ----------------------- |
 | `size` | always                              |                         |
+| `xs`   | 576px                               | `theme.breakpoints.xs`  |
 | `sm`   | 768px                               | `theme.breakpoints.sm`  |
 | `md`   | 992px                               | `theme.breakpoints.md`  |
 | `lg`   | 1200px                              | `theme.breakpoints.lg`  |
@@ -115,8 +113,6 @@ narrower than 768px, so the cards are stacked: click on **StackBlitz** to open t
 :::
 
 The breakpoints come from the theme (`theme.breakpoints`): change them in the theme to change the grid.
-
-`xs` exists in the types of `Col` and `Row` but has no effect: use `size` for the smallest screens.
 
 ## Alignment and order
 
@@ -158,10 +154,9 @@ export default function Example() {
 }
 ```
 
-## Leaving an empty space
+## Offset
 
-`Col` has no working offset (the `offset` prop is accepted but ignored). To leave an empty space, add an empty
-column:
+`offset` leaves empty columns before a column: `offset={3}` starts the column after 3 of the 12 columns.
 
 ```tsx live
 import { Col, Row } from 'onekijs-ui';
@@ -171,25 +166,34 @@ const cell = { padding: 12, background: 'rgba(0, 114, 163, 0.12)', border: '1px 
 export default function Example() {
   return (
     <Row gap="8px">
-      <Col size={3} />
-      <Col size={6}>
-        <div style={cell}>Centered, size=6</div>
+      <Col size={6} offset={3}>
+        <div style={cell}>Centered, size=6 offset=3</div>
+      </Col>
+      <Col size={4}>
+        <div style={cell}>size=4</div>
+      </Col>
+      <Col size={4} offset={4}>
+        <div style={cell}>size=4 offset=4</div>
       </Col>
     </Row>
   );
 }
 ```
 
+The offset is the same on all screens. To change it with the width of the window, use an empty `Col` with responsive
+sizes instead.
+
 ## Margins and width
 
 `margin`, `marginX`, `marginY`, `marginTop`, `marginBottom`, `marginLeft` and `marginRight` set the margins of the
-row: the most specific prop wins. `width` (`100%` by default) sets its width, and `sm`, `md`, `lg`, `xl` on a `Row`
-set its width from a breakpoint.
+row: the most specific prop wins. `width` (`100%` by default) sets its width, and `xs`, `sm`, `md`, `lg`, `xl` on a
+`Row` set its width from a breakpoint.
 
 ## Customization
 
 `Row` and `Col` are styled components: extend them with styled-components. The row has the class `o-row`, and each
-column the classes `o-col` and `o-col-<size>` (plus `o-col-<breakpoint>-<size>` for the responsive sizes).
+column the classes `o-col` and `o-col-<size>` (plus `o-col-<breakpoint>-<size>` for the responsive sizes and
+`o-col-offset-<offset>` for the offset).
 
 ```tsx live
 import styled from 'styled-components';
@@ -239,9 +243,9 @@ export default function Example() {
 | `sm` | `Property.Width<TLength>` |  | The width of the row when the window is at least as wide as the `sm` breakpoint of the theme (768px) |
 | `width` | `Property.Width<TLength>` | `'100%'` | The width of the row |
 | `xl` | `Property.Width<TLength>` |  | The width of the row when the window is at least as wide as the `xl` breakpoint of the theme (1850px) |
-| `xs` | `Property.Width<TLength>` |  | Not supported: the width of the row has no `xs` variant. Use `width` |
+| `xs` | `Property.Width<TLength>` |  | The width of the row when the window is at least as wide as the `xs` breakpoint of the theme (576px) |
 
-Also accepts the attributes of the native element (`DOMAttributes`).
+Also accepts the attributes of the native element (`InputHTMLAttributes`).
 <!-- props:end -->
 
 ### Col
@@ -251,13 +255,13 @@ Also accepts the attributes of the native element (`DOMAttributes`).
 | ---- | ---- | ------- | ----------- |
 | `lg` | `GridSize` |  | The number of columns taken when the window is at least 1200px wide (the `lg` breakpoint of the theme) |
 | `md` | `GridSize` |  | The number of columns taken when the window is at least 992px wide (the `md` breakpoint of the theme) |
-| `offset` | `GridSize` |  | Not supported: the prop is accepted but ignored. Use an empty `Col` to leave space |
-| `size` | `GridSize` |  | **Required.** The number of columns (out of 12) taken by the column on all screens, unless a breakpoint prop (`sm`, `md`, `lg`, `xl`) says otherwise |
+| `offset` | `GridSize` |  | The number of columns (out of 12) left empty before the column |
+| `size` | `GridSize` |  | **Required.** The number of columns (out of 12) taken by the column on all screens, unless a breakpoint prop (`xs`, `sm`, `md`, `lg`, `xl`) says otherwise |
 | `sm` | `GridSize` |  | The number of columns taken when the window is at least 768px wide (the `sm` breakpoint of the theme) |
 | `xl` | `GridSize` |  | The number of columns taken when the window is at least 1850px wide (the `xl` breakpoint of the theme) |
-| `xs` | `GridSize` |  | Not supported: the grid has no `xs` variant. Use `size` for the smallest screens |
+| `xs` | `GridSize` |  | The number of columns taken when the window is at least 576px wide (the `xs` breakpoint of the theme) |
 
-Also accepts the attributes of the native element (`DOMAttributes`).
+Also accepts the attributes of the native element (`InputHTMLAttributes`).
 <!-- props:end -->
 
 ## Related
