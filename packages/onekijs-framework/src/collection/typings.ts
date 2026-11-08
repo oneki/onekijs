@@ -184,8 +184,7 @@ export type CollectionItemAdapter<T, I extends Item<T>> = (data: T | undefined, 
  */
 export interface CollectionOptions<T, I extends Item<T>> {
   /**
-   * Entries to mark as active at creation. Note: not applied by `useCollection` in the current version, call
-   * `setActive('value', entries)` after the creation.
+   * Entries to mark as active at creation (the entries are matched by id). Later changes: `setActive('value', entries)`.
    */
   active?: T[];
   /**
@@ -220,8 +219,7 @@ export interface CollectionOptions<T, I extends Item<T>> {
    */
   dataKey?: string;
   /**
-   * Entries to mark as disabled at creation. Note: not applied by `useCollection` in the current version, call
-   * `setDisabled('value', entries)` after the creation.
+   * Entries to mark as disabled at creation (the entries are matched by id). Later changes: `setDisabled('value', entries)`.
    */
   disabled?: T[];
   /**
@@ -239,8 +237,7 @@ export interface CollectionOptions<T, I extends Item<T>> {
    */
   hasMoreKey?: string;
   /**
-   * Entries to mark as highlighted at creation. Note: not applied by `useCollection` in the current version, call
-   * `setHighlighted('value', entries)` after the creation.
+   * Entries to mark as highlighted at creation (the entries are matched by id). Later changes: `setHighlighted('value', entries)`.
    */
   highlighted?: T[];
   /**
@@ -306,8 +303,7 @@ export interface CollectionOptions<T, I extends Item<T>> {
    */
   searcher?: QuerySearcher<T>;
   /**
-   * Entries to mark as selected at creation. Note: not applied by `useCollection` in the current version, call
-   * `setSelected('value', entries)` after the creation.
+   * Entries to mark as selected at creation (the entries are matched by id). Later changes: `setSelected('value', entries)`.
    */
   selected?: T[];
   /**
@@ -355,6 +351,10 @@ export interface CollectionState<T, I extends Item<T>> extends FetchState {
   hasMore?: boolean;
   hasMoreKey: string;
   highlighted?: string[];
+  /**
+   * The `active`, `disabled`, `highlighted` and `selected` options, applied when the collection is created
+   */
+  initialMeta?: Pick<CollectionOptions<T, I>, 'active' | 'disabled' | 'highlighted' | 'selected'>;
   items?: (I | undefined)[];
   method?: HttpMethod;
   mutateUrl?: boolean;

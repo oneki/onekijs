@@ -367,13 +367,13 @@ export default function Example() {
 
 ## Props
 
-<!-- props:start TreeProps exclude=treeItemClassName,selected,fetchOnce -->
+<!-- props:start TreeProps exclude=treeItemClassName,fetchOnce -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `adapter` | `TreeItemAdapter<T>` |  | Builds the item from its data: `id`, `text`, `children`, `icon`, `type`, `expanded`, ... By default, these are the properties of the same name of the data |
 | `animate` | `boolean` | `true` | Animates the expansion and the collapse of a folder |
 | `className` | `string` |  |  |
-| `controller` | `CollectionProxy<T, I, S, C>` |  | A controller created by `useTreeController`. It holds the items: `dataSource`, `adapter` and `fetchOnce` are then ignored |
+| `controller` | `CollectionProxy<T, I, S, C>` |  | A controller created by `useTreeController`. It holds the items: `dataSource`, `adapter`, `fetchOnce` and `selected` are then ignored |
 | `dataSource` | `string \| T[]` |  | The root items (with their `children`) |
 | `gap` | `number` | `20` | The indentation of a level, in pixels |
 | `height` | `string \| number` |  | The maximal height of the tree (`'300px'`, `300`). The items scroll inside and only the visible items are rendered (virtual scrolling) |
@@ -388,6 +388,7 @@ export default function Example() {
 | `onUnselect` | `TreeItemHandler<T, I>` |  | Called when the user clicks on an item that is selected, in place of the default behaviour (the item is unselected) |
 | `paddingLeft` | `number` | `0` | A space before each item, in pixels (added to the indentation) |
 | `paddingRight` | `number` | `0` | A space after each item, in pixels |
+| `selected` | `T[]` |  | The items selected at creation (their data, matched by id). Ignored when a `controller` is given |
 | `TreeIconComponent` | `React.FC<TreeItemProps<T, I>>` |  | Renders the icon of an item. By default, the `icon` of the item, or a folder / file icon |
 | `TreeItemComponent` | `React.FC<TreeItemProps<T, I>>` |  | Replaces the component that renders an item (the toggler and the content, indented by level) |
 | `TreeItemContentComponent` | `React.FC<TreeItemProps<T, I>>` |  | Replaces the content of an item (icon and text). Receives the item and must call `onClick` to keep the selection working |

@@ -108,6 +108,7 @@ export default class CollectionService<
     this._setQuery(this._parseLocation(this.state.router.location), false);
 
     this.initDb(this.state.dataSource);
+    this._initMeta();
 
     if (this.state.local === undefined) {
       this.state.local = this.state.dataSource === undefined || Array.isArray(this.state.dataSource);
@@ -1308,6 +1309,17 @@ export default class CollectionService<
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _indexUid(item: I, _context?: AnonymousObject): void {
     this._uidIndex[item.uid] = item;
+  }
+
+  _initMeta(): void {
+    // the active, disabled, highlighted and selected options
+    const initialMeta = this.state.initialMeta || {};
+    (['active', 'disabled', 'highlighted', 'selected'] as const).forEach((field) => {
+      const entries = initialMeta[field];
+      if (entries && entries.length > 0) {
+        this._setByMeta(field, 'value', entries);
+      }
+    });
   }
 
   _isFiltered(query: Query): boolean {

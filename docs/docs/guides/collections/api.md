@@ -29,18 +29,18 @@ function useCollection<T = any>(
 <!-- props:start CollectionOptions -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `active` | `T[]` |  | Entries to mark as active at creation. Note: not applied by `useCollection` in the current version, call `setActive('value', entries)` after the creation. |
+| `active` | `T[]` |  | Entries to mark as active at creation (the entries are matched by id). Later changes: `setActive('value', entries)`. |
 | `adapter` | `ItemAdapter<T>` |  | Converts a data entry into the metadata of its item: `id` (unique key), `text` (searched by `search` and displayed by the UI components), `selected`, `disabled`, ... By default, the `id` and `text` are the `id` and `text` properties of the data, or the data itself for a string or a number. |
 | `autoload` | `boolean` | `true` | Loads a remote collection when the component mounts. With `false`, the collection waits for a call to `initialLoad()`. |
 | `brokerable` | `boolean` |  | The collection is not ready until a broker (`DefaultCollectionBroker`) subscribes it and sends it its data source and query. |
 | `comparator` | `QuerySortComparator<T>` | `defaultComparator` | Compares two data entries for `sort('asc' \| 'desc')` (local collections only). The default comparator is case-insensitive for strings. |
 | `comparators` | `AnonymousObject<QuerySortComparator<T>>` |  | Named comparators, referenced by the `comparator` property of a `sortBy` (local collections only). |
 | `dataKey` | `string` | `'data'` | The property of the server response that contains the array of entries (when the response is an object). |
-| `disabled` | `T[]` |  | Entries to mark as disabled at creation. Note: not applied by `useCollection` in the current version, call `setDisabled('value', entries)` after the creation. |
+| `disabled` | `T[]` |  | Entries to mark as disabled at creation (the entries are matched by id). Later changes: `setDisabled('value', entries)`. |
 | `fetcher` | `CollectionFetcher<T>` |  | Replaces the function that sends the request (`asyncHttp`). It receives the URL, the method, the body and the fetch options (with the serialized query in `query`). |
 | `fetchOnce` | `boolean` |  | Fetches the whole remote collection once (without the paging parameters) and then filters, sorts and searches it locally. |
 | `hasMoreKey` | `string` | `'has_more'` | The property of the server response that indicates if more entries are available (`true` / `false`). |
-| `highlighted` | `T[]` |  | Entries to mark as highlighted at creation. Note: not applied by `useCollection` in the current version, call `setHighlighted('value', entries)` after the creation. |
+| `highlighted` | `T[]` |  | Entries to mark as highlighted at creation (the entries are matched by id). Later changes: `setHighlighted('value', entries)`. |
 | `initialFields` | `string[]` |  | The initial fields: the server is asked to return only these properties (`fields=a,b`). A local collection keeps only these properties. |
 | `initialFilter` | `QueryFilter \| QueryFilterCriteria \| QueryFilterOrCriteria[]` |  | The initial filter: a criteria (`{ field, operator, value }`), an array of criterias / filters (combined with `and`) or a filter (`{ operator: 'and' \| 'or', criterias }`). |
 | `initialLimit` | `number` |  | The initial number of entries requested to the server (paging). Ignored by a local collection. |
@@ -55,7 +55,7 @@ function useCollection<T = any>(
 | `onQuerySuccess` | `(result: I[]) => I[]` |  | Called with the items returned by a query (local or remote). The returned items replace them. |
 | `queryEngine` | `QueryEngine<T, I>` |  | Replaces the engine that filters, searches and sorts a local collection (`defaultQueryEngine`). |
 | `searcher` | `QuerySearcher<T>` | `'i_like'` | How `search` matches an item of a local collection: an operator applied to the `text` of the item (`i_like`, `sw`, ...) or a function `(data, search) => boolean`. |
-| `selected` | `T[]` |  | Entries to mark as selected at creation. Note: not applied by `useCollection` in the current version, call `setSelected('value', entries)` after the creation. |
+| `selected` | `T[]` |  | Entries to mark as selected at creation (the entries are matched by id). Later changes: `setSelected('value', entries)`. |
 | `serializer` | `QuerySerializer` | `defaultSerializer` | Converts the query into the query parameters sent to the server. |
 | `throttle` | `number` |  | Minimal number of milliseconds between two requests to the server (the requests in between are dropped, the last one is sent). |
 | `totalKey` | `string` | `'total'` | The property of the server response that contains the total number of entries (all pages). |

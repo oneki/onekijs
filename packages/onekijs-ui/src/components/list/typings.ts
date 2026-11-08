@@ -14,6 +14,7 @@ export type ArrayListProps<T = any, I extends ListItem<T> = ListItem<T>> = ListC
   adapter?: ListItemAdapter<T>;
   dataSource: T[] | string;
   fetchOnce?: boolean;
+  selected?: T[];
 };
 
 export type ListBodyProps<
@@ -241,8 +242,8 @@ export type ListProps<
    */
   adapter?: ListItemAdapter<T>;
   /**
-   * A controller created by `useListController`. It holds the items: `dataSource`, `adapter` and `fetchOnce` are
-   * then ignored
+   * A controller created by `useListController`. It holds the items: `dataSource`, `adapter`, `fetchOnce` and
+   * `selected` are then ignored
    */
   controller?: CollectionProxy<T, I, S, C>;
   /**
@@ -255,6 +256,10 @@ export type ListProps<
    * @defaultValue false
    */
   fetchOnce?: boolean;
+  /**
+   * The items selected at creation (their data, matched by id). Ignored when a `controller` is given
+   */
+  selected?: T[];
 };
 
 export type ListState<T, I extends ListItem<T> = ListItem<T>> = CollectionState<T, I>;

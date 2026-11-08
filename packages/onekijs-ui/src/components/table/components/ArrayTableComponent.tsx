@@ -16,6 +16,7 @@ const ArrayTableComponent: FC<ArrayTableProps> = (props) => {
   const controller = useTableController(dataSource, props.columns, {
     adapter: props.adapter,
     fetchOnce: props.fetchOnce,
+    selected: props.selected,
   });
 
   useEffect(() => {

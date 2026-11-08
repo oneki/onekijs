@@ -85,13 +85,10 @@ your own components. Each list has four methods, which target the items `by` the
 `target` is one value or an array. Read the lists in `collection.state.selected` (and `active`, `highlighted`,
 `disabled`): arrays of `uid`.
 
-:::note
-The `selected`, `active`, `highlighted` and `disabled` options of `useCollection` are not applied in the current
-version: set the initial lists with the methods, in an effect, as below.
-:::
+The `selected`, `active`, `highlighted` and `disabled` options of `useCollection` set the initial lists: arrays of
+entries, matched by id (for a remote collection, the entries are marked when they are loaded).
 
 ```tsx live height=260
-import { useEffect } from 'react';
 import { useCollection } from 'onekijs';
 
 type Fruit = { id: number; name: string };
@@ -104,12 +101,8 @@ const fruits: Fruit[] = [
 ];
 
 export default function Example() {
-  const collection = useCollection(fruits);
-
-  useEffect(() => {
-    // initial selection: the banana
-    collection.setSelected('id', 2);
-  }, []);
+  // initial selection: the banana
+  const collection = useCollection(fruits, { selected: [fruits[1]] });
 
   const toggle = (id: number, selected?: boolean) => {
     if (selected) collection.removeSelected('id', id);

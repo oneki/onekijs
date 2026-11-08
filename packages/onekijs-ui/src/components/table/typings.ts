@@ -639,7 +639,7 @@ export type TableProps<
   adapter?: TableItemAdapter<T>;
   /**
    * A controller created by `useTableController`. It holds the rows and the columns: `dataSource`, `columns`,
-   * `adapter` and `fetchOnce` are then ignored
+   * `adapter`, `fetchOnce` and `selected` are then ignored
    */
   controller?: CollectionProxy<T, I, S, C>;
   /**
@@ -657,6 +657,10 @@ export type TableProps<
    * @defaultValue false
    */
   fetchOnce?: boolean;
+  /**
+   * The rows selected at creation (their data, matched by id): their item has `selected: true`. The table does not
+   * display the selection (see `rowClassName`). Ignored when a `controller` is given
+   */
   selected?: T[];
 };
 

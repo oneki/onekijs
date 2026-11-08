@@ -207,8 +207,8 @@ export type TreeProps<
    */
   adapter?: TreeItemAdapter<T>;
   /**
-   * A controller created by `useTreeController`. It holds the items: `dataSource`, `adapter` and `fetchOnce` are
-   * then ignored
+   * A controller created by `useTreeController`. It holds the items: `dataSource`, `adapter`, `fetchOnce` and
+   * `selected` are then ignored
    */
   controller?: CollectionProxy<T, I, S, C>;
   /**
@@ -216,6 +216,9 @@ export type TreeProps<
    */
   dataSource?: string | T[];
   fetchOnce?: boolean;
+  /**
+   * The items selected at creation (their data, matched by id). Ignored when a `controller` is given
+   */
   selected?: T[];
 };
 

@@ -7,6 +7,7 @@ const ArrayTreeComponent = <T = any, I extends TreeItem<T> = TreeItem<T>>(props:
   const controller = useTreeController<T, I>(props.dataSource, {
     adapter: props.adapter,
     fetchOnce: props.fetchOnce,
+    selected: props.selected,
   });
   return <ControllerTreeComponent {...props} controller={controller} />;
 };

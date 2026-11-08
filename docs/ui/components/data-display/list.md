@@ -292,7 +292,7 @@ export default function Example() {
 | `adapter` | `ListItemAdapter<T>` |  | Builds the item from its data: `id`, `text` (the label displayed), `selectable`, `disabled`, ... An item can be clicked only when it is `selectable` |
 | `autoRefresh` | `number` |  | Refreshes the items every `autoRefresh` milliseconds: with a URL, the API is called again with the current query, without displaying the loading indicator |
 | `className` | `string` |  |  |
-| `controller` | `CollectionProxy<T, I, S, C>` |  | A controller created by `useListController`. It holds the items: `dataSource`, `adapter` and `fetchOnce` are then ignored |
+| `controller` | `CollectionProxy<T, I, S, C>` |  | A controller created by `useListController`. It holds the items: `dataSource`, `adapter`, `fetchOnce` and `selected` are then ignored |
 | `dataSource` | `T[] \| string` |  | The items: an array or the URL of an API that returns `{ data, total }` |
 | `fetchOnce` | `boolean` | `false` | With a URL as `dataSource`: loads all the items in one request, then filters and sorts them in the browser |
 | `follow` | `number` |  | Polls the API every `follow` milliseconds for new items (the next query starts at the current total) and appends them, like `tail -f` on a log |
@@ -316,6 +316,7 @@ export default function Example() {
 | `paddingStart` | `number` |  | Virtual scrolling: a space in pixels before the first item |
 | `parentRef` | `React.RefObject<HTMLDivElement \| null>` |  | Virtual scrolling: the element that scrolls, when it is not the list itself (e.g. a parent container) |
 | `preload` | `number` | `50` | Virtual scrolling: the number of items loaded by the first request |
+| `selected` | `T[]` |  | The items selected at creation (their data, matched by id). Ignored when a `controller` is given |
 | `style` | `React.CSSProperties` |  |  |
 | `tail` | `boolean` |  | Keeps the list scrolled to the last item when new items arrive (see `follow`), until the user scrolls up |
 | `virtual` | `boolean` | `height !== undefined` | Enables the virtual scrolling (only the visible items are rendered). By default, enabled when the list has a `height` |

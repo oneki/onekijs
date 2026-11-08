@@ -725,7 +725,7 @@ Every part of the table has a class: `o-table`, `o-table-header`, `o-table-heade
 
 ### Table
 
-<!-- props:start TableProps exclude=fit,selected,serializer -->
+<!-- props:start TableProps exclude=fit,serializer -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `adapter` | `TableItemAdapter<T>` |  | Builds the metadata of the item of a row from its data: `id`, `text`, `disabled`, ... By default, the `id` is the `id` property of the row |
@@ -734,7 +734,7 @@ Every part of the table has a class: `o-table`, `o-table-header`, `o-table-heade
 | `BodyComponent` | `React.FC<TableBodyProps<T, I>>` |  | Replaces the body of the table (the rows) |
 | `className` | `string` |  |  |
 | `columns` | `TableColumn<T, I>[]` |  | The columns of the table. Ignored when a `controller` is given |
-| `controller` | `CollectionProxy<T, I, S, C>` |  | A controller created by `useTableController`. It holds the rows and the columns: `dataSource`, `columns`, `adapter` and `fetchOnce` are then ignored |
+| `controller` | `CollectionProxy<T, I, S, C>` |  | A controller created by `useTableController`. It holds the rows and the columns: `dataSource`, `columns`, `adapter`, `fetchOnce` and `selected` are then ignored |
 | `dataSource` | `string \| T[] \| (() => T[] \| Promise<T[]>)` |  | The rows: an array, the URL of an API that returns `{ data, total }`, or a function that returns the rows (synchronously or as a promise). Ignored when a `controller` is given |
 | `ExpandedComponent` | `React.FC<TableExpandedProps<T, I>>` |  | The content displayed under a row when it is expanded. When set, the table adds a first column with a toggler to expand or collapse each row |
 | `fetchOnce` | `boolean` | `false` | With a URL as `dataSource`: loads all the rows in one request, then sorts and filters them in the browser |
@@ -766,6 +766,7 @@ Every part of the table has a class: `o-table`, `o-table-header`, `o-table-heade
 | `preload` | `number` | `50` | Virtual scrolling: the number of rows loaded by the first request |
 | `rowClassName` | `string \| ((item: I \| undefined, rowIndex: number, columns: TableColumn<T, I>[]) => string)` |  | A CSS class added to each row, or a function that returns the class of a row |
 | `RowComponent` | `React.FC<TableBodyRowProps<T, I>>` |  | Replaces the component that renders a row |
+| `selected` | `T[]` |  | The rows selected at creation (their data, matched by id): their item has `selected: true`. The table does not display the selection (see `rowClassName`). Ignored when a `controller` is given |
 | `sortable` | `boolean` | `true` | Sorts the rows when the user clicks on the title of a column. A column can override it with its own `sortable` |
 | `stripRows` | `boolean` |  | Alternates the background color of the rows |
 | `tail` | `boolean` |  | Keeps the table scrolled to the last row when new rows arrive (see `follow`), until the user scrolls up |

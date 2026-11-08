@@ -52,6 +52,12 @@ const useCollectionInitialState = <T = any, I extends Item<T> = Item<T>>(
       fetchOnce: options.fetchOnce,
       hasDataSource: dataSource !== undefined,
       hasMoreKey: options.hasMoreKey || 'has_more',
+      initialMeta: {
+        active: options.active,
+        disabled: options.disabled,
+        highlighted: options.highlighted,
+        selected: options.selected,
+      },
       limit: options.initialLimit,
       local: Array.isArray(dataOrUrl) || dataOrUrl === undefined,
       method: options.method,
