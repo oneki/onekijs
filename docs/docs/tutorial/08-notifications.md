@@ -51,7 +51,7 @@ export default function AppLayout() {
   return (
     <Dashboard>
       {/* The header stays visible on every size of screen */}
-      <DashboardHeader height="60px" collapse={false} floating={false}>
+      <DashboardHeader height="60px">
         <TopBar />
       </DashboardHeader>
       <DashboardLeft width="220px">

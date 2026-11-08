@@ -95,7 +95,7 @@ export default function AppLayout() {
   return (
     <Dashboard>
       {/* The header stays visible on every size of screen */}
-      <DashboardHeader height="60px" collapse={false} floating={false}>
+      <DashboardHeader height="60px">
         <TopBar />
       </DashboardHeader>
       <DashboardLeft width="220px">
@@ -112,9 +112,8 @@ export default function AppLayout() {
 }
 ```
 
-- By default, the header and the left panel are collapsed on a small or medium screen (less than 992px wide).
-  `collapse={false}` keeps the header visible everywhere. The left panel keeps its default: the menu icon of the header
-  opens it.
+- By default, the left panel is collapsed on a small or medium screen (less than 992px wide): the menu icon of the
+  header opens it. The header stays visible on every size of screen.
 - `Content` is a styled component: `padding('xl')` writes the `xl` spacing of the theme.
 
 The header displays the menu icon (`DashboardToggler`) and the name of the shop:

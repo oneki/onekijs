@@ -66,7 +66,7 @@ export default function Example() {
   const [page, setPage] = useState('Users');
   return (
     <Dashboard ContainerComponent={Container}>
-      <DashboardHeader height="48px" collapse={false} floating={false}>
+      <DashboardHeader height="48px">
         <Bar>
           <DashboardToggler area="left" />
           My application
@@ -103,8 +103,9 @@ The areas are:
 The dashboard takes the full height of the window (`height: 100vh`): put it at the root of your layout. To give it
 another height, extend `DashboardContainer` and pass it as `ContainerComponent`, as the examples of this page do.
 
-The examples also set `collapse={false}` and `floating={false}` on the panels that must stay visible: by default, a
-panel is collapsed on small and medium screens (see [Responsive behaviour](#responsive-behaviour)).
+The examples also set `collapse={false}` and `floating={false}` on the side panels that must stay visible: by default,
+a side panel is collapsed on small and medium screens (see [Responsive behaviour](#responsive-behaviour)). The header
+and the footer are visible on every size.
 
 :::tip
 Give a `width` to the side panels (and a `height` to the header and the footer) when they can be collapsed. With the
@@ -135,7 +136,7 @@ export default function Example() {
       <DashboardLeft width="160px" collapse={false} floating={false}>
         <Content>Left (declared first)</Content>
       </DashboardLeft>
-      <DashboardHeader height="48px" collapse={false} floating={false}>
+      <DashboardHeader height="48px">
         <Content style={{ color: 'white' }}>Header</Content>
       </DashboardHeader>
       <DashboardBody>
@@ -249,7 +250,7 @@ const Bar = styled.div`
 export default function Example() {
   return (
     <Dashboard ContainerComponent={Container}>
-      <DashboardHeader height="48px" collapse={false} floating={false}>
+      <DashboardHeader height="48px">
         <Bar>
           <DashboardToggler area="left" />
           Click on the menu icon
@@ -277,19 +278,19 @@ The dashboard has three sizes, computed from its width: `small` (less than 768px
 `large` (992px and more). Each panel has a collapsed state and a floating state for each size, so a menu can be
 open next to the body on a desktop and closed, floating, on a phone. By default:
 
-| Size | Collapsed | Floating |
-| ---- | --------- | -------- |
-| `small` | yes | yes |
-| `medium` | yes | no |
-| `large` | no | no |
+| Size | Side panel (left, right) | Header, footer |
+| ---- | ------------------------ | -------------- |
+| `small` | collapsed, floating | expanded, not floating |
+| `medium` | collapsed, not floating | expanded, not floating |
+| `large` | expanded, not floating | expanded, not floating |
 
 - `collapse` and `floating` set the value for the three sizes.
 - `collapseSmall`, `collapseMedium`, `collapseLarge`, `floatingSmall`, `floatingMedium` and `floatingLarge` set the
   value of one size, and win over `collapse` and `floating`.
 - The controller (`collapse`, `toggle`, `float`) changes the value of the current size only.
 
-These defaults also apply to the header and the footer: give them `collapse={false}` (and usually
-`floating={false}`) to keep them visible on small and medium screens.
+The header and the footer stay visible on every size: give them `collapseSmall` (or `collapse`) to hide them on a
+phone.
 
 ```tsx
 <DashboardLeft width="240px" collapseLarge={false} floatingLarge={false}>
@@ -558,12 +559,12 @@ const theme = {
 | `collapse` | `boolean` |  | The initial collapsed state of the panel on every size of dashboard. Overridden by `collapseSmall`, `collapseMedium` and `collapseLarge` |
 | `collapseHeight` | `string \| 0` | `0` | The height of the panel when it is collapsed. With `0`, a collapsed panel slides out of the dashboard |
 | `collapseLarge` | `boolean` | `false` | The initial collapsed state of the panel when the dashboard is at least 992px wide |
-| `collapseMedium` | `boolean` | `true` | The initial collapsed state of the panel when the dashboard is between 768px and 991px wide |
-| `collapseSmall` | `boolean` | `true` | The initial collapsed state of the panel when the dashboard is less than 768px wide |
+| `collapseMedium` | `boolean` | `false` | The initial collapsed state of the panel when the dashboard is between 768px and 991px wide |
+| `collapseSmall` | `boolean` | `false` | The initial collapsed state of the panel when the dashboard is less than 768px wide |
 | `floating` | `boolean` |  | Displays the panel over the body instead of next to it, on every size of dashboard. Overridden by `floatingSmall`, `floatingMedium` and `floatingLarge` |
 | `floatingLarge` | `boolean` | `false` | Displays the panel over the body when the dashboard is at least 992px wide |
 | `floatingMedium` | `boolean` | `false` | Displays the panel over the body when the dashboard is between 768px and 991px wide |
-| `floatingSmall` | `boolean` | `true` | Displays the panel over the body when the dashboard is less than 768px wide |
+| `floatingSmall` | `boolean` | `false` | Displays the panel over the body when the dashboard is less than 768px wide |
 | `height` | `string \| 0` | `'auto'` | The height of the panel (`'60px'`). `auto` uses the height of the content |
 | `maxHeight` | `string \| 0` |  | The maximum height of the expanded panel (`'200px'`), also when it is resized |
 | `minHeight` | `string \| 0` |  | The minimum height of the expanded panel (`'40px'`), also when it is resized |

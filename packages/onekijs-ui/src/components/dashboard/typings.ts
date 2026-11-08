@@ -78,9 +78,29 @@ type DashboardHorizontalProps = {
    * The minimum height of the expanded panel (`'40px'`), also when it is resized
    */
   minHeight?: string | 0;
+  /**
+   * The initial collapsed state of the panel when the dashboard is less than 768px wide
+   *
+   * @defaultValue false
+   */
+  collapseSmall?: boolean;
+  /**
+   * The initial collapsed state of the panel when the dashboard is between 768px and 991px wide
+   *
+   * @defaultValue false
+   */
+  collapseMedium?: boolean;
+  /**
+   * Displays the panel over the body when the dashboard is less than 768px wide
+   *
+   * @defaultValue false
+   */
+  floatingSmall?: boolean;
 };
 
-export type DashboardHorizontalPanelProps = StylableProps & DashboardSidePanelProps & DashboardHorizontalProps & {
+export type DashboardHorizontalPanelProps = StylableProps &
+  Omit<DashboardSidePanelProps, 'collapseSmall' | 'collapseMedium' | 'floatingSmall'> &
+  DashboardHorizontalProps & {
   /**
    * Internal: set by `DashboardHeader` and `DashboardFooter`
    */
