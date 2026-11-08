@@ -1,11 +1,11 @@
 import { DateRangeAdapter } from '../typings';
-import { dateToString } from '../util';
+import { dateToString, stringToDate } from '../util';
 
 export const dateRangeAdapter = {
     fromDateRange: (range) => {
       return {
-        from: range?.from === null ? null : new Date(range.from),
-        to: range?.to === null ? null : new Date(range.to),
+        from: range?.from === null ? null : stringToDate(range.from),
+        to: range?.to === null ? null : stringToDate(range.to),
         label: range?.label,
       };
     },

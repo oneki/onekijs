@@ -1,12 +1,30 @@
 import { AnonymousObject } from 'onekijs-framework';
 import { DateQuickRange, DateStringRange, DefaultQuickRange } from './typings';
 
+/**
+ * Converts a string of a picker (`YYYY-MM-DD` or `YYYY-MM-DD HH:mm:ss`) into a date in the time zone of the browser.
+ * Note: `new Date('YYYY-MM-DD')` is midnight UTC, the day before west of UTC
+ */
+export const stringToDate = (value: string): Date => {
+  const match = value.trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/);
+  if (!match) return new Date(value);
+  const [, year, month, day, hour = '0', minute = '0', second = '0'] = match;
+  return new Date(Number(year), Number(month) - 1, Number(day), Number(hour), Number(minute), Number(second));
+};
+
+/**
+ * Removes the time of a string formatted as `YYYY-MM-DD HH:mm:ss` (the value of a picker without time)
+ */
+export const removeTime = (value: string | null): string | null => {
+  return value ? value.trim().split(' ')[0] : value;
+};
+
 export const dateToString = (d: Date | string | (() => Date)): string => {
   if (typeof d === 'function') {
     d = d();
   }
   if (typeof d === 'string') {
-    d = new Date(d);
+    d = stringToDate(d);
   }
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(
     2,

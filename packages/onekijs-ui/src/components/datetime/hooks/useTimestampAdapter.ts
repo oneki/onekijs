@@ -1,10 +1,10 @@
 import { useRef } from 'react';
 import { DateAdapter, TimestampFormat } from '../typings';
-import { dateToString } from '../util';
+import { dateToString, stringToDate } from '../util';
 
 export const toTimestamp = (date: string | undefined | null, format: TimestampFormat): number | null => {
   if (!date) return null;
-  const d = new Date(date);
+  const d = stringToDate(date);
   if (isNaN(d as any)) return null;
   const timestamp = d.getTime();
   return format === 'milliseconds' ? timestamp : Math.floor(timestamp / 1000);

@@ -1,6 +1,6 @@
 import React from 'react';
 import { DatePickerType, DateRangePickerProps, PickerComponentProps } from '../typings';
-import { toDateRange } from '../util';
+import { removeTime, toDateRange } from '../util';
 import PickerComponent from './PickerComponent';
 import { timestampMilliSecondRangeAdapter } from '../hooks/useTimestampRangeAdapter';
 import { dateRangeAdapter } from '../hooks/useDateRangeAdapter';
@@ -32,7 +32,8 @@ const DateRangePickerComponent: React.FC<DateRangePickerProps> = (props) => {
   if (externalValue) {
     if (_adapter) {
       const { from, to, label } = _adapter.toDateRange(externalValue);
-      value = `${from || ''} to ${to || ''}`;
+      // the adapters return a time (00:00:00): the picker has none
+      value = `${removeTime(from) || ''} to ${removeTime(to) || ''}`;
       valueLabel = label;
     } else {
       value = `${externalValue.from || ''} to ${externalValue.to || ''}`;

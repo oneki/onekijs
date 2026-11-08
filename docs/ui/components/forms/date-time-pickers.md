@@ -307,6 +307,10 @@ export default function Example() {
 `'date'` and `'timestamp'` are also available as hooks and objects, to share them or to choose the unit of the
 timestamps:
 
+- `useDateAdapter()` (or the object `dateAdapter`): the `'date'` adapter of `DatePicker` and `DateTimePicker`,
+- `useTimestampAdapter('seconds')` (or the objects `timestampSecondAdapter`, `timestampMilliSecondAdapter`,
+  `timestampAdapter(format)`): the `'timestamp'` adapter of `DatePicker` and `DateTimePicker`, in seconds or in
+  milliseconds (default),
 - `useDateRangeAdapter()` (or the object `dateRangeAdapter`): the `'date'` adapter of the range pickers,
 - `useTimestampRangeAdapter('seconds')` (or the objects `timestampSecondRangeAdapter`,
   `timestampMilliSecondRangeAdapter`, `timestampRangeAdapter(format)`): the `'timestamp'` adapter of the range pickers,
@@ -362,13 +366,8 @@ export default function Example() {
 }
 ```
 
-:::caution
-
-With a `DatePicker` or a `DateRangePicker` (without time), the `'date'` and `'timestamp'` adapters convert the day to
-midnight UTC, not to midnight in the time zone of the browser, and the input then displays the time. Use them with the
-pickers that have a time (`DateTimePicker`, `DateTimeRangePicker`), or write your own adapter.
-
-:::
+With a picker without time (`DatePicker`, `DateRangePicker`), the `'date'` and `'timestamp'` adapters give midnight
+in the time zone of the browser.
 
 ## In a form
 

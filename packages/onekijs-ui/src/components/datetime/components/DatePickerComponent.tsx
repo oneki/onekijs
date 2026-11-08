@@ -3,6 +3,7 @@ import { DatePickerProps, DatePickerType, PickerComponentProps } from '../typing
 import PickerComponent from './PickerComponent';
 import { timestampMilliSecondAdapter } from '../hooks/useTimestampAdapter';
 import { dateAdapter } from '../hooks/useDateAdapter';
+import { removeTime } from '../util';
 
 const type: DatePickerType = {
   date: true,
@@ -25,9 +26,10 @@ const DatePickerComponent: React.FC<DatePickerProps> = (props) => {
       }
     : undefined;
 
+  // the adapters return a time (00:00:00): the picker has none
   let value: PickerComponentProps['value'] = externalValue
     ? _adapter
-      ? _adapter.toDate(externalValue)
+      ? removeTime(_adapter.toDate(externalValue))
       : externalValue
     : null;
 
