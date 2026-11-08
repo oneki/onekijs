@@ -97,13 +97,6 @@ export function useRule(
           toArray(r.enable_validator).forEach((validator) => {
             form.enableValidator(validator.field, validator.name);
           });
-        } else {
-          toArray(r.disable_validator).forEach((validator) => {
-            form.enableValidator(validator.field, validator.name);
-          });
-          toArray(r.enable_validator).forEach((validator) => {
-            form.disableValidator(validator.field, validator.name);
-          });
           toArray(r.add_filter).forEach((fieldFilter) => {
             const controller = controllerRegistry?.getController(fieldFilter.field);
             if (controller && controller.addFilter) {
@@ -122,6 +115,13 @@ export function useRule(
                 controller.removeFilter(filterId);
               });
             }
+          });
+        } else {
+          toArray(r.disable_validator).forEach((validator) => {
+            form.enableValidator(validator.field, validator.name);
+          });
+          toArray(r.enable_validator).forEach((validator) => {
+            form.disableValidator(validator.field, validator.name);
           });
         }
       };
