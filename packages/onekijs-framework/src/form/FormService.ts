@@ -896,8 +896,9 @@ export default class FormService<T extends object = any> extends DefaultService<
   onMount(): void {
     if (this.initializing) {
       this.initializing = false;
-      this.setMetadatas(this.defaultMetadata);
+      // the values first: the metadata (visible, disabled) validate the fields again, with their value
       this.setValues(this.defaultValues);
+      this.setMetadatas(this.defaultMetadata);
     }
   }
 
