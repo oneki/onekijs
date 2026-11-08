@@ -129,7 +129,8 @@ const useTranslation = (
 
   const T = useCallback<FC<TranslationProps>>(
     ({ alias, count, children }) => {
-      return t(<React.Fragment>{children}</React.Fragment>, alias, count) as any;
+      // the variables ({{ count }}) are objects: they are read by t, never rendered
+      return t(<React.Fragment>{children as React.ReactNode}</React.Fragment>, alias, count) as any;
     },
     [t],
   );

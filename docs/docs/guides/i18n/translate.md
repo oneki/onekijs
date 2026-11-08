@@ -38,8 +38,7 @@ when a key has no translation (see [Set up internationalization](./setup.md#writ
 
 ## Variables
 
-Write a variable as `{{ name }}` in the JSX, wrapped in a fragment: `<>{{ name }}</>`. In the key and in the
-translations, it is written `{{name}}`:
+Write a variable as `{{ name }}` in the JSX. In the key and in the translations, it is written `{{name}}`:
 
 ```tsx title="src/components/Hello.tsx"
 import { useTranslation } from 'onekijs';
@@ -49,7 +48,7 @@ export default function Hello({ name }: { name: string }) {
   // key: "Hello {{name}}, welcome back!"
   return (
     <p>
-      <T>Hello <>{{ name }}</>, welcome back!</T>
+      <T>Hello {{ name }}, welcome back!</T>
     </p>
   );
 }
@@ -61,8 +60,10 @@ export default function Hello({ name }: { name: string }) {
 }
 ```
 
-`{{ name }}` is an object (`{ name: name }`): this is how `<T>` knows the name of the variable. The fragment keeps
-TypeScript happy (an object is not a valid React child) and doesn't change the key.
+`{{ name }}` is an object (`{ name: name }`): this is how `<T>` knows the name of the variable. TypeScript accepts it
+directly in `<T>`; inside another element (`<b>`), wrap it in a fragment, `<b><>{{ name }}</></b>`, because an object is
+not a valid React child. A fragment doesn't change the key: `<>{{ name }}</>` also works directly in `<T>`, and the JSX
+given to `t()` is a fragment, `t(<>Hello {{ name }}</>)`.
 
 A string expression (`<T>{product.name}</T>`) is not a variable: its value becomes part of the key. Use it for texts
 that come from your data and are in the translation files. Use a variable for a number.
@@ -111,7 +112,7 @@ export default function CartSummary({ count }: { count: number }) {
   return (
     <p>
       <T count={count}>
-        There is <>{{ count }}</> item in your cart
+        There is {{ count }} item in your cart
       </T>
     </p>
   );
@@ -141,7 +142,7 @@ export default function Footer({ year }: { year: number }) {
   return (
     <footer>
       <T alias="copyright">
-        © <>{{ year }}</> My Company. All rights reserved.
+        © {{ year }} My Company. All rights reserved.
       </T>
       <a href="/legal" title={t('', 'legal:notice-title')}>
         <T alias="legal:notice">Legal notice</T>
@@ -259,6 +260,7 @@ const [T, t, locale, loading] = useTranslation(namespaces?);
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `alias` | `string` |  | The key of the translation, instead of the content of `<T>`. It can be prefixed by a namespace (`products:title`); the namespace must be one of those passed to `useTranslation`. |
+| `children` | `TranslationNode` |  | The text to translate. A variable is written as an object: `<T>{{ count }} items</T>` (key: `{{count}} items`). |
 | `count` | `number` | `1` | A number used to choose between the singular and the plural form: the key `plural::<key>` is used when `count` is greater than 1, `singular::<key>` (or else `<key>`) when it is 1. |
 <!-- props:end -->
 

@@ -1,3 +1,11 @@
+import { ReactNode } from 'react';
+import { AnonymousObject } from '../types/object';
+
+/**
+ * The content of the `<T>` component: texts, elements, and variables written as objects (`{{ count }}`)
+ */
+export type TranslationNode = ReactNode | AnonymousObject | TranslationNode[];
+
 /** The props of the `<T>` component returned by `useTranslation` */
 export interface TranslationProps {
   /**
@@ -12,6 +20,10 @@ export interface TranslationProps {
    * @defaultValue 1
    */
   count?: number;
+  /**
+   * The text to translate. A variable is written as an object: `<T>{{ count }} items</T>` (key: `{{count}} items`).
+   */
+  children?: TranslationNode;
 }
 
 /**
