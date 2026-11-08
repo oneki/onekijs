@@ -132,7 +132,7 @@ export async function verify(
         alg = { name: 'HMAC', hash: { name: 'SHA-384' } };
         break;
       case 'HS512':
-        alg = { name: 'HMAC', hash: { name: 'SHA-384' } };
+        alg = { name: 'HMAC', hash: { name: 'SHA-512' } };
         break;
       case 'RS384':
         alg = { name: 'RSASSA-PKCS1-v1_5', hash: { name: 'SHA-384' } };
@@ -156,7 +156,7 @@ export async function verify(
         alg = { name: 'ECDSA', hash: { name: 'SHA-384' }, namedCurve: 'P-384' };
         break;
       case 'ES512':
-        alg = { name: 'ECDSA', hash: { name: 'SHA-512' }, namedCurve: 'P-512' };
+        alg = { name: 'ECDSA', hash: { name: 'SHA-512' }, namedCurve: 'P-521' };
         break;
       case 'A256CMAC':
         alg = { name: 'AES-CMAC', length: 256 };
