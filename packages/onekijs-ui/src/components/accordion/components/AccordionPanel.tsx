@@ -29,7 +29,7 @@ const AccordionPanel: FCC<AccordionPanelProps<any>> = ({
         service.expand(panel.uid);
         router.push(link);
       }
-    } else if (panel.active) {
+    } else if (panel.expanded) {
       service.collapse(panel.uid);
     } else {
       service.expand(panel.uid);
@@ -66,8 +66,12 @@ const AccordionPanel: FCC<AccordionPanelProps<any>> = ({
   }
 
   return (
-    <div className={`o-accordion-panel${panel.active ? ' o-accordion-panel-active' : ''}`}>
-      <Component title={title} active={panel.active} onClick={toggle} link={link} />
+    <div
+      className={`o-accordion-panel${panel.active ? ' o-accordion-panel-active' : ''}${
+        panel.expanded ? ' o-accordion-panel-expanded' : ''
+      }`}
+    >
+      <Component title={title} active={panel.active} expanded={!!panel.expanded} onClick={toggle} link={link} />
       <CSSTransition
         in={panel.expanded}
         nodeRef={contentRef}
@@ -80,7 +84,9 @@ const AccordionPanel: FCC<AccordionPanelProps<any>> = ({
         onEntering={onEntering}
         onEntered={onEntered}
       >
-        <div ref={contentRef}>{<div className="o-accordion-content">{children}</div>}</div>
+        <div ref={contentRef} className="o-accordion-content-container">
+          {<div className="o-accordion-content">{children}</div>}
+        </div>
       </CSSTransition>
     </div>
   );

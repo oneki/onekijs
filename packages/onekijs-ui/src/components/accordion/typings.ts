@@ -53,6 +53,11 @@ export type AccordionPanelTitleProps<T = string> = {
    */
   active: boolean;
   /**
+   * Indicates that the content of the panel is displayed. With `multiExpand`, several panels can be expanded but
+   * only one is active
+   */
+  expanded?: boolean;
+  /**
    * Listener that is called when the user clicks on the title
    */
   onClick: AnyFunction;
@@ -133,10 +138,11 @@ export type AccordionProps = {
   animate?: number;
   /**
    * `push` means that the height of an accordion panel is derived from the height of its content
-   * `pushToBottom` means that the height of the accordion panel is the remaining space given by the accordion's container after removing the space taken by the other accordion panel titles (does not work if multiExpand is true)
-   * Not supported in this version: the value is stored but ignored, the accordion always behaves as `push`
+   * `pushToBottom` means that the accordion takes the height of its container: the expanded panel takes the remaining
+   * space after the titles of the other panels (and scrolls if its content is higher). With `multiExpand`, the
+   * expanded panels share this space
    *
-   * @defaultValue push
+   * @defaultValue 'push'
    */
   mode?: 'push' | 'pushToBottom';
 };

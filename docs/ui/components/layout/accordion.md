@@ -68,8 +68,8 @@ export default function Example() {
 
 ## Several panels expanded
 
-With `multiExpand`, expanding a panel does not collapse the others. The active panel (highlighted, with an open
-arrow) is the last one expanded.
+With `multiExpand`, expanding a panel does not collapse the others. The active panel (highlighted) is the last one
+expanded, and every expanded panel has an open arrow.
 
 ```tsx live height=320
 import { Accordion, AccordionPanel } from 'onekijs-ui';
@@ -91,10 +91,39 @@ export default function Example() {
 }
 ```
 
-:::note
-A click on the title of the active panel collapses it. A click on an expanded panel that is not the active one makes
-it active: a second click collapses it.
-:::
+A click on the title of an expanded panel collapses it, whether it is the active one or not.
+
+## Filling the height of the container
+
+With `mode="pushToBottom"`, the accordion takes the height of its container, and the expanded panel takes the space
+left by the titles of the other panels: the titles of the next panels stay at the bottom, and the content scrolls if it
+is higher. The container needs a height. With `multiExpand`, the expanded panels share the space.
+
+```tsx live height=340
+import { Accordion, AccordionPanel } from 'onekijs-ui';
+
+export default function Example() {
+  return (
+    <div style={{ height: 300 }}>
+      <Accordion mode="pushToBottom" border>
+        <AccordionPanel title="Inbox" initialActive>
+          {Array.from({ length: 20 }, (_, i) => (
+            <p key={i}>Message {i + 1}</p>
+          ))}
+        </AccordionPanel>
+        <AccordionPanel title="Archive">
+          <p>3 messages</p>
+        </AccordionPanel>
+        <AccordionPanel title="Trash">
+          <p>Empty</p>
+        </AccordionPanel>
+      </Accordion>
+    </div>
+  );
+}
+```
+
+The default `mode` is `push`: the height of a panel is the height of its content, and the next panels move down.
 
 ## Border and animation
 
@@ -149,8 +178,8 @@ A click on the active panel does nothing: a panel with a link is not collapsed b
 
 ## Custom title
 
-`Component` (on `AccordionPanel`) renders the title of the panel. It receives the `title`, the `active` state, the
-`link` and the `onClick` function to call. The title can be any value, not only a string: here, an object with a
+`Component` (on `AccordionPanel`) renders the title of the panel. It receives the `title`, the `active` and `expanded`
+states, the `link` and the `onClick` function to call. The title can be any value, not only a string: here, an object with a
 label and a counter.
 
 Reuse the class `o-accordion-panel-title` to keep the style of the theme.
@@ -160,10 +189,10 @@ import { Accordion, AccordionPanel, AccordionPanelTitleProps, Tag, TogglerIcon }
 
 type Title = { label: string; count: number };
 
-function TitleWithCount({ title, active, onClick }: AccordionPanelTitleProps<Title>) {
+function TitleWithCount({ title, expanded, onClick }: AccordionPanelTitleProps<Title>) {
   return (
     <div className="o-accordion-panel-title" onClick={onClick}>
-      <TogglerIcon open={active} />
+      <TogglerIcon open={expanded} />
       <span style={{ flexGrow: 1 }}>{title.label}</span>
       <Tag>{title.count}</Tag>
     </div>
@@ -210,8 +239,8 @@ const theme = {
 ### Styles
 
 `Accordion` is a styled component: extend it with styled-components. Its elements have the classes
-`o-accordion-container`, `o-accordion-panel` (plus `o-accordion-panel-active` for the active one),
-`o-accordion-panel-title` and `o-accordion-content`.
+`o-accordion-container`, `o-accordion-panel` (plus `o-accordion-panel-active` for the active one and
+`o-accordion-panel-expanded` for the expanded ones), `o-accordion-panel-title` and `o-accordion-content`.
 
 ```tsx live height=200
 import styled from 'styled-components';
@@ -241,13 +270,14 @@ export default function Example() {
 
 ### Accordion
 
-<!-- props:start AccordionProps exclude=mode -->
+<!-- props:start AccordionProps -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `animate` | `number` | `150` | The animation duration when a panel is expanded or collapse A value of 0 disables the animation |
 | `border` | `boolean` | `false` | a flag to indicate whether the border of the accordion is visible or not |
 | `className` | `string` |  | A CSS class name that is attached to the accordion root element Multiple class names must be separated by spaces |
 | `Component` | `FCC<Omit<AccordionProps, 'Component'>>` | `AccordionComponent` | The unstyled component that is used to render the accordion |
+| `mode` | `'push' \| 'pushToBottom'` | `'push'` | `push` means that the height of an accordion panel is derived from the height of its content `pushToBottom` means that the accordion takes the height of its container: the expanded panel takes the remaining space after the titles of the other panels (and scrolls if its content is higher). With `multiExpand`, the expanded panels share this space |
 | `multiExpand` | `boolean` | `false` | Indicates if multiple panels can be expanded at the same time |
 <!-- props:end -->
 
@@ -271,6 +301,7 @@ The props received by the `Component` of an `AccordionPanel`:
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `active` | `boolean` |  | **Required.** Indicates that the panel is the active one |
+| `expanded` | `boolean` |  | Indicates that the content of the panel is displayed. With `multiExpand`, several panels can be expanded but only one is active |
 | `link` | `string` |  | Indicates that a click on the title should redirect the user to an URL instead of expanding a content |
 | `onClick` | `AnyFunction` |  | **Required.** Listener that is called when the user clicks on the title |
 | `title` | `T` |  | **Required.** The title that must be rendered by the Component |

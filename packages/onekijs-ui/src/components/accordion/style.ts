@@ -12,19 +12,46 @@ import {
   borderWidth,
 } from '../../styles/border';
 import { display } from '../../styles/display';
+import { flex, flexDirection } from '../../styles/flex';
 import { iconHeight, iconWidth } from '../../styles/icon';
 import { cursor } from '../../styles/interactivity';
 import { overflowY } from '../../styles/overflow';
+import { height, minHeight } from '../../styles/size';
 import { marginTop, paddingX, paddingY } from '../../styles/spacing';
 import { transitionDuration, transitionProperty, transitionTimingFunction } from '../../styles/transition';
 import { ComponentStyle } from '../../styles/typings';
 import { color, fontSize, fontWeight } from '../../styles/typography';
 import { AccordionProps } from './typings';
 
-export const accordionStyle: ComponentStyle<AccordionProps> = ({ border = false, animate = 150, theme }) => {
+export const accordionStyle: ComponentStyle<AccordionProps> = ({
+  border = false,
+  animate = 150,
+  mode = 'push',
+  theme,
+}) => {
   const t = theme.accordion;
   const bWidth = border ? t.borderWidth : 0;
   return css`
+    ${mode === 'pushToBottom' &&
+    css`
+      ${height('full')}
+      ${display('flex')}
+      ${flexDirection('column')}
+      .o-accordion-panel {
+        ${display('flex')}
+        ${flexDirection('column')}
+        ${flex('0 0 auto')}
+        ${minHeight(0)}
+      }
+      .o-accordion-panel-expanded {
+        ${flex('1 1 0')}
+        .o-accordion-content-container {
+          ${flex('1 1 auto')}
+          ${minHeight(0)}
+          ${overflowY('auto')}
+        }
+      }
+    `}
     .o-accordion-animate-enter-active,
     .o-accordion-animate-exit-active {
       ${overflowY('hidden')}
