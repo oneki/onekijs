@@ -234,7 +234,7 @@ your own services.
 | - | ---------------- | ------------------------ |
 | Routes | Declared with React Router (`<Routes>`, `<Route>`, data routers), exported by `onekijs`. | The files of the `app` directory. |
 | `<App>` | Rendered once in `main.tsx`. Creates a `BrowserRouter`. Wraps its children in `Suspense`. | Rendered in a `'use client'` provider, in a layout, inside your `Suspense`. |
-| `Link` | A React Router link. Adds the prefix of the locale. | A `next/link`. Uses the `href` as is. |
+| `Link` | A React Router link. Adds the prefix of the locale. | A `next/link`. Adds the prefix of the locale. |
 | `useParams` | The parameters of the route (React Router). | The dynamic segments of the route (see [Routing](./routing.md)). |
 | Decorators | `react({ tsDecorators: true })` in the Vite configuration. | A `.babelrc`, and `inject()` instead of constructor parameters. |
 | Server code | None: a separate API. | Route handlers and Server Components (see [Server and client components](./server-and-client-components.md)). |

@@ -160,9 +160,10 @@ export default function ProductsPage() {
 
 ## Links and locale switcher
 
-`Link` of `onekijs-next` (and `next/link`) uses its `href` as is: build it with the current locale. To change the
-locale, call `changeLocale` of the `I18nService`: it navigates to the same page with the prefix of the new locale
-(`/en/cart` → `/fr/cart`).
+`Link` of `onekijs-next` adds the prefix of the current locale to its `href`, as `router.push`: `<Link href="/cart">`
+points to `/fr/cart` on a French page, and its `locale` prop points to another locale (`next/link` uses its `href` as
+is: build it with the current locale). To change the locale, call `changeLocale` of the `I18nService`: it navigates to
+the same page with the prefix of the new locale (`/en/cart` → `/fr/cart`).
 
 ```tsx title="src/components/Navbar.tsx"
 'use client';
@@ -177,10 +178,11 @@ export default function Navbar() {
 
   return (
     <nav>
-      <Link href={`/${locale}`}>
+      {/* the prefix of the current locale is added: /en or /fr */}
+      <Link href="/">
         <T>Home</T>
       </Link>
-      <Link href={`/${locale}/cart`}>
+      <Link href="/cart">
         <T>Cart</T>
       </Link>
       {locales.map((l) => (
