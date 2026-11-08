@@ -72,7 +72,10 @@ export type ControllerTreeSelectProps<
   C extends TreeSelectController<T, I, S> = TreeSelectController<T, I, S>,
 > = ControllerSelectProps<T, I, S, C> & TreeProps<T, I, S, C>;
 
-export type FormAutoCompleteProps<T = Primitive, I extends SelectItem<T> = SelectItem<T>> = AutoCompleteProps<T, I> &
+export type FormAutoCompleteProps<T = Primitive, I extends SelectItem<T> = SelectItem<T>> = Omit<
+  AutoCompleteProps<T, I>,
+  'name'
+> &
   FormFieldProps<T> &
   FieldLayoutProps & {
     /**
@@ -90,7 +93,7 @@ export type FormAutoCompleteProps<T = Primitive, I extends SelectItem<T> = Selec
     FieldComponent?: React.FC<AutoCompleteProps<T, I>>;
   };
 
-export type FormSelectProps<T = any, I extends SelectItem<T> = SelectItem<T>> = SelectProps<T, I> &
+export type FormSelectProps<T = any, I extends SelectItem<T> = SelectItem<T>> = Omit<SelectProps<T, I>, 'name'> &
   FormFieldProps<T> &
   FieldLayoutProps & {
     /**
@@ -108,7 +111,10 @@ export type FormSelectProps<T = any, I extends SelectItem<T> = SelectItem<T>> = 
     FieldComponent?: React.FC<SelectProps<T, I>>;
   };
 
-export type FormTreeSelectProps<T = any, I extends TreeSelectItem<T> = TreeSelectItem<T>> = TreeSelectProps<T, I> &
+export type FormTreeSelectProps<T = any, I extends TreeSelectItem<T> = TreeSelectItem<T>> = Omit<
+  TreeSelectProps<T, I>,
+  'name'
+> &
   FormFieldProps<T> &
   FieldLayoutProps & {
     /**
@@ -241,7 +247,10 @@ export type SelectBroker<
   setDefaultValue: (defaultValue: T | T[] | null | undefined, subscriberId?: string) => void;
 };
 
-export type SelectConfig<T = any, I extends SelectItem<T> = SelectItem<T>> = Omit<ListConfig<T, I>, 'ItemComponent'> & {
+export type SelectConfig<T = any, I extends SelectItem<T> = SelectItem<T>> = Omit<
+  ListConfig<T, I>,
+  'ItemComponent' | 'style'
+> & {
   /**
    * Renders the dropdown in `document.body` instead of under the select (useful in a container that hides its overflow)
    *
@@ -305,7 +314,14 @@ export type SelectConfig<T = any, I extends SelectItem<T> = SelectItem<T>> = Omi
    * border. In a `FormSelect`, the status comes from the validation of the field
    */
   status?: ValidationStatus;
+  /**
+   * The `name` attribute of the input of the select. In a `FormSelect`, the name of the field
+   */
   name?: string;
+  /**
+   * The inline style of the box of the select (the input with the tokens and the icon)
+   */
+  style?: React.CSSProperties;
   /**
    * The size of the select
    *
@@ -359,6 +375,10 @@ export type SelectConfig<T = any, I extends SelectItem<T> = SelectItem<T>> = Omi
    * @defaultValue SelectOptionComponent
    */
   OptionComponent?: FC<SelectOptionProps<T, I>>;
+  /**
+   * Replaces the title displayed above the first option of a group (the options are grouped by their `group`). It
+   * receives the first option of the group (`item`)
+   */
   OptionGroupComponent?: FC<SelectOptionProps<T, I>>;
   /**
    * Replaces the content of an option (by default, its text)

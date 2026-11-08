@@ -205,6 +205,11 @@ export type ListConfig<T = any, I extends ListItem<T> = ListItem<T>> = {
    * Virtual scrolling: the element that scrolls, when it is not the list itself (e.g. a parent container)
    */
   parentRef?: React.RefObject<HTMLDivElement | null>;
+  /**
+   * Virtual scrolling: the number of items rendered (but not visible) above and below the visible items
+   *
+   * @defaultValue 1
+   */
   overscan?: number;
   /**
    * Virtual scrolling: the number of items loaded by the first request
@@ -212,6 +217,9 @@ export type ListConfig<T = any, I extends ListItem<T> = ListItem<T>> = {
    * @defaultValue 50
    */
   preload?: number;
+  /**
+   * The inline style of the list
+   */
   style?: React.CSSProperties;
   /**
    * Keeps the list scrolled to the last item when new items arrive (see `follow`), until the user scrolls up

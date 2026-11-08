@@ -19,6 +19,7 @@ const SelectInputComponent = <T, I extends SelectItem<T> = SelectItem<T>>(
     value,
     focus,
     multiple,
+    name,
     tokens,
     autoFocus,
     style,
@@ -211,6 +212,7 @@ const SelectInputComponent = <T, I extends SelectItem<T> = SelectItem<T>>(
           <span ref={autoSizeRef} className="o-select-input-auto-sizer" />
           <input
             ref={inputRef}
+            name={name}
             placeholder={placeholder}
             className="o-select-input"
             onFocus={onFocus}

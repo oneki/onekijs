@@ -286,7 +286,7 @@ export default function Example() {
 
 ## Props
 
-<!-- props:start ListProps exclude=overscan -->
+<!-- props:start ListProps -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `adapter` | `ListItemAdapter<T>` |  | Builds the item from its data: `id`, `text` (the label displayed), `selectable`, `disabled`, ... An item can be clicked only when it is `selectable` |
@@ -312,12 +312,13 @@ export default function Example() {
 | `onItemSelect` | `ListItemHandler<T, I>` |  | Called when the user clicks on an item that is not selected, in place of the default behaviour (the item is selected) |
 | `onItemUnhighlight` | `ListItemHandler<T, I>` |  | Called when the mouse leaves an item, in place of the default behaviour (`removeHighlighted`) |
 | `onItemUnselect` | `ListItemHandler<T, I>` |  | Called when the user clicks on an item that is selected, in place of the default behaviour (the item is unselected) |
+| `overscan` | `number` | `1` | Virtual scrolling: the number of items rendered (but not visible) above and below the visible items |
 | `paddingEnd` | `number` |  | Virtual scrolling: a space in pixels after the last item |
 | `paddingStart` | `number` |  | Virtual scrolling: a space in pixels before the first item |
 | `parentRef` | `React.RefObject<HTMLDivElement \| null>` |  | Virtual scrolling: the element that scrolls, when it is not the list itself (e.g. a parent container) |
 | `preload` | `number` | `50` | Virtual scrolling: the number of items loaded by the first request |
 | `selected` | `T[]` |  | The items selected at creation (their data, matched by id). Ignored when a `controller` is given |
-| `style` | `React.CSSProperties` |  |  |
+| `style` | `React.CSSProperties` |  | The inline style of the list |
 | `tail` | `boolean` |  | Keeps the list scrolled to the last item when new items arrive (see `follow`), until the user scrolls up |
 | `virtual` | `boolean` | `height !== undefined` | Enables the virtual scrolling (only the visible items are rendered). By default, enabled when the list has a `height` |
 <!-- props:end -->

@@ -320,7 +320,9 @@ accept its display props: `gap` (the indentation of a level), `paddingLeft`, `pa
 <!-- props:end -->
 
 `defaultValue` is the value of the field when the initial values of the form do not define it (default: `null`, or
-`[]` with `multiple`). `required` marks the field as mandatory and makes the select not nullable. Each validator has a
+`[]` with `multiple`). `required` marks the field as mandatory and makes the select not nullable. Unlike a
+`FormSelect`, a required tree select does not choose its first node by itself (it is usually a folder): it stays
+empty until the user chooses a node, and the `required` validator reports the error. Each validator has a
 `<validator>Message` prop to replace its error message (`requiredMessage`, `maxMessage`, ...).
 
 `FormTreeSelect` also accepts the props of `TreeSelect` (except `value` and `onChange`, controlled by the form) and the

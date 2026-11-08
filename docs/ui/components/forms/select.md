@@ -107,7 +107,8 @@ long as the adapter gives it the same id.
 ### Groups
 
 An option with a `group` (a property of the entry, or returned by the adapter) is displayed under a title. The options
-of a group must follow each other in the `dataSource`.
+of a group must follow each other in the `dataSource`. `OptionGroupComponent` replaces the title: it receives the first
+option of the group (`item`).
 
 ```tsx live height=380
 import { useState } from 'react';
@@ -486,7 +487,7 @@ export default function Example() {
 
 ### Select
 
-<!-- props:start SelectProps exclude=autoCompleteAdapter,autoRefresh,defaultValueLoading,follow,ItemContentComponent,ItemLoadingComponent,itemHeight,keyboardNavigable,LoadingComponent,mode,multiSelect,name,onItemActivate,onItemDeactivate,onItemHighlight,onItemSelect,onItemUnhighlight,onItemUnselect,OptionGroupComponent,overscan,paddingEnd,paddingStart,parentRef,style,tail,virtual -->
+<!-- props:start SelectProps exclude=autoCompleteAdapter,autoRefresh,defaultValueLoading,follow,ItemContentComponent,ItemLoadingComponent,itemHeight,keyboardNavigable,LoadingComponent,mode,multiSelect,onItemActivate,onItemDeactivate,onItemHighlight,onItemSelect,onItemUnhighlight,onItemUnselect,paddingEnd,paddingStart,parentRef,tail,virtual -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `adapter` | `SelectItemAdapter<T>` |  | Converts an entry of the `dataSource` into an option: `{ id, text, group, disabled, ... }`. By default, the `id` and the `text` are the entry itself (string or number) or its `id` and `text` properties (object) |
@@ -511,6 +512,7 @@ export default function Example() {
 | `minChars` | `number` | `0` | The number of characters to type before the options are searched and displayed |
 | `MultiOptionsComponent` | `FC<SelectOptionProps<T, I>>` | `SelectOptionComponent` | Replaces the component that renders an option when `multiple` is set (by default, a checkbox and the text) |
 | `multiple` | `boolean` | `false` | Allows several options: the value is an array, the selected options are displayed as tokens in the input |
+| `name` | `string` |  | The `name` attribute of the input of the select. In a `FormSelect`, the name of the field |
 | `NotFoundComponent` | `FC<ListNotFoundProps> \| null` |  | Displayed when there is no item |
 | `nullable` | `boolean` | `true` | Displays a cross that clears the value. When `false` and the value is empty, the select selects the default value, or the first option. `false` by default when `required` is set |
 | `onBlur` | `() => void` |  | Called when the select loses the focus |
@@ -520,7 +522,9 @@ export default function Example() {
 | `openOnFocus` | `boolean` | `false` | Opens the dropdown when the select gets the focus |
 | `OptionComponent` | `FC<SelectOptionProps<T, I>>` | `SelectOptionComponent` | Replaces the component that renders an option (single select) |
 | `OptionContentComponent` | `FC<SelectOptionProps<T, I>>` | `SelectOptionContent` | Replaces the content of an option (by default, its text) |
+| `OptionGroupComponent` | `FC<SelectOptionProps<T, I>>` |  | Replaces the title displayed above the first option of a group (the options are grouped by their `group`). It receives the first option of the group (`item`) |
 | `OptionLoadingComponent` | `FC` | `LoadingItem` | Displayed in place of an option that is loading |
+| `overscan` | `number` | `1` | Virtual scrolling: the number of items rendered (but not visible) above and below the visible items |
 | `placeholder` | `string` |  | The text displayed when the select is empty |
 | `preload` | `number` | `50` | Virtual scrolling: the number of items loaded by the first request |
 | `required` | `boolean` | `false` | Marks the select as mandatory. A required select is not `nullable` by default |
@@ -528,6 +532,7 @@ export default function Example() {
 | `searchable` | `boolean` | `true` | Lets the user type in the input to search the options. When `false`, the input only displays the selected option |
 | `size` | `TshirtSize` | `'medium'` | The size of the select |
 | `status` | `ValidationStatus` |  | The validation status: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok` color the border. In a `FormSelect`, the status comes from the validation of the field |
+| `style` | `React.CSSProperties` |  | The inline style of the box of the select (the input with the tokens and the icon) |
 | `validateValue` | `boolean` | `true` | Checks that the value is one of the options (also after a change of the options, e.g. a filter). An invalid value is replaced by the default value, or `null` |
 | `value` | `T \| T[] \| null` |  | The selected value (the entry of the `dataSource`, or the first element of a `[value, label]` tuple), or an array of values when `multiple` is set |
 <!-- props:end -->

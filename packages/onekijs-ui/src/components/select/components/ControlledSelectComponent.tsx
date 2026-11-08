@@ -83,6 +83,7 @@ const ControlledSelectComponent = <
   IconComponent,
   OptionContentComponent = SelectOptionContent,
   OptionComponent = SelectOptionComponent,
+  OptionGroupComponent,
   OptionLoadingComponent = LoadingItem,
   MultiOptionsComponent = SelectOptionComponent,
   NotFoundComponent = SelectNotFoundComponent,
@@ -93,6 +94,7 @@ const ControlledSelectComponent = <
   onFocus: forwardFocus,
   height = 220,
   multiple = false,
+  name,
   status = ValidationStatus.None,
   size = 'medium',
   nullable,
@@ -109,6 +111,7 @@ const ControlledSelectComponent = <
   required = false,
   sameWidth = true,
   overscan,
+  style,
   clickable = true,
   ListComponent = DefaultSelectListComponent,
   autoCompleteSearch = true,
@@ -137,6 +140,7 @@ const ControlledSelectComponent = <
       IconComponent,
       OptionContentComponent,
       OptionComponent,
+      OptionGroupComponent,
       OptionLoadingComponent,
       MultiOptionsComponent,
       NotFoundComponent,
@@ -147,6 +151,7 @@ const ControlledSelectComponent = <
       onFocus: forwardFocus,
       height,
       multiple,
+      name,
       status,
       size,
       nullable,
@@ -163,6 +168,7 @@ const ControlledSelectComponent = <
       defaultValueLoading,
       sameWidth,
       overscan,
+      style,
       autoCompleteSearch,
       autoCompleteAdapter,
       mode,
@@ -178,6 +184,7 @@ const ControlledSelectComponent = <
       IconComponent: service.config.IconComponent,
       OptionContentComponent: service.config.OptionContentComponent,
       OptionComponent: service.config.OptionComponent,
+      OptionGroupComponent: service.config.OptionGroupComponent,
       OptionLoadingComponent: service.config.OptionLoadingComponent,
       MultiOptionsComponent: service.config.MultiOptionsComponent,
       NotFoundComponent: service.config.NotFoundComponent,
@@ -188,6 +195,7 @@ const ControlledSelectComponent = <
       onFocus: forwardFocus,
       height,
       multiple,
+      name,
       status,
       size,
       nullable,
@@ -204,6 +212,7 @@ const ControlledSelectComponent = <
       defaultValueLoading,
       sameWidth,
       overscan,
+      style,
       autoCompleteSearch,
       autoCompleteAdapter,
       mode,
@@ -589,8 +598,6 @@ const ControlledSelectComponent = <
     [service, open, setOpen, focus, multiple, clearSearch, id],
   );
 
-  const style: React.CSSProperties = {};
-
   const classNames = addClassname(
     `o-select ${disabled ? 'o-select-disabled' : 'o-select-enabled'} o-select-size-${size} o-select-${
       open ? 'open' : 'close'
@@ -659,6 +666,7 @@ const ControlledSelectComponent = <
           multiple={multiple}
           onRemove={onRemoveToken}
           autoFocus={autoFocus}
+          name={name}
           style={style}
           nullable={nullable}
           IconComponent={IconComponent}
@@ -697,6 +705,7 @@ const ControlledSelectComponent = <
             multiSelect={multiple}
             onItemActivate={onActivate}
             optionsRef={optionsRef}
+            overscan={overscan}
             preload={preload}
             increment={increment}
           />
