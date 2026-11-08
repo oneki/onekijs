@@ -16,7 +16,8 @@ import { Tab, Tabs, useTabsController } from 'onekijs-ui';
 
 ## Basic usage
 
-Each `Tab` has a `title` and a content (its children). The first tab is active at first.
+Each `Tab` has a `title` and a content (its children). The first tab (the first one that is visible and enabled) is
+active at first.
 
 ```tsx live
 import { Tab, Tabs } from 'onekijs-ui';
@@ -87,27 +88,16 @@ export default function Example() {
 
 ## Icons
 
-`icon` is displayed before the title. It is any React node: give the icons of Oneki UI a size and a margin.
-
-The icons of Oneki UI are block elements: without the style below, the default title displays them above the title.
+`icon` is displayed before the title, on the same line. It is any React node: give the icons of Oneki UI a size.
 
 ```tsx live
-import styled from 'styled-components';
 import { FileIcon, FolderIcon, SearchIcon, Tab, Tabs } from 'onekijs-ui';
 
-// Displays the icon and the title on the same line
-const IconTabs = styled(Tabs)`
-  .o-tabs-title .o-tab {
-    display: flex;
-    align-items: center;
-  }
-`;
-
-const iconProps = { width: '14px', height: '14px', marginRight: 'xs' };
+const iconProps = { width: '14px', height: '14px' };
 
 export default function Example() {
   return (
-    <IconTabs>
+    <Tabs>
       <Tab title="Search" icon={<SearchIcon {...iconProps} />}>
         <p>Search in the documents.</p>
       </Tab>
@@ -117,30 +107,22 @@ export default function Example() {
       <Tab title="Folders" icon={<FolderIcon {...iconProps} />}>
         <p>The shared folders.</p>
       </Tab>
-    </IconTabs>
+    </Tabs>
   );
 }
 ```
 
 ## Disabled tabs
 
-A `disabled` tab cannot be activated by a click on its title. The themes do not change the look of a disabled tab:
-style it with the class `o-tab-disabled`, as below.
+A `disabled` tab cannot be activated by a click on its title. Its title is grayed out (`theme.tab.disabledFontColor`
+and `disabledCursor`).
 
 ```tsx live
-import styled from 'styled-components';
 import { Tab, Tabs } from 'onekijs-ui';
-
-const StyledTabs = styled(Tabs)`
-  .o-tab-disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-`;
 
 export default function Example() {
   return (
-    <StyledTabs>
+    <Tabs>
       <Tab title="Order">
         <p>3 products, 1,298 €.</p>
       </Tab>
@@ -150,7 +132,7 @@ export default function Example() {
       <Tab title="Delivery">
         <p>Delivered on May 12.</p>
       </Tab>
-    </StyledTabs>
+    </Tabs>
   );
 }
 ```
@@ -164,7 +146,9 @@ code. A tab is identified by its `uid`, which is its title by default.
 | ------ | ----------- |
 | `activate(uid)` | Activates a tab. |
 | `disable(uid)`, `enable(uid)` | Disables or enables a tab. |
-| `hide(uid)`, `show(uid)` | Sets the `visible` flag of a tab (see [closable tabs](#closable-tabs)). |
+| `hide(uid)`, `show(uid)` | Hides or shows the title of a tab (its `visible` flag). |
+| `close(uid)` | Hides a tab, and activates the next one if it was the active one (the close button of a [closable tab](#closable-tabs)). |
+| `remove(uid)` | Removes a tab whose `Tab` is no longer rendered (a `Tab` still rendered adds itself again at the end). |
 | `setTitle(uid, title)` | Changes the title of a tab. |
 | `setIcon(uid, icon)` | Changes the icon of a tab. |
 | `setClosable(uid, closable)` | Sets the `closable` flag of a tab. |
@@ -261,58 +245,21 @@ export default function Example() {
 
 ## Closable tabs
 
-`closable` and `visible` are stored in the state of a tab, but the default title neither displays a close button nor
-hides an invisible tab. Display them with a custom `TitleComponent`: it receives the state of the tab (`member`) and
-the `onActivate` function to call on a click, and finds the controller with `useTabsService()`.
+`closable` displays a close button after the title. A click on it hides the tab (`controller.close(uid)`) and, if it
+was the active tab, activates the next one. `controller.show(uid)` displays it again.
 
-Reuse the classes of the default title (`o-tab`, `o-tab-active` / `o-tab-inactive`, `o-tab-enabled` /
-`o-tab-disabled`, `o-tab-title`) to keep the style of the theme.
+`onAdd` (on `Tabs`) displays a `+` button after the titles, which calls it: add a `Tab` in it.
 
 ```tsx live
-import { Button, CloseIcon, Tab, TabTitleProps, Tabs, useTabsController, useTabsService } from 'onekijs-ui';
-
-function ClosableTitle({ member, onActivate }: TabTitleProps) {
-  const tabs = useTabsService();
-  if (!member.visible) return null;
-
-  const close = () => {
-    if (member.active) {
-      // Activates another visible tab before hiding the active one
-      const next = tabs.state.members.find((m) => m.uid !== member.uid && m.visible && !m.disabled);
-      if (next) tabs.activate(next.uid);
-    }
-    tabs.hide(member.uid);
-  };
-
-  const classNames = [
-    'o-tab',
-    member.active ? 'o-tab-active' : 'o-tab-inactive',
-    member.disabled ? 'o-tab-disabled' : 'o-tab-enabled',
-  ];
-  return (
-    <div className={classNames.join(' ')} style={{ display: 'flex', alignItems: 'center', gap: 8 }} onClick={() => onActivate(member)}>
-      <span className="o-tab-title">{member.title}</span>
-      {member.closable && (
-        <CloseIcon
-          width="10px"
-          height="10px"
-          onClick={(e) => {
-            e.stopPropagation();
-            close();
-          }}
-        />
-      )}
-    </div>
-  );
-}
-
-const files = ['index.ts', 'App.tsx', 'styles.css'];
+import { useState } from 'react';
+import { Button, Tab, Tabs, useTabsController } from 'onekijs-ui';
 
 export default function Example() {
   const controller = useTabsController();
+  const [files, setFiles] = useState(['index.ts', 'App.tsx', 'styles.css']);
   return (
     <>
-      <Tabs controller={controller} TitleComponent={ClosableTitle}>
+      <Tabs controller={controller} onAdd={() => setFiles([...files, `file${files.length + 1}.ts`])}>
         {files.map((file) => (
           <Tab key={file} title={file} closable>
             <p>The content of {file}.</p>
@@ -327,12 +274,55 @@ export default function Example() {
 }
 ```
 
+`visible={false}` hides the title of a tab from the start: show it with `controller.show(uid)`.
+
+### Custom title
+
+`TitleComponent` replaces the title of the tabs. It receives the state of the tab (`member`: `title`, `icon`, `active`,
+`disabled`, `visible`, `closable`, ...) and the `onActivate` function to call on a click, and finds the controller with
+`useTabsService()`. Reuse the classes of the default title (`o-tab`, `o-tab-active` / `o-tab-inactive`,
+`o-tab-enabled` / `o-tab-disabled`, `o-tab-visible` / `o-tab-hidden`, `o-tab-title`) to keep the style of the theme.
+
+```tsx live
+import { Tab, TabTitleProps, Tabs, Tag } from 'onekijs-ui';
+
+const counts: Record<string, number> = { Inbox: 12, Archive: 3 };
+
+function TitleWithCount({ member, onActivate }: TabTitleProps) {
+  const classNames = [
+    'o-tab',
+    member.active ? 'o-tab-active' : 'o-tab-inactive',
+    member.disabled ? 'o-tab-disabled' : 'o-tab-enabled',
+    member.visible ? 'o-tab-visible' : 'o-tab-hidden',
+  ];
+  return (
+    <div className={classNames.join(' ')} style={{ gap: 8 }} onClick={() => onActivate(member)}>
+      <span className="o-tab-title">{member.title}</span>
+      <Tag>{counts[member.uid]}</Tag>
+    </div>
+  );
+}
+
+export default function Example() {
+  return (
+    <Tabs TitleComponent={TitleWithCount}>
+      <Tab title="Inbox">
+        <p>12 messages</p>
+      </Tab>
+      <Tab title="Archive">
+        <p>3 messages</p>
+      </Tab>
+    </Tabs>
+  );
+}
+```
+
 ## Customization
 
 ### Theme tokens
 
 The style of the tabs comes from `theme.tab`: the colors and the font of the titles (`fontColor`, `fontSize`,
-`fontWeight`, `bgColor`, `cursor`) and their `hover*` and `active*` variants, the line under the titles
+`fontWeight`, `bgColor`, `cursor`) and their `hover*`, `active*` and `disabled*` variants, the line under the titles
 (`borderColor`, `borderStyle`, `borderWidth`, and `activeBorder*` for the active title), the paddings (`paddingX`,
 `paddingY`) and the space between the titles (`marginBefore`, `marginAfter`).
 
@@ -353,14 +343,15 @@ const theme = {
 
 `Tabs` is a styled component: extend it with styled-components. Its elements have the classes `o-tabs`,
 `o-tabs-title` (the list of titles), `o-tab` (a title, plus `o-tab-active` or `o-tab-inactive`, `o-tab-enabled` or
-`o-tab-disabled`, `o-tab-visible` or `o-tab-hidden`), `o-tab-title` and `o-tabs-content`. The content of the active
-tab also has the class `o-tab`, and the `className` of the `Tab`.
+`o-tab-disabled`, `o-tab-visible` or `o-tab-hidden`), `o-tab-icon`, `o-tab-title`, `o-tab-close`, `o-tab-add` (the
+`+` button) and `o-tabs-content`. The content of the active tab has the class `o-tab-content`, and the `className` of
+the `Tab`.
 
 ## Props
 
 ### Tabs
 
-<!-- props:start TabsProps exclude=onAdd -->
+<!-- props:start TabsProps -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `animate` | `number` | `300` | The duration (in ms) of the fade-in of the content of a tab when it is activated. Ignored when a `controller` is given: pass it to `useTabsController({ animate })` |
@@ -369,6 +360,7 @@ tab also has the class `o-tab`, and the `className` of the `Tab`.
 | `controller` | `TabsService` |  | The controller created by `useTabsController`, to activate, disable, hide or rename the tabs from your code |
 | `layout` | `'horizontal' \| 'vertical'` | `'horizontal'` | `horizontal`: the titles are above the content. `vertical`: the titles are on the left of the content |
 | `onActivate` | `(tab: TabState) => void` |  | Called when the user clicks on the title of an enabled tab. When defined, it replaces the default behaviour: the tab is not activated, call `controller.activate(tab.uid)` yourself |
+| `onAdd` | `() => void` |  | Displays a `+` button after the titles, which calls this function. Add a `Tab` in it |
 | `TitleComponent` | `React.FC<TabTitleProps>` | `TabTitle` | The component that renders the title of a tab |
 <!-- props:end -->
 
@@ -377,14 +369,14 @@ tab also has the class `o-tab`, and the `className` of the `Tab`.
 <!-- props:start TabProps -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `active` | `boolean` | `false` | Makes this tab the active one when the tabs are displayed. Without it, the first tab is active. Read once: use the controller to activate a tab afterwards |
-| `className` | `string` |  | A CSS class added to the content of the tab |
-| `closable` | `boolean` | `false` | Stored in the state of the tab (`member.closable`). The default title does not display a close button: use a custom `TitleComponent` |
-| `disabled` | `boolean` | `false` | Prevents the user from activating the tab with a click on its title |
+| `active` | `boolean` | `false` | Makes this tab the active one when the tabs are displayed. Without it, the first visible and enabled tab is active. Read once: use the controller to activate a tab afterwards |
+| `className` | `string` |  | A CSS class added to the content of the tab (`o-tab-content`) |
+| `closable` | `boolean` | `false` | Displays a close button after the title. A click on it hides the tab (`controller.close(uid)`): the next tab is activated if it was the active one |
+| `disabled` | `boolean` | `false` | Prevents the user from activating the tab with a click on its title. The title is grayed out |
 | `icon` | `ReactNode` |  | An icon displayed before the title |
 | `title` | `string` |  | **Required.** The title of the tab, displayed in the list of titles |
 | `uid` | `string` |  | The identifier of the tab, used by the controller (`controller.activate(uid)`, ...). Must be unique. Defaults to the title |
-| `visible` | `boolean` | `true` | Stored in the state of the tab (`member.visible`, changed by `controller.hide()` / `controller.show()`). The default title does not hide an invisible tab: use a custom `TitleComponent`. An invisible tab is never activated when the tabs are displayed |
+| `visible` | `boolean` | `true` | Displays the title of the tab. Changed afterwards by `controller.hide()` / `controller.show()`. An invisible tab is never activated when the tabs are displayed |
 <!-- props:end -->
 
 ### TitleComponent

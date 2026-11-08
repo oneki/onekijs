@@ -510,6 +510,8 @@ export type Theme = {
     borderStyle: Property.BorderStyle;
     borderWidth: Property.BorderWidth<TLength>;
     cursor: Property.Cursor;
+    disabledCursor: Property.Cursor;
+    disabledFontColor: ColorPropertyTheme | Property.Color;
     fontColor: ColorPropertyTheme | Property.Color;
     fontSize: FontSizePropertyTheme | Property.FontSize<TLength>;
     fontWeight: FontWeightPropertyTheme | Property.FontWeight;

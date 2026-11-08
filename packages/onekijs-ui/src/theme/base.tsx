@@ -375,6 +375,8 @@ export const baseTheme = (customTheme: Partial<Theme> = {}): Theme => {
       borderStyle: 'solid',
       borderWidth: '1px',
       cursor: 'pointer',
+      disabledCursor: 'not-allowed',
+      disabledFontColor: 'light',
       fontColor: 'inherit',
       fontSize: 'inherit',
       fontWeight: 'inherit',

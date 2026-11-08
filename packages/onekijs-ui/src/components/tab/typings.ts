@@ -1,10 +1,10 @@
-import { AnonymousObject, AnyFunction, FCC } from 'onekijs-framework';
+import { AnonymousObject, FCC } from 'onekijs-framework';
 import { ReactNode } from 'react';
 import { TabsService } from './TabsService';
 
 export type TabProps = {
   /**
-   * Makes this tab the active one when the tabs are displayed. Without it, the first tab is active. Read once: use
+   * Makes this tab the active one when the tabs are displayed. Without it, the first visible and enabled tab is active. Read once: use
    * the controller to activate a tab afterwards
    *
    * @defaultValue false
@@ -15,22 +15,21 @@ export type TabProps = {
    */
   title: string;
   /**
-   * Stored in the state of the tab (`member.visible`, changed by `controller.hide()` / `controller.show()`). The
-   * default title does not hide an invisible tab: use a custom `TitleComponent`. An invisible tab is never activated
-   * when the tabs are displayed
+   * Displays the title of the tab. Changed afterwards by `controller.hide()` / `controller.show()`. An invisible tab
+   * is never activated when the tabs are displayed
    *
    * @defaultValue true
    */
   visible?: boolean;
   /**
-   * Stored in the state of the tab (`member.closable`). The default title does not display a close button: use a
-   * custom `TitleComponent`
+   * Displays a close button after the title. A click on it hides the tab (`controller.close(uid)`): the next tab is
+   * activated if it was the active one
    *
    * @defaultValue false
    */
   closable?: boolean;
   /**
-   * Prevents the user from activating the tab with a click on its title
+   * Prevents the user from activating the tab with a click on its title. The title is grayed out
    *
    * @defaultValue false
    */
@@ -45,7 +44,7 @@ export type TabProps = {
    */
   uid?: string;
   /**
-   * A CSS class added to the content of the tab
+   * A CSS class added to the content of the tab (`o-tab-content`)
    */
   className?: string;
 };
@@ -108,9 +107,9 @@ export type TabsProps = {
    */
   controller?: TabsService;
   /**
-   * Not supported: the prop is accepted but never called
+   * Displays a `+` button after the titles, which calls this function. Add a `Tab` in it
    */
-  onAdd?: AnyFunction;
+  onAdd?: () => void;
   /**
    * `horizontal`: the titles are above the content. `vertical`: the titles are on the left of the content
    *

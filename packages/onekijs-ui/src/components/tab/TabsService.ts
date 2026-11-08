@@ -32,6 +32,21 @@ export class TabsService<
     }
   }
 
+  /**
+   * Hides a tab (the close button of a closable tab). If the tab is active, the next visible and enabled tab (or else
+   * the previous one) is activated
+   */
+  @reducer
+  close(uid: string): void {
+    const member = this.getMember(uid);
+    if (member) {
+      if (member.active) {
+        this.activateNeighbour(uid);
+      }
+      this.hide(uid);
+    }
+  }
+
   @reducer
   disable(uid: string): void {
     const member = this.getMember(uid);
@@ -67,10 +82,11 @@ export class TabsService<
   @reducer
   initMember(state: M): void {
     if (!Object.keys(this.state.membersIndex).includes(state.uid)) {
-      const firstTab = this.state.members.length === 0;
+      // without an active tab yet, the first visible and enabled tab is activated
+      const noActiveTab = this.getCurrentActiveIndex() === -1;
       this.state.membersIndex[state.uid] = this.state.members.length;
       this.state.members.push(state);
-      if (!state.disabled && state.visible && (state.active || firstTab || this.pendingActivate === state.uid)) {
+      if (!state.disabled && state.visible && (state.active || noActiveTab || this.pendingActivate === state.uid)) {
         this.activate(state.uid);
       }
     }
@@ -88,8 +104,19 @@ export class TabsService<
   @reducer
   remove(uid: string): void {
     const index = this.state.membersIndex[uid];
-    delete this.state.membersIndex[uid];
+    if (index === undefined) return;
+    if (this.state.members[index].active) {
+      this.activateNeighbour(uid);
+    }
+    if (this.state.active === uid) {
+      this.state.active = undefined;
+    }
     this.state.members.splice(index, 1);
+    delete this.state.membersIndex[uid];
+    // the tabs after the removed one move one position back
+    this.state.members.forEach((m, i) => {
+      this.state.membersIndex[m.uid] = i;
+    });
   }
 
   @reducer
@@ -161,6 +188,17 @@ export class TabsService<
     const member = this.getMember(uid);
     if (member) {
       member.touching = true;
+    }
+  }
+
+  protected activateNeighbour(uid: string): void {
+    const index = this.state.membersIndex[uid];
+    const candidates = this.state.members
+      .slice(index + 1)
+      .concat(this.state.members.slice(0, index).reverse())
+      .filter((m) => m.visible && !m.disabled);
+    if (candidates[0]) {
+      this.activate(candidates[0].uid);
     }
   }
 

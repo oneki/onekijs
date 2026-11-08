@@ -6,7 +6,13 @@ import { useTabsState } from '../hooks/useTabsState';
 import { TabsProps, TabState } from '../typings';
 import TabTitle from './TabTitle';
 
-const TabsContainer: FCC<Omit<TabsProps, 'Component'>> = ({ className, children, TitleComponent = TabTitle, onActivate }) => {
+const TabsContainer: FCC<Omit<TabsProps, 'Component'>> = ({
+  className,
+  children,
+  TitleComponent = TabTitle,
+  onActivate,
+  onAdd,
+}) => {
   const classNames = addClassname('o-tabs', className);
   const state = useTabsState();
   const service = useTabsService();
@@ -29,6 +35,11 @@ const TabsContainer: FCC<Omit<TabsProps, 'Component'>> = ({ className, children,
         {state.members.map((tab) => {
           return <TitleComponent key={tab.uid} member={tab} onActivate={activate} />;
         })}
+        {onAdd && (
+          <div className="o-tab o-tab-add o-tab-inactive o-tab-enabled" onClick={() => onAdd()}>
+            <span className="o-tab-title">+</span>
+          </div>
+        )}
       </div>
       <div className="o-tabs-content">{children}</div>
     </div>

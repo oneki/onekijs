@@ -38,6 +38,8 @@ export const tabsStyle: ComponentStyle<TabsProps> = ({ layout = 'horizontal', th
     }
 
     .o-tab {
+      ${display('flex')}
+      ${alignItems('center')}
       ${paddingX(t.paddingX)}
       ${paddingY(t.paddingY)}
       ${marginBeforeFn(t.marginBefore)}
@@ -65,6 +67,24 @@ export const tabsStyle: ComponentStyle<TabsProps> = ({ layout = 'horizontal', th
       }
       &.o-tab-enabled {
         ${cursor(t.cursor)}
+      }
+      &.o-tab-inactive.o-tab-disabled {
+        ${cursor(t.disabledCursor)}
+        ${color(t.disabledFontColor)}
+        ${borderColorFn('transparent', { hover: 'transparent' })}
+        ${backgroundColor(t.bgColor, { hover: t.bgColor })}
+      }
+      &.o-tab-hidden {
+        ${display('none')}
+      }
+      .o-tab-icon {
+        ${display('flex')}
+        ${alignItems('center')}
+        ${marginRight('xs')}
+      }
+      .o-tab-close {
+        ${marginLeft('sm')}
+        ${cursor('pointer')}
       }
     }
 

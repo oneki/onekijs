@@ -63,7 +63,7 @@ const Tab: FCC<TabProps> = ({
       onEnter={onEnterWithRef}
       onEntering={onEntering}
     >
-      <div ref={tabRef} className={addClassname('o-tab', className)}>
+      <div ref={tabRef} className={addClassname('o-tab-content', className)}>
         {children}
       </div>
     </CSSTransition>
