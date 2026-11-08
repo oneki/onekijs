@@ -54,11 +54,21 @@ export default class I18nService extends DefaultGlobalService {
     // TODO description options
     const { settings } = this.context;
     const nsToFetch = namespaces.filter((ns) => !get(this.state, `i18n.fetching.${locale}.${ns}`, false));
+    let error: unknown;
     try {
       yield this.setFetchingTranslations(true, locale, nsToFetch);
       const results: AnonymousObject[] = yield all(
         nsToFetch.map((ns) => {
-          return call(asyncGet, this.getLocaleUrl(locale, ns, settings), options);
+          return call(async () => {
+            try {
+              return await asyncGet(this.getLocaleUrl(locale, ns, settings), options);
+            } catch (e) {
+              // a namespace that cannot be loaded is considered as loaded without translations (the texts fall
+              // back to their source): otherwise, it would be requested again and again
+              error = error ?? e;
+              return {};
+            }
+          });
         }),
       );
       const translations: AnonymousObject = {};
@@ -66,12 +76,15 @@ export default class I18nService extends DefaultGlobalService {
       yield this.setTranslations(translations, locale); // to update the store and trigger a re-render.
       yield this.setFetchingTranslations(false, locale, nsToFetch);
     } catch (e) {
+      error = e;
       yield this.setFetchingTranslations(false, locale, nsToFetch);
+    }
+    if (error) {
       const onError = options.onError;
       if (onError) {
-        yield onError(e);
+        yield onError(error);
       } else {
-        yield this.notificationService.error(e);
+        yield this.notificationService.error(error);
       }
     }
   }

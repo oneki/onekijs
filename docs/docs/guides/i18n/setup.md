@@ -115,7 +115,8 @@ export default function ProductsPage() {
 
 A key is searched in the namespaces in the order they are given, then in `common`. A file is loaded once per locale,
 the first time a component needs it. Since `common` is always loaded, create a `common.json` for every locale, even an
-empty one (`{}`): a file that cannot be loaded is reported as an error notification.
+empty one (`{}`): a file that cannot be loaded is reported as an error notification, and its texts are displayed
+untranslated (it is not requested again before the page is reloaded).
 
 ## Serve the files from elsewhere
 
