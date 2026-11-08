@@ -2,6 +2,10 @@ import { DefaultService, reducer, saga, SagaEffect, service } from 'onekijs-fram
 import { delay, spawn } from 'redux-saga/effects';
 import { TimerState } from './typings';
 
+/**
+ * The state of a countdown (`timeMs`, `ttlMs`, `status`), created by `useTimerController`. `start()` starts or resumes
+ * it, `stop()` pauses it, `reset()` restores the initial state (stopped) and `setTTL(ttlMs)` changes the remaining time
+ */
 @service
 export class TimerService extends DefaultService<TimerState> {
   protected initialState: TimerState | undefined;
@@ -44,6 +48,8 @@ export class TimerService extends DefaultService<TimerState> {
   protected *_run() {
     while (this.state.ttlMs >= 0 && this.state.status === 'started') {
       yield delay(100);
+      // stopped or reset during the delay
+      if (this.state.status !== 'started') break;
       const nextTTL = Math.max(0, this.state.ttlMs - 100);
       yield this.setTTL(nextTTL);
       if (nextTTL === 0) {

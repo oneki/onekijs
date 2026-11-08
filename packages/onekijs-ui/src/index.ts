@@ -374,7 +374,9 @@ export { default as ControlledTimerComponent } from './components/timer/componen
 export { default as TimerComponent } from './components/timer/components/TimerComponent';
 export { default as UncontrolledTimerComponent } from './components/timer/components/UncontrolledTimerComponent';
 export { timerStyle } from './components/timer/style';
-export { TimerProps } from './components/timer/typings';
+export { TimerService } from './components/timer/TimerService';
+export { default as useTimerController } from './components/timer/hooks/useTimerController';
+export { TimerOptions, TimerProps, TimerState, UseTimerController } from './components/timer/typings';
 export { default as Tooltip } from './components/tooltip';
 export { TooltipProps } from './components/tooltip/typings';
 export { default as Tree } from './components/tree';

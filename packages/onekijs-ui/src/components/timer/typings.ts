@@ -24,8 +24,8 @@ export type TimerProps = Partial<TimerOptions> & {
   autoStart?: boolean;
   className?: string;
   /**
-   * A timer service that holds the state of the countdown. Without it, the timer creates its own from `timeMs` and
-   * `ttlMs`
+   * A controller created by `useTimerController`: it holds the state of the countdown (`timeMs` and `ttlMs` of the
+   * timer are then ignored). Without it, the timer creates its own from `timeMs` and `ttlMs`
    */
   controller?: TimerService;
   /**

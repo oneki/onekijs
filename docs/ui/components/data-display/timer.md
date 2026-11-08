@@ -112,6 +112,48 @@ export default function Example() {
 
 `autoStart={false}` displays the timer without starting the countdown.
 
+## Controlled timer
+
+`useTimerController({ timeMs, ttlMs })` creates the state of a countdown outside of the timer: give it to the
+`controller` prop, and drive the countdown with its methods. The component that calls the hook is re-rendered as the
+time passes: `controller.state.ttlMs` is the remaining time and `controller.state.status` is `started` or `stopped`.
+
+| Method | Description |
+| ------ | ----------- |
+| `start()` | Starts the countdown, or resumes it after a `stop()`. |
+| `stop()` | Pauses the countdown. |
+| `reset()` | Restores the initial state (`ttlMs`), countdown stopped. |
+| `setTTL(ttlMs)` | Changes the remaining time. |
+
+```tsx live
+import { Button, Timer, useTimerController } from 'onekijs-ui';
+
+export default function Example() {
+  const controller = useTimerController({ timeMs: 20000 });
+  const { status, ttlMs } = controller.state;
+  return (
+    <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+      <Timer controller={controller} autoStart={false} width="48px" height="48px" />
+      <Button size="small" onClick={() => controller.start()} disabled={status === 'started'}>
+        Start
+      </Button>
+      <Button size="small" onClick={() => controller.stop()} disabled={status !== 'started'}>
+        Pause
+      </Button>
+      <Button size="small" onClick={() => controller.reset()}>
+        Reset
+      </Button>
+      <Button size="small" onClick={() => controller.setTTL(Math.min(20000, ttlMs + 5000))}>
+        +5 s
+      </Button>
+      <span>{status === 'started' ? 'running' : 'paused'}</span>
+    </div>
+  );
+}
+```
+
+`TimerService` is the class of the controller.
+
 ## Customization
 
 The timer has the class `o-timer`; its SVG `o-timer-svg`, with the elapsed circle `o-timer-svg-elapsed` (the `light`
@@ -119,11 +161,12 @@ color of the theme) and the remaining arc `o-timer-svg-remaining`; the label `o-
 
 ## Props
 
-<!-- props:start TimerProps exclude=controller -->
+<!-- props:start TimerProps -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `autoStart` | `boolean` | `true` | Starts the countdown when the timer is mounted |
 | `className` | `string` |  |  |
+| `controller` | `TimerService` |  | A controller created by `useTimerController`: it holds the state of the countdown (`timeMs` and `ttlMs` of the timer are then ignored). Without it, the timer creates its own from `timeMs` and `ttlMs` |
 | `format` | `(ttlMs: number, timeMs: number) => string \| number` | `(ttlMs) => Math.ceil(ttlMs / 1000)` | Formats the label displayed in the circle. Receives the remaining time and the total duration in milliseconds. By default, the remaining seconds, rounded up |
 | `height` | `SizePropertyTheme \| Property.Height<TLength>` | `'28px'` | The height of the timer: a size of the theme or a CSS length |
 | `thickness` | `Property.StrokeWidth<TLength>` | `'14px'` | The thickness of the circle (SVG stroke width, the circle is drawn in a 120 x 120 box) |
