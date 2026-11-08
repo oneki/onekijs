@@ -2,7 +2,7 @@ import { Link, secure, useSecurityContext, useSetting } from 'onekijs';
 import React from 'react';
 
 const UltraSecuredPage: React.FC = () => {
-  const securityContext = useSecurityContext();
+  const [securityContext] = useSecurityContext();
   const logoutUrl = useSetting<string>('routes.logout') || '#';
   return (
     <div>
