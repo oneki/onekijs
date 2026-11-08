@@ -13,6 +13,7 @@ const FieldLayoutComponent: FCC<FieldLayoutProps> = React.memo(
     className,
     description,
     help,
+    HelpComponent,
     id,
     label,
     LabelComponent = Label,
@@ -76,6 +77,7 @@ const FieldLayoutComponent: FCC<FieldLayoutProps> = React.memo(
                 required={required}
                 size={fieldSize}
                 help={help}
+                HelpComponent={HelpComponent}
               />
             </Col>
           )}
@@ -110,6 +112,7 @@ const FieldLayoutComponent: FCC<FieldLayoutProps> = React.memo(
                 description={description}
                 htmlFor={id}
                 help={help}
+                HelpComponent={HelpComponent}
                 text={label}
                 layout={fieldLayout}
                 required={required}

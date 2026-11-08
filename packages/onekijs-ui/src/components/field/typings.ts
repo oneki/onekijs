@@ -74,7 +74,10 @@ export type FieldLayoutProps = {
    */
   help?: ReactNode;
   /**
-   * Not used by the form fields: the help icon is rendered by the label (`LabelComponent`)
+   * Replaces the icon that displays `help` next to the label. It receives `content` (the `help`), `visible`, `size` and
+   * `layout`
+   *
+   * @defaultValue FieldHelp
    */
   HelpComponent?: React.FC<FieldHelpProps>;
   /**

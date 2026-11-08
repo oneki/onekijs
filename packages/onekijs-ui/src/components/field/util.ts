@@ -20,6 +20,7 @@ export const extractFieldLayoutProps = (
     'description',
     'DescriptionComponent',
     'help',
+    'HelpComponent',
     'id',
     'label',
     'LabelComponent',
