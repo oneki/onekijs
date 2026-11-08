@@ -1,6 +1,7 @@
 import { serialize } from 'cookie';
 
-export async function POST() {
+// Oneki.js calls the logout endpoint with GET (the default logoutMethod)
+export async function GET() {
   return new Response(null, {
     status: 200,
     headers: {
