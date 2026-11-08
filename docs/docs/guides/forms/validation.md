@@ -191,7 +191,8 @@ To validate a value with the server (an existing username, a valid voucher), dec
 object `{ async: true, validator }` whose `validator` returns a promise of `{ valid, message }`. While the promise is
 pending, the validation of the field is `Loading`: the form waits before submitting and the Oneki UI
 [`SubmitButton`](/ui/components/button#submit-a-form) shows a loading state. When the value changes again, the result of
-the previous call is ignored.
+the previous call is ignored. The fields are validated independently: the validations of several fields can be pending
+at the same time.
 
 ```tsx live height=300
 import { asyncGet, Form, isNullOrEmpty, useFormController, Validator } from 'onekijs';

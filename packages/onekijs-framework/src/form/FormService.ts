@@ -84,6 +84,9 @@ export default class FormService<T extends object = any> extends DefaultService<
   // use when a rule change a field that was not yet initialized
   protected placeholderFields: AnonymousObject<PlaceholderField<T>>;
 
+  // the id of the last asynchronous validation of each validator of each field
+  protected asyncValidationIds: AnonymousObject<number> = {};
+
   public config: FormConfig = {
     // eslint-disable-next-line @typescript-eslint/no-empty-function
     onSubmit: () => {},
@@ -1386,7 +1389,7 @@ export default class FormService<T extends object = any> extends DefaultService<
     }
   }
 
-  @saga(SagaEffect.Latest)
+  @saga(SagaEffect.Every)
   // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   *validateAsync(
     fieldName: NestedKeyOf<T>,
@@ -1395,7 +1398,15 @@ export default class FormService<T extends object = any> extends DefaultService<
     // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
     value: any,
   ) {
+    // the validations of the other fields (or validators) go on: only the result of a previous validation of the same
+    // validator of the same field is ignored
+    const key = JSON.stringify([fieldName, validatorName]);
+    const id = (this.asyncValidationIds[key] ?? 0) + 1;
+    this.asyncValidationIds[key] = id;
     const result: ValidationResult = yield validator(value);
+    if (this.asyncValidationIds[key] !== id) {
+      return;
+    }
     yield this.clearValidation(fieldName, validatorName, ValidationCode.Loading, false);
     if (result.valid) {
       yield this.clearValidation(fieldName, validatorName, ValidationCode.Error, true);
