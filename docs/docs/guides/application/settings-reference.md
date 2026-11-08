@@ -36,7 +36,6 @@ export default settings;
 | `contextPath` | `'/'` | The path prefix of the application in the URL. It is removed from the path before the locale is extracted from it (`location.pathcontext`, `location.pathroute`). With `onekijs`, prefer the `basename` prop of `<App>` to serve the application under a sub-path, and keep `'/'`. |
 | `logLevel` | `'info'` (not in `defaultSettings`) | The level of `useLogger()`: `'error'`, `'warning'`, `'info'`, `'debug'` or `'trace'`. The key `logLevel` of the global state, if set, has priority. See [logging](./logging.md). |
 | `server.baseUrl` | `undefined` (the origin of the page) | The prefix of the relative endpoints of the identity providers (`loginEndpoint`, `logoutEndpoint`, `userinfoEndpoint`, `authorizeEndpoint`, ...; not `tokenEndpoint` and `jwksEndpoint`). It is **not** used by `useGet`, `usePost`, `asyncGet`, ...: give them a complete URL or a path relative to the page. |
-| `router.type` | `'browser'` | Not read by the current version (`<App>` of `onekijs` always creates a `BrowserRouter`). |
 
 ## routes
 

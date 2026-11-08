@@ -73,9 +73,6 @@ export const defaultSettings = {
       max: 5,
     },
   },
-  router: {
-    type: 'browser',
-  },
   routes: {
     login: '/login',
     loginCallback: '/login/callback',
