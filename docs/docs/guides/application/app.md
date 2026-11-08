@@ -214,8 +214,9 @@ The [error boundary page](../error-handling/error-boundary.md) explains what is 
 
 ## Internationalization
 
-`initialLocale` forces the locale used at startup (by default, the locale is detected from the URL, the global state,
-the browser preferences and finally the setting `i18n.defaultLocale`). `translations` and `i18nNs` pass translations
+`initialLocale` gives the locale used at startup (by default, the locale is detected from the URL, the global state,
+the browser preferences and finally the setting `i18n.defaultLocale`). The locale of the URL and the locale chosen with
+`changeLocale` still have priority over it. `translations` and `i18nNs` pass translations
 that are already loaded (for example by a server). The [Internationalization guide](../i18n/setup.md) covers them in
 detail.
 
@@ -277,9 +278,9 @@ With Next.js, use the `basePath` option of `next.config.js`.
 | ---- | ---- | ------- | ----------- |
 | `ErrorBoundaryComponent` | `ComponentType<ErrorBoundaryComponentProps>` | `DefaultErrorBoundaryComponent` | The component displayed in place of the application when an error is thrown during the rendering. It receives the error, the React error info and the application context. The default component displays the error as JSON. |
 | `i18nNs` | `string[]` |  | The namespaces of the translations passed in `translations`. |
-| `initialLocale` | `string` |  | The locale used when the application starts. It has priority over the locale detected in the URL, the global state or the browser. By default, the locale is detected. |
+| `initialLocale` | `string` |  | The locale used when the application starts. The locale of the URL (path and domain strategies) and the locale chosen with `changeLocale` have priority over it; it has priority over the preferences of the browser. By default, the locale is detected. |
 | `initialState` | `AnyState \| Promise<AnyState>` | `{}` | The initial global state, used to create the Redux store (ignored if `store` is set). A Promise is accepted: the application is rendered once it resolves. |
-| `LoadingComponent` | `ElementType` | `DefaultLoadingComponent` | The component displayed while a lazy component is loading (the fallback of the `<Suspense>` of `<App>` of `onekijs`), and while the `settings` or `initialState` promises are pending. The default component displays "LOADING ...". |
+| `LoadingComponent` | `ElementType` | `DefaultLoadingComponent` | The component displayed while a lazy component is loading (the fallback of the `<Suspense>` of `<App>`). With `onekijs-next`, it is also displayed while the `settings` or `initialState` promises are pending. The default component displays "LOADING ...". |
 | `services` | `Class<DefaultService>[]` |  | Classes of services registered in the dependency injection container. A class registered here replaces, everywhere, the service class it extends (a subclass decorated with `@service` keeps the identifier of its parent). |
 | `settings` | `AppSettings \| Promise<AppSettings>` | `{}` | The configuration of the application, usually defined in `src/settings.ts`. It is merged with the default settings of Oneki.js and is available everywhere with `useSettings()` / `useSetting(key)`, and in the services with `this.context.settings`. A Promise is accepted: the application is rendered once it resolves. |
 | `store` | `AppStore` |  | A Redux store created with `createReduxStore`, to add your own Redux middlewares. The store must be created with this helper: Oneki.js injects the reducers and runs the sagas of the global services in it. By default (recommended), `<App>` creates the store. |

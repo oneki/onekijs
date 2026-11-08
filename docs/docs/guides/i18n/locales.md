@@ -76,32 +76,14 @@ export default settings;
 
 The URLs don't contain the locale. The locale is, in this order:
 
-1. the `initialLocale` prop of `<App>`, if any (it then can't be changed);
-2. the locale chosen with `changeLocale`;
+1. the locale chosen with `changeLocale`;
+2. the `initialLocale` prop of `<App>`, if any;
 3. the value of the `onekijs.locale` key of the `localStorage`, if it is one of the locales;
 4. the first language of the browser (`navigator.languages`) whose first two letters are one of the locales;
 5. `defaultLocale`.
 
-The choice of `changeLocale` is kept in memory only: after a reload, the locale is detected again. Oneki.js reads the
-`onekijs.locale` key but never writes it: write it yourself to remember the choice of the user.
-
-```tsx title="src/components/LocaleSwitcher.tsx"
-import { useI18nService } from 'onekijs';
-
-export default function LocaleSwitcher() {
-  const i18nService = useI18nService();
-  const changeLocale = (locale: string) => {
-    localStorage.setItem('onekijs.locale', locale); // used at the next start
-    i18nService.changeLocale(locale);
-  };
-  return (
-    <>
-      <button onClick={() => changeLocale('en')}>English</button>
-      <button onClick={() => changeLocale('fr')}>Français</button>
-    </>
-  );
-}
-```
+`changeLocale` saves the choice of the user in the `onekijs.locale` key of the `localStorage`: after a reload, the
+application starts in this locale (unless `<App>` has an `initialLocale`).
 
 Since the browser languages are compared on their first two letters, use two-letter locales (`en`, `fr`) with this
 strategy.

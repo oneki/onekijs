@@ -6,6 +6,7 @@ import NotificationService from '../notification/NotificationService';
 import { AppSettings } from '../types/app';
 import { AnonymousObject } from '../types/object';
 import { SagaEffect } from '../types/saga';
+import { isBrowser } from '../utils/browser';
 import { flattenTranslations } from '../utils/i18n';
 import { append, get, set } from '../utils/object';
 import { isLocaleSimple } from '../utils/settings';
@@ -41,6 +42,10 @@ export default class I18nService extends DefaultGlobalService {
   *changeLocale(locale: string) {
     const { router } = this.context;
     const location = router.location;
+    if (isBrowser()) {
+      // remember the choice of the user: detectLocale reads it when the application starts again
+      localStorage.setItem('onekijs.locale', locale);
+    }
     if (isLocaleSimple(this.context.settings)) {
       yield this.setLocale(locale);
     } else {

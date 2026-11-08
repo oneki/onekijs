@@ -49,8 +49,9 @@ export interface AppProps {
    */
   LoadingComponent?: ElementType;
   /**
-   * The locale used when the application starts. It has priority over the locale detected in the URL, the
-   * global state or the browser. By default, the locale is detected.
+   * The locale used when the application starts. The locale of the URL (path and domain strategies) and the locale
+   * chosen with `changeLocale` have priority over it; it has priority over the preferences of the browser. By
+   * default, the locale is detected.
    */
   initialLocale?: string;
   /**

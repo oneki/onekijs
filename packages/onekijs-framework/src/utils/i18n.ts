@@ -12,13 +12,11 @@ export function detectLocale(
   settings?: AppSettings,
   initialLocale?: string,
 ): string | undefined {
-  // 1. return the initialLocale if present
-  if (initialLocale) return initialLocale;
   let locale: string | undefined;
-  // 2. Detect locale via the URL
-  if (!locale && location && settings) {
+  // 1. Detect locale via the URL (path and domain strategies): the URL changes with the locale
+  if (location && settings) {
     const locales = indexedLocales(settings);
-    const defaultLocale = settings.i18n.defaultLocale;
+    const defaultLocale = initialLocale || settings.i18n.defaultLocale;
     if (isLocalePath(settings)) {
       if (location.pathlocale && locales[location.pathlocale]) {
         return locales[location.pathlocale];
@@ -32,10 +30,13 @@ export function detectLocale(
     }
   }
 
-  // 3. Detect locale via the redux store
+  // 2. Detect locale via the redux store (the locale chosen with changeLocale)
   if (!locale) {
     locale = reduxLocale;
   }
+
+  // 3. return the initialLocale if present
+  if (!locale && initialLocale) return initialLocale;
 
   // 4. Detect locale via the browser preferences
   if (!locale && isBrowser()) {

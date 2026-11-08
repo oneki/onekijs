@@ -158,9 +158,10 @@ createRoot(document.getElementById('root')!).render(
 );
 ```
 
-`initialLocale` always wins over the other ways to detect the locale (and over `changeLocale` with locales given as
-strings): use it when the locale is known before the application starts, as in a Next.js `[locale]` segment (see
-[Internationalization with Next.js](./nextjs.md)). The namespaces that are not embedded are still loaded from `url`.
+`initialLocale` is the locale when the application starts: use it when the locale is known before, as in a Next.js
+`[locale]` segment (see [Internationalization with Next.js](./nextjs.md)). The locale of the URL (path and domain
+strategies) and the locale chosen with `changeLocale` have priority over it; it has priority over the preferences of the
+browser. The namespaces that are not embedded are still loaded from `url`.
 
 ## Settings
 
@@ -177,7 +178,7 @@ The `I18nSettings` type exported by Oneki.js doesn't describe all these keys: ty
 
 | Prop | Description |
 | ---- | ----------- |
-| `initialLocale` | Forces the locale. |
+| `initialLocale` | The locale when the application starts. |
 | `translations` | Translations embedded in the application: `{ <namespace>: { <key>: <value> } }`, in the `initialLocale`. |
 | `i18nNs` | The namespaces of `translations`: they are not loaded from `url`. |
 
