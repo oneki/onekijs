@@ -101,7 +101,8 @@ export type CacheEntry<T> = {
 export interface CacheOptions<T> extends FetchOptions<T> {
   /**
    * The time to live of the cached entry, in seconds. Until it expires, the entry is not fetched again.
-   * Without `ttl`, the entry is fetched again each time a component using it is mounted.
+   * Without `ttl`, the `max-age` of the `Cache-Control` header of the response is used. Without both, the entry is
+   * fetched again each time a component using it is mounted.
    */
   ttl?: number;
   /**

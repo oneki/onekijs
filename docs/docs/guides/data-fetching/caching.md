@@ -54,8 +54,10 @@ export default function Example() {
 ## Expiration
 
 - With `ttl`, the entry is fresh for `ttl` seconds. A component that mounts during this period does not send a request.
-- Without `ttl`, the entry expires immediately: the cached response is returned at once, and a new request is sent
-  every time a component using the URL mounts. When the response arrives, every component is updated.
+- Without `ttl`, the `max-age` of the `Cache-Control` header of the response is used (`no-cache` and `no-store`: the
+  entry is not kept fresh).
+- Without `ttl` nor `max-age`, the entry expires immediately: the cached response is returned at once, and a new request
+  is sent every time a component using the URL mounts. When the response arrives, every component is updated.
 - `refresh()` always sends a new request, even if the entry is fresh.
 
 The cache lives in the global state of the application: it is lost when the page is reloaded.

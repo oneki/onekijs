@@ -20,8 +20,8 @@ const expirationTime = (response: Response, options: CacheOptions<any>): number 
   const cacheControl = response.headers.get('cache-control');
   if (cacheControl) {
     const directives = cacheControl.split(',');
-    for (const directive in directives) {
-      const d = directive.trim();
+    for (const directive of directives) {
+      const d = directive.trim().toLowerCase();
       if (d === 'no-store' || d === 'no-cache') {
         return 0;
       }

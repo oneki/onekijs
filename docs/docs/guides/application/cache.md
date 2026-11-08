@@ -64,8 +64,10 @@ export default function CacheExample() {
 cache and no request is sent. When it has expired, the next component that is mounted fetches it again (the previous
 value stays available while the request is in flight).
 
-Without `ttl`, the entry never counts as fresh: each component that is mounted fetches it again, but a request is not
-sent if one is already in flight for the same URL.
+Without `ttl`, the `Cache-Control` header of the response gives the time to live: `max-age=<seconds>` keeps the entry
+fresh for this period, `no-cache` and `no-store` don't keep it fresh. Without `ttl` nor `max-age`, the entry never
+counts as fresh: each component that is mounted fetches it again, but a request is not sent if one is already in flight
+for the same URL.
 
 ## Errors
 
