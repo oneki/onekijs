@@ -2,7 +2,7 @@ import { call } from 'redux-saga/effects';
 import DefaultLocalService from '../app/LocalService';
 import DefaultBasicError from '../core/BasicError';
 import { reducer, saga, service } from '../core/annotations';
-import { asyncHttp, asyncPost } from '../core/xhr';
+import { asyncHttp, asyncPost, encodeFormData } from '../core/xhr';
 import NotificationService from '../notification/NotificationService';
 import { OidcToken } from '../types/auth';
 import { SuccessCallback } from '../types/callback';
@@ -165,10 +165,7 @@ export default class LoginService extends DefaultLocalService<LoginState> {
           // const responseType = idp.responseType;
           // const redirectKey = idp.postLoginRedirectKey;
           // const scope = idp.scope;
-          const search = Object.keys(params).reduce((accumulator, key) => {
-            accumulator += accumulator.length > 1 ? '&' : '';
-            return `${accumulator}${key}=${params[key]}`;
-          }, '?');
+          const search = `?${encodeFormData(params)}`;
 
           window.location.href = `${absoluteUrl(idp.authorizeEndpoint, get(settings, 'server.baseUrl'))}${search}`;
         } else {
@@ -182,7 +179,9 @@ export default class LoginService extends DefaultLocalService<LoginState> {
       } else if (idp.externalLoginEndpoint) {
         // we don't actually have a spec to follow. Just use the externalLoginEndpoint
         // and add the callback URL
-        const search = idp.postLoginRedirectKey ? `?${idp.postLoginRedirectKey}=${redirectUri}` : '';
+        const search = idp.postLoginRedirectKey
+          ? `?${encodeFormData({ [idp.postLoginRedirectKey]: redirectUri })}`
+          : '';
         window.location.href = `${absoluteUrl(idp.externalLoginEndpoint, get(settings, 'server.baseUrl'))}${search}`;
       } else {
         throw new DefaultBasicError(`Cannot find a valid externalLoginEndpoint for IDP ${idp.name}`);
@@ -430,7 +429,11 @@ export default class LoginService extends DefaultLocalService<LoginState> {
         let body;
 
         if (method === 'GET') {
-          url += `?${usernameKey}=${data.username}&${passwordKey}=${data.password}&${rememberMeKey}=${data.rememberMe}`;
+          url += `${url.includes('?') ? '&' : '?'}${encodeFormData({
+            [usernameKey]: data.username,
+            [passwordKey]: data.password,
+            [rememberMeKey]: data.rememberMe,
+          })}`;
         } else {
           body = {
             [usernameKey]: data.username,

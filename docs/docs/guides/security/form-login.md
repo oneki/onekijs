@@ -193,7 +193,7 @@ By default, the error is also sent as a notification on the topic `login-error`,
 | ------ | ------- | ----------- |
 | `usernameKey`, `passwordKey`, `rememberMeKey` | `username`, `password`, `rememberMe` | The names of the fields sent to the server. |
 | `loginContentType` | `application/json` | `application/x-www-form-urlencoded` sends the fields like an HTML form. |
-| `loginMethod` | `POST` | With `GET`, the fields are sent in the query string (avoid it: the password ends up in the logs of the servers). |
+| `loginMethod` | `POST` | With `GET`, the fields are sent in the query string, URL-encoded (avoid it: the password ends up in the logs of the servers). |
 | `logoutMethod` | `GET` | The method of the logout request. |
 
 `loginEndpoint` can also be a function. It receives the values of the form and replaces the request: what it returns

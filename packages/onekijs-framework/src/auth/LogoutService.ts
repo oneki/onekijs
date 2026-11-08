@@ -2,7 +2,7 @@ import { call } from 'redux-saga/effects';
 import DefaultLocalService from '../app/LocalService';
 import { reducer, saga, service } from '../core/annotations';
 import DefaultBasicError from '../core/BasicError';
-import { asyncHttp } from '../core/xhr';
+import { asyncHttp, encodeFormData } from '../core/xhr';
 import NotificationService from '../notification/NotificationService';
 import { SuccessCallback } from '../types/callback';
 import { BasicError, ErrorCallback } from '../types/error';
@@ -95,9 +95,9 @@ export default class LogoutService extends DefaultLocalService<LogoutState> {
             // Build the logout URL based on specs
             // https://openid.net/specs/openid-connect-frontchannel-1_0.html
             const redirectKey = idp.postLogoutRedirectKey || 'post_logout_redirect_uri';
-            search = `?${redirectKey}=${redirectUri}&client_id=${idp.clientId}`;
+            search = `?${encodeFormData({ [redirectKey]: redirectUri, client_id: idp.clientId })}`;
           } else if (idp.postLogoutRedirectKey) {
-            search = `?${idp.postLogoutRedirectKey}=${redirectUri}`;
+            search = `?${encodeFormData({ [idp.postLogoutRedirectKey]: redirectUri })}`;
           }
 
           window.location.href = `${absoluteUrl(idp.externalLogoutEndpoint, get(settings, 'server.baseUrl'))}${search}`;
