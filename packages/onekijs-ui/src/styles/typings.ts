@@ -224,7 +224,7 @@ export type Theme = {
       [k in FontFamiliesKeys]: string;
     };
     lineHeights: {
-      [k in FontLineHeightKeys]: number;
+      [k in FontLineHeightKeys]: number | string;
     };
     sizes: {
       [k in FontSizeKeys]: string | 0;

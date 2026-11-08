@@ -106,7 +106,8 @@ export const baseTheme = (customTheme: DeepPartial<Theme> = {}): Theme => {
         xl: 2,
         '2xl': 2.5,
         '3xl': 3,
-        '4xl': 4,
+        // a length: a unitless 4 makes a line 4 times higher than its text (the title of a Modal)
+        '4xl': '3.5rem',
       },
       sizes: {
         '2xs': '.625rem',
