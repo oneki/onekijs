@@ -192,11 +192,6 @@ export const UsersTable = ({ title }: { title: string }) => {
 };
 ```
 
-:::caution
-`useNumberColumn` currently creates an input column (the same column as `useInputColumn`). Inside a component, use
-`useMemo(() => numberColumn('age', { title: 'Age' }), [])` or declare the column outside of the component.
-:::
-
 ## Custom cells
 
 `CellComponent` replaces the content of the cells of a column. It receives the item of the row (`item`, with the

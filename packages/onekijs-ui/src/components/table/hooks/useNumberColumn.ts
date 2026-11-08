@@ -1,15 +1,15 @@
 import { useLazyRef } from 'onekijs-framework';
-import inputColumn from '../columns/inputColumn';
-import { InputColumn, InputColumnOptions, TableItem } from '../typings';
+import numberColumn from '../columns/numberColumn';
+import { TableColumn, TableColumnOptions, TableItem } from '../typings';
 
-const useInputColumn = <T = any, I extends TableItem<T> = TableItem<T>>(
+const useNumberColumn = <T = any, I extends TableItem<T> = TableItem<T>>(
   id: string,
-  options: InputColumnOptions<T, I>,
-): InputColumn<T, I> => {
+  options: TableColumnOptions<T, I>,
+): TableColumn<T, I> => {
   const column = useLazyRef(() => {
-    return inputColumn(id, options);
+    return numberColumn(id, options);
   });
   return column.current;
 };
 
-export default useInputColumn;
+export default useNumberColumn;
