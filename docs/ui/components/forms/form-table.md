@@ -232,10 +232,8 @@ export default function Example() {
 The table keeps the features of a `Table`: the data source can be the URL of an API, and the columns are sortable and
 filterable.
 
-:::caution
-The checkbox of the header is checked as soon as one row is checked. A click on it unchecks all the rows, or, when no
-row is checked, checks all the loaded rows: it then stores the rows themselves, even with `format="id"`.
-:::
+The checkbox of the header is checked when all the loaded rows are checked. A click on it checks all the loaded rows
+(in the `format` of the field), or unchecks all the rows when they are all checked.
 
 ## Customization
 

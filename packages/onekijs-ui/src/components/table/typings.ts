@@ -127,6 +127,7 @@ export type FormTableProps<
 
 export type FormTableContext<T = any> = {
   tableName: string;
+  format?: 'id' | 'object'; // selection mode: the value of the field is a list of rows or of ids
   onSelect: (item: TableItem<T>, selected: boolean) => void;
   onAdd: (initialValue: Partial<T> | undefined) => void;
   onRemove?: (form: FormService, removedValue: T, index: number) => void;

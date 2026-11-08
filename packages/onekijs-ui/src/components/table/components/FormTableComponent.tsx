@@ -62,20 +62,25 @@ const FooterComponent: React.FC<TableFooterProps> = () => {
 
 const CheckAllComponent: React.FC = () => {
   const form = useForm();
-  const { tableName } = useFormTableContext();
+  const { tableName, format } = useFormTableContext();
   const fieldValue = useValue(tableName);
-  const tableService = useTableService(); 
-  const isAllChecked = Array.isArray(fieldValue) && Array.isArray(fieldValue) && fieldValue.length > 0;
+  const tableService = useTableService();
+  // the value of a row in the field: its id or the row itself
+  const toValue = (item: TableItem<any>) => (format === 'id' ? item.id : item.data);
+  const getId = (v: any) => (format === 'id' ? v : v?.id);
+  const items = tableService.items.filter((item) => item?.data !== undefined) as TableItem<any>[];
+  const selectedIds = Array.isArray(fieldValue) ? fieldValue.map(getId) : [];
+  // checked when all the loaded rows are selected
+  const isAllChecked = items.length > 0 && items.every((item) => selectedIds.includes(getId(toValue(item))));
   const toggle = (selected: boolean) => {
     if (selected) {
-      const items = tableService.items.map((item) => item?.data).filter((data) => data !== undefined);
-      form.setValue(tableName, items);
+      form.setValue(tableName, items.map(toValue));
     } else {
       form.setValue(tableName, []);
     }
   };
-  return <Checkbox className="o-form-table-check-all" value={isAllChecked} onChange={toggle}/>;
-}
+  return <Checkbox className="o-form-table-check-all" value={isAllChecked} onChange={toggle} />;
+};
 
 const FormTableComponent: React.FC<FormTableProps<any, TableItem<any>>> = React.memo(
   ({
@@ -140,7 +145,17 @@ const FormTableComponent: React.FC<FormTableProps<any, TableItem<any>>> = React.
         };
       }
 
-      return { tableName: name, onSelect, onAdd, onRemove, addLabel, required, minLength, maxLength };
+      return {
+        tableName: name,
+        format: formatRef.current,
+        onSelect,
+        onAdd,
+        onRemove,
+        addLabel,
+        required,
+        minLength,
+        maxLength,
+      };
     });
 
     // listen on value change from the form
