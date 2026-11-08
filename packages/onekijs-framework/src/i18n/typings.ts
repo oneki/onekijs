@@ -28,17 +28,32 @@ export interface TranslationProps {
 
 /**
  * The i18n settings (`settings.i18n`).
- *
- * Note: this type does not describe all the keys read by Oneki.js (`url`, `modifiers`, the locales given as
- * strings...). See the internationalization guide.
  */
 export interface I18nSettings {
-  /** The locales supported by the application */
-  locales: (I18nLocalePath | I18nLocaleDomain)[];
+  /**
+   * The locales supported by the application. Their format chooses the strategy: codes (`['en', 'fr']`, the
+   * locale is not in the URL), locales with a `path` (the URL starts with the path of the locale) or locales with a
+   * `domain` (the domain of the URL gives the locale).
+   */
+  locales: string[] | I18nLocalePath[] | I18nLocaleDomain[];
   /** The locale used when no locale is detected */
   defaultLocale?: string;
-  /** Not read by Oneki.js: the URL of the translation files is `settings.i18n.url` */
-  translationEndpoint: string;
+  /**
+   * The URL of the translation files: `<url>/<locale>/<namespace>.json`. A function receives the locale and the
+   * namespace and returns the URL of the file.
+   *
+   * @defaultValue '/locales'
+   */
+  url?: string | ((locale: string, ns: string) => string);
+  /**
+   * The modifiers that format a variable in a translation (`{{ price | currency }}`), by name. A modifier receives
+   * the value, the locale and the arguments written in the translation, and returns the formatted value.
+   */
+  modifiers?: AnonymousObject<(value: any, locale: string, ...args: any[]) => any>;
+  /**
+   * @deprecated Not read by Oneki.js: the URL of the translation files is `url`
+   */
+  translationEndpoint?: string;
 }
 
 /** A locale of the application */

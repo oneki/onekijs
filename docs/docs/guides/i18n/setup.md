@@ -172,7 +172,8 @@ browser. The namespaces that are not embedded are still loaded from `url`.
 | `i18n.url` | `/locales` | The base URL of the translation files (`<url>/<locale>/<namespace>.json`), or a function `(locale, ns) => url`. |
 | `i18n.modifiers` | | Functions that format the variables of a translation (see [modifiers](./translate.md#modifiers)). |
 
-The `I18nSettings` type exported by Oneki.js doesn't describe all these keys: type your settings with `AppSettings`.
+The `I18nSettings` type describes these keys: `const i18n: I18nSettings = { ... }` checks them before you put them in
+your `AppSettings`.
 
 ## Props of App
 
