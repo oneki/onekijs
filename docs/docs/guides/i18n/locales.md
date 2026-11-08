@@ -53,7 +53,7 @@ What `changeLocale` does depends on the strategy:
 | -------- | -------------------- |
 | Browser (locales given as strings) | Changes the locale in the global state. The URL doesn't change. |
 | Path | Navigates to the same page with the prefix of the new locale (`/products` → `/fr/products`). |
-| Domain | Doesn't change the domain in the current version: use links with a `locale` prop (see [Domain](#domain)). |
+| Domain | Opens the same page on the domain of the new locale (`https://example.com/products` → `https://example.fr/products`), which loads the application again. |
 
 ## Locale strategies
 
@@ -185,14 +185,9 @@ const settings: AppSettings = {
 export default settings;
 ```
 
-A domain that is not in the list uses `defaultLocale`. To switch to another locale, link to the other domain with the
-`locale` prop of `Link`: `<Link href="/products" locale="fr">` goes to `https://example.fr/products`, which loads the
-application again.
-
-:::caution
-In the current version, `changeLocale` doesn't change the domain with this strategy: it stays on the current page. Use
-links with a `locale` prop.
-:::
+A domain that is not in the list uses `defaultLocale`. To switch to another locale, call `changeLocale`, or link to the
+other domain with the `locale` prop of `Link`: `<Link href="/products" locale="fr">` goes to
+`https://example.fr/products`. Both load the application again on the other domain.
 
 ## API
 

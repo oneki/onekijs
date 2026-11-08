@@ -137,7 +137,13 @@ export class ReactRouter extends BaseRouter {
   }
 
   private goTo(urlOrLocation: string | Location, type: 'push' | 'replace', options?: RouterPushOptions): void {
-    const nextLocation = toI18nLocation(urlOrLocation, this.settings, this.i18n, options?.locale);
+    // the locations of the history are frozen: work on a copy
+    const nextLocation = toI18nLocation(
+      typeof urlOrLocation === 'string' ? urlOrLocation : { ...urlOrLocation, query: { ...urlOrLocation.query } },
+      this.settings,
+      this.i18n,
+      options?.locale,
+    );
     if (options && options.state) {
       nextLocation.state = options.state;
     }

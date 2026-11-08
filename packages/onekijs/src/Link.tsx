@@ -30,7 +30,13 @@ const Link: ForwardRefExoticComponent<PropsWithoutRef<LinkProps> & RefAttributes
     const location = useLocation();
     const settings = useSettings();
     const i18n = useI18n();
-    const nextLocation = toI18nLocation(href, settings, i18n, locale);
+    // the locations of the history are frozen: work on a copy
+    const nextLocation = toI18nLocation(
+      typeof href === 'string' ? href : { ...href, query: { ...href.query } },
+      settings,
+      i18n,
+      locale,
+    );
     if (state) {
       nextLocation.state = state;
     }
