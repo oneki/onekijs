@@ -33,6 +33,8 @@ const config = [
       {
         file: packageJson.module,
         format: 'esm',
+        // next has no "exports" map: Node only resolves its subpaths with the file extension in an ES module
+        paths: { 'next/link': 'next/link.js', 'next/navigation': 'next/navigation.js' },
         sourcemap: true,
       },
     ],

@@ -3,7 +3,7 @@ import resolve from '@rollup/plugin-node-resolve';
 import typescript from '@rollup/plugin-typescript';
 import css from 'rollup-plugin-import-css';
 
-import { dtsBundles, typescriptOptions } from '../../rollup.helpers.mjs';
+import { dtsBundles, styledComponentsInterop, typescriptOptions } from '../../rollup.helpers.mjs';
 
 import packageJson from './package.json' with { type: 'json' };
 
@@ -33,7 +33,7 @@ const config = [
       'react-virtualized-auto-sizer',
       'react-window',
       'react-window-infinite-loader',
-      'styled-components',
+      // 'styled-components' is made external by styledComponentsInterop
       '@clr/city',
     ],
     output: [
@@ -51,7 +51,7 @@ const config = [
         sourcemap: true,
       },
     ],
-    plugins: [resolve(), commonjs(), typescript(typescriptOptions()), css() /*, terser()*/],
+    plugins: [styledComponentsInterop(), resolve(), commonjs(), typescript(typescriptOptions()), css() /*, terser()*/],
   },
   {
     input: 'src/next.tsx',
@@ -78,7 +78,7 @@ const config = [
       'react-virtualized-auto-sizer',
       'react-window',
       'react-window-infinite-loader',
-      'styled-components',
+      // 'styled-components' is made external by styledComponentsInterop
       '@clr/city',
     ],
     output: [
@@ -96,7 +96,7 @@ const config = [
         sourcemap: true,
       },
     ],
-    plugins: [resolve(), commonjs(), typescript(typescriptOptions()), css() /*, terser()*/],
+    plugins: [styledComponentsInterop(), resolve(), commonjs(), typescript(typescriptOptions()), css() /*, terser()*/],
   },
   ...dtsBundles(['index', 'next']),
 ];

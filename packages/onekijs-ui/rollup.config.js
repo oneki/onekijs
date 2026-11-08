@@ -2,7 +2,7 @@ import commonjs from '@rollup/plugin-commonjs';
 import resolve from '@rollup/plugin-node-resolve';
 import typescript from '@rollup/plugin-typescript';
 
-import { dtsBundles, typescriptOptions } from '../../rollup.helpers.mjs';
+import { dtsBundles, styledComponentsInterop, typescriptOptions } from '../../rollup.helpers.mjs';
 
 import packageJson from './package.json' with { type: 'json' };
 
@@ -28,7 +28,7 @@ const config = [
       '@popperjs/core',
       'onekijs-framework',
       'react-icons',
-      'styled-components',
+      // 'styled-components' is made external by styledComponentsInterop
     ],
     output: [
       {
@@ -45,7 +45,7 @@ const config = [
         sourcemap: true,
       },
     ],
-    plugins: [resolve(), commonjs(), typescript(typescriptOptions()) /*, terser()*/],
+    plugins: [styledComponentsInterop(), resolve(), commonjs(), typescript(typescriptOptions()) /*, terser()*/],
   },
   // styled-components has no "exports" map: node16/nodenext only resolve its subpaths with the file extension
   ...dtsBundles(['index'], { 'styled-components/dist/types': 'styled-components/dist/types.js' }),

@@ -40,3 +40,32 @@ export const dtsBundles = (entries, paths) =>
         ],
         plugins: [dts()],
       }));
+
+const STYLED_COMPONENTS_INTEROP = '\0styled-components-interop';
+
+/**
+ * styled-components is a CommonJS module flagged with __esModule. When Node imports it from an ES module
+ * (SSR, tests...), its default export is `module.exports` and not the `styled` function, so
+ * `import styled from 'styled-components'` breaks. Bundlers (Vite, webpack, turbopack) use the ESM build of
+ * styled-components or honour __esModule and give `styled` directly.
+ *
+ * This plugin redirects the imports of 'styled-components' to a module that returns the right default export in
+ * both cases. 'styled-components' must not be listed in the `external` option (the plugin marks it as external).
+ */
+export const styledComponentsInterop = () => ({
+  name: 'styled-components-interop',
+  resolveId(source, importer) {
+    if (source !== 'styled-components') return null;
+    if (importer === STYLED_COMPONENTS_INTEROP) return { id: source, external: true };
+    return STYLED_COMPONENTS_INTEROP;
+  },
+  load(id) {
+    if (id !== STYLED_COMPONENTS_INTEROP) return null;
+    return [
+      "import * as sc from 'styled-components';",
+      "export * from 'styled-components';",
+      'const styled = sc.default && sc.default.__esModule ? sc.default.default : sc.default;',
+      'export default styled;',
+    ].join('\n');
+  },
+});
