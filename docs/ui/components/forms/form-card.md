@@ -203,6 +203,9 @@ Both are initial states: change them later with the controller (`form.show`, `fo
 
 - `visible` (default `true`): `false` hides the block when the form is displayed. Change it later with `form.show`
   and `form.hide`.
+- `disabled` (default `false`): `true` disables the fields of the block when the form is displayed: their inputs are
+  disabled and their `required` validators are turned off. Change it later with `form.enable` and `form.disable`. A
+  field disabled on its own (its `disabled` prop, `form.disable(field)`) stays disabled when the block is enabled.
 - `className`: a class added to the `<div>` of the block.
 
 ## Related

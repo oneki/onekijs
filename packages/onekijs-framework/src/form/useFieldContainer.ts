@@ -46,6 +46,8 @@ const useFieldContainer = ({
   // when a field container is hidden, all inner field are also hidden
   // when the field container is shown again, we need to know which field were already hidden before the step were hidden
   const fieldMetadataRef = useRef<AnonymousObject<AnonymousObject<boolean>>>({});
+  // the fields disabled by the container (and not by the application), to enable again with the container
+  const disabledFieldsRef = useRef<string[]>([]);
 
   const containerContextRef = useLazyRef<FormService>(() => {
     const handler = {
@@ -238,13 +240,22 @@ const useFieldContainer = ({
   const disable = useCallback(() => {
     fieldsRef.current.forEach((field) => {
       const disabled = form.getMetadata(field, 'disabled');
-      if (disabled !== undefined) {
+      // a field already disabled by another container is enabled by the last container enabled
+      const containers: string[] = get(form.fields[field], 'containers', []);
+      const disabledByContainer = containers.some(
+        (containerName) => containerName !== container && form.getMetadata(containerName, 'disabled') === true,
+      );
+      if (disabled !== undefined && !disabledByContainer && !disabledFieldsRef.current.includes(field)) {
         fieldMetadataRef.current[field] = fieldMetadataRef.current[field] || {};
         fieldMetadataRef.current[field]['disabled'] = disabled;
       }
+      if (!disabledFieldsRef.current.includes(field) && (disabled !== true || disabledByContainer)) {
+        disabledFieldsRef.current.push(field);
+        form.disable(field);
+      }
       form.disableValidator(field, 'required');
     });
-  }, [form]);
+  }, [form, container]);
 
   const enable = useCallback(() => {
     fieldsRef.current.forEach((fieldName) => {
@@ -259,6 +270,14 @@ const useFieldContainer = ({
           containerDisabled = true;
         }
       }
+      let enabled = false;
+      if (disabledFieldsRef.current.includes(fieldName)) {
+        disabledFieldsRef.current = disabledFieldsRef.current.filter((name) => name !== fieldName);
+        if (!containerDisabled) {
+          form.enable(fieldName);
+          enabled = true;
+        }
+      }
       if (
         get(fieldMetadataRef.current, `${fieldName}.visible`) !== false &&
         get(fieldMetadataRef.current, `${fieldName}.disabled`) !== true &&
@@ -266,6 +285,9 @@ const useFieldContainer = ({
         !containerDisabled
       ) {
         form.enableValidator(fieldName, 'required');
+      } else if (enabled) {
+        // enabling the field enables its required validator
+        form.disableValidator(fieldName, 'required');
       }
       del(fieldMetadataRef.current, `${fieldName}.disabled`);
     });

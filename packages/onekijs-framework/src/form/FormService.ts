@@ -1179,7 +1179,8 @@ export default class FormService<T extends object = any> extends DefaultService<
       const exists = Object.keys(this.fields).includes(fieldOrDecoratorName);
       if (key === 'visible' || key === 'disabled') {
         const fieldName = fieldOrDecoratorName as NestedKeyOf<T>;
-        if ((key === 'visible' && value === false) || (key === 'disabled' && value === true)) {
+        const metadata = this.state.metadata[fieldOrDecoratorName];
+        if (metadata.visible === false || metadata.disabled === true) {
           this.clearError(fieldName, 'required');
           this.disableValidator(fieldName, 'required');
         } else {
