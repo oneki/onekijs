@@ -2,7 +2,7 @@ import { Placement } from '@popperjs/core';
 import { AnonymousObject, FormFieldProps, ValidationStatus } from 'onekijs-framework';
 import { StylableProps, TshirtSize } from '../../styles/typings';
 import { DropdownWidthModifier } from '../dropdown/typings';
-import { FieldDisplayerProps, FieldLayoutProps } from '../field/typings';
+import { FieldLayoutProps } from '../field/typings';
 
 export type BasePickerProps = StylableProps & {
   /**
@@ -247,10 +247,6 @@ export type FormDatePickerProps<T> = DatePickerProps<T> &
      * @defaultValue null
      */
     defaultValue?: T;
-    /**
-     * Not used by this component: use `Displayer` or `ValueDisplayer`
-     */
-    FieldDisplayer?: React.FC<FieldDisplayerProps>;
   };
 
 export type FormDateRangePickerProps<T> = DateRangePickerProps<T> &
@@ -262,10 +258,6 @@ export type FormDateRangePickerProps<T> = DateRangePickerProps<T> &
      * @defaultValue null
      */
     defaultValue?: T;
-    /**
-     * Not used by this component: use `Displayer` or `ValueDisplayer`
-     */
-    FieldDisplayer?: React.FC<FieldDisplayerProps>;
   };
 
 
@@ -282,10 +274,6 @@ export type FormTimePickerProps = TimePickerProps &
      * @defaultValue null
      */
     defaultValue?: string | null;
-    /**
-     * Not used by this component: use `Displayer` or `ValueDisplayer`
-     */
-    FieldDisplayer?: React.FC<FieldDisplayerProps>;
   };
 
 export type FormTimeRangePickerProps = TimeRangePickerProps &
@@ -297,10 +285,6 @@ export type FormTimeRangePickerProps = TimeRangePickerProps &
      * @defaultValue null
      */
     defaultValue?: string | null;
-    /**
-     * Not used by this component: use `Displayer` or `ValueDisplayer`
-     */
-    FieldDisplayer?: React.FC<FieldDisplayerProps>;
   };
 
 export type PickerComponentProps = BasePickerProps &

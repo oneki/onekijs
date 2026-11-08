@@ -2,7 +2,7 @@ import { Property } from 'csstype';
 import { FormFieldProps, ValidationStatus } from 'onekijs-framework';
 import React, { ReactNode } from 'react';
 import { ColorPropertyTheme, SizePropertyTheme, TLength, TshirtSize } from '../../styles/typings';
-import { FieldDisplayerProps, FieldLayoutProps } from '../field/typings';
+import { FieldLayoutProps } from '../field/typings';
 
 export type SliderMark = {
   /**
@@ -108,11 +108,4 @@ export type FormSliderProps = SliderProps &
      * @defaultValue Slider
      */
     FieldComponent?: React.FC<SliderProps>;
-    /**
-     * There are three components used to display the value of an FormSlider in the summary step
-     *   * Displayer: display (label + value)
-     *   * FieldDisplayer: extract the value from the field and display it
-     *   * ValueDisplayer: customize how the value is displayed
-     */
-    FieldDisplayer?: React.FC<FieldDisplayerProps>;
   };

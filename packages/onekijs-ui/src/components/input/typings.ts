@@ -1,6 +1,6 @@
 import { FormFieldProps, ValidationStatus } from 'onekijs-framework';
 import { TshirtSize } from '../../styles/typings';
-import { FieldDisplayerProps, FieldLayoutProps } from '../field/typings';
+import { FieldLayoutProps } from '../field/typings';
 import React from 'react';
 
 export type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> & {
@@ -45,11 +45,4 @@ export type FormInputProps = InputProps &
      * @defaultValue Input
      */
     FieldComponent?: React.FC<InputProps>;
-    /**
-     * There are three components used to display the value of an FormInput in the summary step
-     *   * Displayer: display (label + value)
-     *   * FieldDisplayer: extract the value from the field and display it
-     *   * ValueDisplayer: customize how the value is displayed
-     */
-    FieldDisplayer?: React.FC<FieldDisplayerProps>;
   };
