@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import useService from '../core/useService';
 import FormService from './FormService';
-import { FormOptions, FormState } from './typings';
+import { FormInitialValues, FormOptions, FormState } from './typings';
 /**
  * Creates the controller of a form (a `FormService`), to pass to `<Form controller={...}>`.
  * The component that calls this hook is re-rendered every time the state of the form changes.
@@ -14,7 +14,7 @@ import { FormOptions, FormState } from './typings';
  */
 
 const useFormController = <T extends object = any>(
-  initialValues?: Partial<T>,
+  initialValues?: FormInitialValues<T>,
   formOptions: FormOptions = {},
 ): FormService<T> => {
   // formOptions cannot be changed afterwards. Used as initialState for the service

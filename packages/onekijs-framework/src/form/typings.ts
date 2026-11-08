@@ -169,8 +169,8 @@ export type FormConfig = {
    */
   onSubmit: FormSubmitCallback;
   /**
-   * Called instead of `onSubmit` when the user submits a form with warnings (and no error). Without it,
-   * `onSubmit` is called.
+   * Called instead of `onSubmit` when the user submits a form with warnings (and no error). Receives the fields in
+   * warning (`{ name: message }`) and the values. Without it, `onSubmit` is called.
    */
   onWarning?: FormWarningCallback;
   /** Width of the labels (1 to 12 columns) for a horizontal layout (Oneki UI fields) */
@@ -220,7 +220,8 @@ export type FormFieldDisplayerProps = FormDisplayerField & {
   format: 'form_summary' | 'form_summary_table' | 'csv';
 };
 
-export type FormErrorCallback = (fields: Field[], values?: AnonymousObject) => void;
+// the fields in error: { name: message }
+export type FormErrorCallback = (fields: AnonymousObject<string>, values?: AnonymousObject) => void;
 
 export type FormFieldProps<T = any> = FieldOptions<T> &
   ValidatorsType & {
@@ -317,11 +318,17 @@ export type FormProps = Omit<React.FormHTMLAttributes<HTMLFormElement>, 'onSubmi
 
 export type FormSubmitCallback = (values: AnonymousObject) => void;
 
+/**
+ * The initial values of a form: an object, a URL (fetched with `asyncGet`) or a function that returns the values or a
+ * promise
+ */
+export type FormInitialValues<T> = Partial<T> | string | (() => Partial<T> | Promise<Partial<T>>);
+
 export interface FormState<T> extends State, FormOptions {
   validations: AnonymousObject<FieldValidation>;
   metadata: AnonymousObject<FormMetadata>;
   values?: T;
-  initialValues?: Partial<T>;
+  initialValues?: FormInitialValues<T>;
   context: AnonymousObject;
   initialContext: AnonymousObject;
   submitting?: boolean;
@@ -339,7 +346,8 @@ export type FormValidationListener = (
 
 export type FormValueListener<T = any, W = string> = (value: T, previousValue: T, watch: W) => any;
 
-export type FormWarningCallback = (fields: Field[], values?: AnonymousObject) => void;
+// the fields in warning: { name: message }
+export type FormWarningCallback = (fields: AnonymousObject<string>, values?: AnonymousObject) => void;
 
 export type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
   /** The name of the field: its path in the values of the form (`address.street`) */

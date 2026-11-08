@@ -292,6 +292,7 @@ export {
   FormErrorCallback,
   FormFieldProps,
   FormFieldValueDisplayerProps,
+  FormInitialValues,
   FormLabelWidth,
   FormListenerProps,
   FormListenerType,

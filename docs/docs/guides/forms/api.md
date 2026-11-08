@@ -9,7 +9,10 @@ sidebar_position: 7
 ## useFormController
 
 ```ts
-function useFormController<T extends object = any>(initialValues?: Partial<T>, options?: FormOptions): FormService<T>;
+function useFormController<T extends object = any>(
+  initialValues?: Partial<T> | string | (() => Partial<T> | Promise<Partial<T>>), // FormInitialValues<T>
+  options?: FormOptions,
+): FormService<T>;
 ```
 
 `initialValues` is an object, a URL or a function returning the values (or a promise), see
@@ -40,7 +43,7 @@ attributes. The props below configure the form; the layout props are used by the
 | `mdLabelWidth` | `FormLabelWidth` |  | Width of the labels on medium screens |
 | `onError` | `FormErrorCallback` |  | Called instead of `onSubmit` when the user submits a form with errors. Receives the fields in error (`{ name: message }`) and the values. |
 | `onSubmit` | `FormSubmitCallback` |  | **Required.** Called with the values when the user submits a valid form. If it returns a promise, the form stays in the `submitting` state until the promise is settled. |
-| `onWarning` | `FormWarningCallback` |  | Called instead of `onSubmit` when the user submits a form with warnings (and no error). Without it, `onSubmit` is called. |
+| `onWarning` | `FormWarningCallback` |  | Called instead of `onSubmit` when the user submits a form with warnings (and no error). Receives the fields in warning (`{ name: message }`) and the values. Without it, `onSubmit` is called. |
 | `reconfigure` | `boolean` |  | Edits an existing object: only the fields with `editable` are enabled |
 | `smLabelWidth` | `FormLabelWidth` |  | Width of the labels on small screens |
 | `touchOn` | `TouchOnType` | `'blur'` | When the errors of the fields become visible (the default `touchOn` of every field): `blur`, `load`, `focus`, `change` or `submit` |

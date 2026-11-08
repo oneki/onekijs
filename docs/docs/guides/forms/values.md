@@ -59,11 +59,6 @@ const form = useFormController(async () => {
 });
 ```
 
-:::note TypeScript
-The parameter is typed as the values (`Partial<T>`). With a type argument (`useFormController<User>(...)`), cast a URL
-or a function: `useFormController<User>('/api/users/12' as any)`.
-:::
-
 ## Read the values
 
 | From | Use |

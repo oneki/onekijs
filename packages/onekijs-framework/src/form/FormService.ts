@@ -816,7 +816,7 @@ export default class FormService<T extends object = any> extends DefaultService<
 
   @saga(SagaEffect.Leading)
   // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-  *loadInitialValues(fetcher: string | (() => T | Promise<T>)) {
+  *loadInitialValues(fetcher: string | (() => Partial<T> | Promise<Partial<T>>)) {
     let initialValues: T;
     let loadingTask: Task | null = null;
     try {

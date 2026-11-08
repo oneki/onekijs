@@ -87,6 +87,7 @@ export {
   FormErrorCallback,
   FormFieldProps,
   FormFieldValueDisplayerProps,
+  FormInitialValues,
   FormLabelWidth,
   FormLayout,
   FormListenerProps,
