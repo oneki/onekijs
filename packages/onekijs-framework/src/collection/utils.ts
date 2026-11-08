@@ -7,6 +7,7 @@ import { clone, get, shallowEqual, toArray } from '../utils/object';
 import { generateUniqueId } from '../utils/string';
 import {
   Collection,
+  CollectionDataLoader,
   CollectionState,
   CollectionStatus,
   DataObject,
@@ -801,9 +802,9 @@ export const addFilter = (
 };
 
 export const isCollection = <T, I extends Item<T>, S extends CollectionState<T, I>>(
-  data?: T[] | Collection<T, I, S> | string,
+  data?: T[] | Collection<T, I, S> | string | CollectionDataLoader<T>,
 ): data is Collection<T, I, S> => {
-  return data !== undefined && !Array.isArray(data) && !(typeof data === 'string');
+  return data !== undefined && !Array.isArray(data) && typeof data !== 'string' && typeof data !== 'function';
 };
 
 export const dummyLogMetadata = (): void => {

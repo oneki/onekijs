@@ -14,7 +14,8 @@ collection for every list that the user explores: a table, a list with a search 
 const collection = useCollection<T>(dataSource, options);
 ```
 
-- `dataSource` is an array (a **local** collection) or a URL (a **remote** collection).
+- `dataSource` is an array (a **local** collection) or a URL (a **remote** collection). A function that returns the
+  array (or a promise of it) also creates a local collection: it is called once, at mount.
 - `options` are the initial query (`initialFilter`, `initialSortBy`, `initialSearch`, `initialLimit`, ...) and the
   behaviour of the collection (`adapter`, `dataKey`, ...). They are read once, when the collection is created.
 - The component is re-rendered every time the collection changes.

@@ -1,8 +1,8 @@
-import { useCollectionInitialState, useLazyRef } from 'onekijs-framework';
+import { CollectionDataLoader, useCollectionInitialState, useLazyRef } from 'onekijs-framework';
 import { TableColumn, TableItem, TableState, UseTableOptions } from '../typings';
 
 const useTableInitialState = <T, I extends TableItem<T>>(
-  dataSource: T[] | string | undefined,
+  dataSource: T[] | string | CollectionDataLoader<T> | undefined,
   initialColumns: TableColumn<T, I>[] | undefined,
   options: UseTableOptions<T, I>,
 ): TableState<T, I> => {

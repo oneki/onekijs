@@ -10,13 +10,14 @@ sidebar_position: 6
 
 ```ts
 function useCollection<T = any>(
-  dataSource: T[] | string | CollectionProxy<T> | undefined,
+  dataSource: T[] | string | (() => T[] | Promise<T[]>) | CollectionProxy<T> | undefined,
   options?: UseCollectionOptions<T>,
 ): CollectionProxy<T>;
 ```
 
 - An array creates a local collection, a URL a remote collection, `undefined` an empty local collection (filled later
-  with `setData`, or by a broker). An existing collection is returned as is.
+  with `setData`, or by a broker). A function creates a local collection filled with what it returns (an array or a
+  promise of an array): it is called once, at mount. An existing collection is returned as is.
 - The data source and the options are read once.
 - `asService()` returns the underlying service (to give to a broker, for example).
 

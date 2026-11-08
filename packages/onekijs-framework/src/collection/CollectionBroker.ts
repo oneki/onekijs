@@ -74,6 +74,7 @@ export default class DefaultCollectionBroker<
     this.currentSearch = options.initialSearch;
     this.currentSort = options.initialSort;
     this.initialLimit = options.initialLimit;
+    this.initialOffset = options.initialOffset;
   }
 
   addFilter(
@@ -504,7 +505,7 @@ export default class DefaultCollectionBroker<
     }
 
     if (query) {
-      this._setQuery(query);
+      this._setQuery(query, subscriberId);
     }
     this._getSubscribers(subscriberId).forEach((s) => s.setUrl(url, query));
   }

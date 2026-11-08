@@ -39,6 +39,7 @@ export {
   Collection,
   CollectionBroker,
   CollectionBy,
+  CollectionDataLoader,
   CollectionFetchOptions,
   CollectionFetcher,
   CollectionFetcherResult,

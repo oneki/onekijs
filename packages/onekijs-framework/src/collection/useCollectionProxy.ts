@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { Class } from '../types/object';
 import CollectionService from './CollectionService';
-import { Collection, CollectionProxy, CollectionState, Item, LoadingStatus } from './typings';
+import { Collection, CollectionDataLoader, CollectionProxy, CollectionState, Item, LoadingStatus } from './typings';
 import useCollectionService from './useCollectionService';
 import { isCollection } from './utils';
 
@@ -28,6 +28,7 @@ const useCollectionProxy = <
   dataSource:
     | T[]
     | string
+    | CollectionDataLoader<T>
     | CollectionProxy<T, I, CollectionState<T, I>, Collection<T, I, CollectionState<T, I>>>
     | undefined,
   ctor: Class<C>,
@@ -46,6 +47,15 @@ const useCollectionProxy = <
     return proxy as CollectionProxy<T, I, S, C>;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ds, service.state]);
+
+  useEffect(() => {
+    // a function: the entries are loaded once, at mount
+    if (typeof dsRef.current === 'function') {
+      const loader = dsRef.current;
+      Promise.resolve(loader()).then((data) => service.setData(data));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (

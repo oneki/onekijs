@@ -365,7 +365,7 @@ class TreeService<T = any, I extends TreeItem<T> = TreeItem<T>, S extends TreeSt
 
         const fetcher: Fetcher<CollectionFetcherResult<T>> = options.fetcher || asyncHttp;
         const method = this.state.method ?? HttpMethod.Get;
-        const body = this.state.method === HttpMethod.Get ? undefined : Object.assign({}, query);
+        const body = method === HttpMethod.Get ? undefined : Object.assign({}, query);
 
         const fetchOptions = method === HttpMethod.Get ? Object.assign({}, options, { query: oQuery }) : options;
         result = yield fetcher(this.url, method, body, fetchOptions);

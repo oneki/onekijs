@@ -27,7 +27,7 @@ Give the data to the `dataSource` prop of the component, or to the first argumen
 | An array | Local | Filtering, sorting and searching run in the browser. |
 | A URL (string) | Remote | The collection calls the URL with the query, and loads the items page by page. |
 | A URL + `fetchOnce` | Local | The collection calls the URL once to get all the items, then works in the browser. |
-| A function `() => T[] \| Promise<T[]>` | Local | `Table` only: the function is called once, its result is used as an array. |
+| A function `() => T[] \| Promise<T[]>` | Local | `Table` and `useCollection`: the function is called once, at mount, its result is used as an array. |
 
 ### An array
 

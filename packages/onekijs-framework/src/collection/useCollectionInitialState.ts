@@ -3,13 +3,21 @@ import useTryRouter from '../core/useTryRouter';
 import useTryStore from '../core/useTryStore';
 import LocalRouter from '../router/LocalRouter';
 import { get } from '../utils/object';
-import { Collection, CollectionProxy, CollectionState, Item, UseCollectionOptions } from './typings';
+import {
+  Collection,
+  CollectionDataLoader,
+  CollectionProxy,
+  CollectionState,
+  Item,
+  UseCollectionOptions,
+} from './typings';
 import { isCollection } from './utils';
 
 const useCollectionInitialState = <T = any, I extends Item<T> = Item<T>>(
   dataSource:
     | T[]
     | string
+    | CollectionDataLoader<T>
     | CollectionProxy<T, I, CollectionState<T, I>, Collection<T, I, CollectionState<T, I>>>
     | undefined,
   options: UseCollectionOptions<T, I> = {},
@@ -23,6 +31,9 @@ const useCollectionInitialState = <T = any, I extends Item<T> = Item<T>>(
     // we are going to create a fake collection (because hooks cannot be conditionals)
     dataOrUrl = [];
     options = {};
+  } else if (typeof dataSource === 'function') {
+    // a local collection, filled by useCollectionProxy with the result of the function
+    dataOrUrl = undefined;
   } else {
     dataOrUrl = dataSource;
   }

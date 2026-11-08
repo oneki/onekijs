@@ -324,6 +324,11 @@ export interface CollectionOptions<T, I extends Item<T>> {
   totalKey?: string;
 }
 
+/**
+ * A function that returns the entries of a local collection (or a promise of them). It is called once, at mount.
+ */
+export type CollectionDataLoader<T> = () => T[] | Promise<T[]>;
+
 export type CollectionProxy<
   T,
   I extends Item<T> = Item<T>,

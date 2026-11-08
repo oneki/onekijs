@@ -1,10 +1,10 @@
-import { CollectionProxy, useCollectionProxy } from 'onekijs-framework';
+import { CollectionDataLoader, CollectionProxy, useCollectionProxy } from 'onekijs-framework';
 import TableService from '../TableService';
 import { TableColumn, TableItem, TableState, UseTableOptions } from '../typings';
 import useTableInitialState from './useTableInitialState';
 
 const useTableController = <T>(
-  dataSource: T[] | string | undefined,
+  dataSource: T[] | string | CollectionDataLoader<T> | undefined,
   initialColumns: TableColumn<T, TableItem<T>>[] | undefined,
   options: UseTableOptions<T, TableItem<T>> = {},
 ): CollectionProxy<
