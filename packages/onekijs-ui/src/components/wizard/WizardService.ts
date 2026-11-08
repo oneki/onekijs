@@ -1,12 +1,15 @@
-import { reducer, saga, SagaEffect, service } from 'onekijs-framework';
+import { AnyFunction, reducer, saga, SagaEffect, service } from 'onekijs-framework';
 import { TabsService } from '../tab/TabsService';
-import { StepState, WizardState } from './typings';
+import { StepState, WizardOptions, WizardState } from './typings';
 
 @service
 export class WizardService<
   M extends StepState = StepState,
   S extends WizardState<M> = WizardState<M>,
 > extends TabsService<M, S> {
+  // the last callbacks given to useWizardController (they can read the current state of the component)
+  public options: Pick<WizardOptions<M>, 'onCancel' | 'onDone' | 'onNext' | 'onPrevious'> = {};
+
   @reducer
   activateNext(): void {
     const nextStep = this.getNextStep();
@@ -81,14 +84,21 @@ export class WizardService<
     return false;
   }
 
+  /**
+   * Calls onDone (the one given, or the one of the options), the wizard is submitting until it is settled
+   */
   @saga(SagaEffect.Leading)
   // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-  *done() {
+  *done(onDone?: AnyFunction) {
+    const callback = onDone ?? this.options.onDone ?? this.state.onDone;
     yield this.setSubmitting(true);
-    if (this.state.onDone) {
-      yield this.state.onDone();
+    try {
+      if (callback) {
+        yield callback();
+      }
+    } finally {
+      yield this.setSubmitting(false);
     }
-    yield this.setSubmitting(false);
   }
 
   @reducer
@@ -100,8 +110,9 @@ export class WizardService<
       }
     } else {
       let result = true;
-      if (this.state.onNext) {
-        result = this.state.onNext(this.getCurrentStep() as M, this.getNextStep() as M);
+      const onNext = this.options.onNext ?? this.state.onNext;
+      if (onNext) {
+        result = onNext(this.getCurrentStep() as M, this.getNextStep() as M);
       }
       if (result) {
         this.activateNext();
@@ -112,11 +123,29 @@ export class WizardService<
   @reducer
   previous(): void {
     let result = true;
-    if (this.state.onPrevious) {
-      result = this.state.onPrevious(this.getCurrentStep() as M, this.getPreviousStep() as M);
+    const onPrevious = this.options.onPrevious ?? this.state.onPrevious;
+    if (onPrevious) {
+      result = onPrevious(this.getCurrentStep() as M, this.getPreviousStep() as M);
     }
     if (result) {
       this.activatePrevious();
+    }
+  }
+
+  @reducer
+  setOptions(animate: number, forwardOnly: boolean): void {
+    this.state.animate = animate;
+    if (this.state.forwardOnly !== forwardOnly) {
+      this.state.forwardOnly = forwardOnly;
+      if (!forwardOnly) {
+        // as at the creation of a step: every step can be opened
+        this.state.members.forEach((m) => {
+          if (!m.active) {
+            m.touched = true;
+          }
+          m.touching = true;
+        });
+      }
     }
   }
 

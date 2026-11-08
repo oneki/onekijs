@@ -31,7 +31,7 @@ const WizardContainer: FCC<Omit<WizardProps, 'Component'>> = ({
   stepSize = 3,
   TitleComponent = StepTitle,
   TitleContentComponent,
-  forwardOnly = true,
+  forwardOnly: forwardOnlyProp,
   hasSummaryStep = false,
   reviewLabel = 'Review and Submit',
 }) => {
@@ -39,6 +39,8 @@ const WizardContainer: FCC<Omit<WizardProps, 'Component'>> = ({
   const state = useWizardState();
   const service = useWizardService();
   const form = useForm();
+  // with a controller, the option of useWizardController
+  const forwardOnly = forwardOnlyProp ?? state.forwardOnly ?? true;
 
   const lastStepUid = service.getLastStep()?.uid;
 
@@ -64,8 +66,12 @@ const WizardContainer: FCC<Omit<WizardProps, 'Component'>> = ({
       kind: errorRef.current.length > 0 ? 'danger' : 'success',
       pattern: 'solid',
       className: 'o-wizard-control-button',
-      disabled: errorRef.current.length > 0,
-      onClick: hasSummaryStep && !service.isLastStep() && lastStepUid ? () => service.activate(lastStepUid) : onDone,
+      disabled: errorRef.current.length > 0 || state.submitting,
+      loading: state.submitting,
+      onClick:
+        hasSummaryStep && !service.isLastStep() && lastStepUid
+          ? () => service.activate(lastStepUid)
+          : () => service.done(onDone),
       type: 'button',
       children: hasSummaryStep && !service.isLastStep() ? reviewLabel : doneLabel,
     };

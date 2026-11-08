@@ -50,7 +50,8 @@ filled. A completed step turns green. On the last step, **Submit** calls `onDone
 ### Without a form
 
 A wizard whose steps have no fields (an onboarding, a presentation) does not need a `<Form>`: use `Step` only. The
-**Submit** button of the last step calls `onDone`.
+**Submit** button of the last step calls `onDone`. If `onDone` returns a promise, the button shows a loading state
+until it is settled.
 
 ```tsx live
 import { useState } from 'react';
@@ -218,10 +219,7 @@ export default function Example() {
 }
 ```
 
-:::caution
-`onNext` and `onPrevious` are read once, when the wizard is created. Read the current values from a stable object
-(the form controller, a ref, ...), not from a state variable of the component.
-:::
+The wizard always calls the last `onNext` and `onPrevious` it received: they can read the state of your component.
 
 ## Summary step
 
@@ -259,10 +257,11 @@ export default function Example() {
 A disabled step is greyed and skipped by **Next** and **Previous**. A hidden step disappears from the panel and is
 skipped too.
 
-- For a `Step`, `disabled` and `visible` set the initial state. Change it later with the controller of the wizard
+- For a `Step`, use the `disabled` and `visible` props, or the controller of the wizard
   (see [below](#controlling-the-wizard)): `disable(uid)`, `enable(uid)`, `hide(uid)`, `show(uid)`.
-- For a `FormStep`, use the form: `form.hide(name)`, `form.show(name)`, `form.disable(name)`, `form.enable(name)`. The
-  fields of a hidden or disabled step are hidden or disabled too, and they are not required anymore.
+- For a `FormStep`, use the `disabled` and `visible` props, or the form: `form.hide(name)`, `form.show(name)`,
+  `form.disable(name)`, `form.enable(name)`. The fields of a hidden or disabled step are hidden or disabled too, and
+  they are not required anymore.
 
 ```tsx live
 import { useState } from 'react';
@@ -344,7 +343,8 @@ export default function Example() {
 ## Controlling the wizard
 
 `useWizardController` creates the state of the wizard outside of the component. Give it the same options as the
-wizard (`forwardOnly`, `onNext`, `onPrevious`, `animate`), and pass it to the wizard with `controller`. The controller
+wizard (`forwardOnly`, `onNext`, `onPrevious`, `onDone`, `animate`; all of them are optional), and pass it to the
+wizard with `controller`. The controller
 moves between the steps (`next()`, `previous()`, `activate(uid)`), changes them (`hide`, `show`, `disable`, `enable`,
 `setTitle`, `setError`, ...) and gives their state (`getCurrentStep()`, `isFirstStep()`, `isLastStep()`, `state`).
 
@@ -382,7 +382,8 @@ export default function Example() {
 
 :::note
 With a `controller`, `forwardOnly`, `onNext`, `onPrevious` and `animate` are read from the options of
-`useWizardController`. `forwardOnly` also changes the buttons of the wizard: pass it to both, as in the example.
+`useWizardController` (they can change between two renders). A `forwardOnly` prop of the wizard overrides the option
+for its buttons.
 :::
 
 ## Customization
@@ -482,9 +483,9 @@ const theme = {
 | `inModal` | `boolean` | `false` | Uses the style of a wizard in a modal. Set by `WizardModal` |
 | `nextLabel` | `ReactNode` | `'Next'` | The label of the Next button |
 | `onCancel` | `AnyFunction` |  | Called when the user clicks on Cancel. The Cancel button is displayed only when this prop is set |
-| `onDone` | `AnyFunction` |  | Called when the user clicks on the Submit button of the wizard. Usually `form.submit` |
-| `onNext` | `(currentStep: M, nextStep: M) => boolean` |  | Called when the user clicks on Next. Returns `false` to stay on the current step. Read once, when the wizard is created |
-| `onPrevious` | `(currentStep: M, previousStep: M) => boolean` |  | Called when the user clicks on Previous. Returns `false` to stay on the current step. Read once, when the wizard is created |
+| `onDone` | `AnyFunction` |  | Called when the user clicks on the Submit button of the wizard. Usually `form.submit`. The wizard is submitting (its button is disabled) until the promise returned is settled |
+| `onNext` | `(currentStep: M, nextStep: M) => boolean` |  | Called when the user clicks on Next. Returns `false` to stay on the current step |
+| `onPrevious` | `(currentStep: M, previousStep: M) => boolean` |  | Called when the user clicks on Previous. Returns `false` to stay on the current step |
 | `previousLabel` | `string` | `'Previous'` | The label of the Previous button |
 | `reviewLabel` | `ReactNode` | `'Review and Submit'` | The label of the button that opens the summary step (with `hasSummaryStep`) |
 | `stepSize` | `GridSize` | `3` | The width of the panel of the steps, in columns of a grid of 12 |
@@ -519,8 +520,8 @@ The step also accepts these props:
 | `title` | `string` | | **Required.** The title of the step, in the panel and above the content |
 | `uid` | `string` | the `title` | The identifier of the step, used by the controller (`activate(uid)`, `hide(uid)`, ...) |
 | `active` | `boolean` | `false` | Opens this step first, instead of the first step |
-| `disabled` | `boolean` | `false` | The initial state of the step: a disabled step is greyed and skipped by Next and Previous |
-| `visible` | `boolean` | `true` | The initial visibility of the step: a hidden step is not in the panel and is skipped |
+| `disabled` | `boolean` | `false` | A disabled step is greyed and skipped by Next and Previous. A change of the prop is applied to the step |
+| `visible` | `boolean` | `true` | A hidden step is not in the panel and is skipped. A change of the prop is applied to the step |
 | `icon` | `ReactNode` | | Displayed before the title of the step, in the panel |
 | `className` | `string` | | A class added to the content of the step |
 
@@ -532,8 +533,9 @@ The step also accepts these props:
 | `name` | `string` |  | **Required.** The name of the step in the form: the identifier of the step, and the name used to hide or disable it (`form.hide(name)`, `form.disable(name)`, ...) |
 <!-- props:end -->
 
-`FormStep` also accepts the props of `Step`, except `uid`, `disabled` and `visible`: its `name` is its identifier, and
-its visibility is driven by the form (`form.hide(name)`, `form.disable(name)`, ...).
+`FormStep` also accepts the props of `Step`, except `uid`: its `name` is its identifier. `disabled` and `visible` are
+the metadata of the step in the form: a change of the prop calls `form.disable(name)`, `form.show(name)`, ..., and the
+form can change them too.
 
 ### WizardModal
 

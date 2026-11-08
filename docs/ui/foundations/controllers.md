@@ -81,7 +81,7 @@ them later has no effect: call the methods of the controller instead (`setData`,
 | Component | Hook | Returns |
 | --------- | ---- | ------- |
 | `Tabs` | `useTabsController(options?)` | A `TabsService`. `options`: `{ animate?: number }` (duration of the transition in ms, default `300`). |
-| `Wizard`, `WizardModal` | `useWizardController(props)` | A `WizardService`. `props`: `animate`, `forwardOnly`, `onNext`, `onPrevious`, `onDone`, `onCancel`. |
+| `Wizard`, `WizardModal` | `useWizardController(options?)` | A `WizardService`. `options`: `animate`, `forwardOnly`, `onNext`, `onPrevious`, `onDone`, `onCancel`. |
 | `Dashboard` | `useDashboardController()` | A `DashboardService`. |
 | `Table` | `useTableController(dataSource, columns, options?)` | A collection with the methods of a table. |
 | `List` | `useListController(dataSource, options?)` | A collection. |
@@ -160,9 +160,10 @@ The Submit button of the wizard follows the state of the enclosing `<Form>`: ren
 give `form.submit` to `onDone`.
 :::
 
-:::caution Where to set the callbacks
-With a controller, `onNext`, `onPrevious` and `forwardOnly` are read from the options of `useWizardController`, while
-`onDone`, `onCancel` and `forwardOnly` are read from the props of `<Wizard>`. Set `forwardOnly` on both.
+:::note Where to set the callbacks
+With a controller, `onNext`, `onPrevious` and `forwardOnly` are read from the options of `useWizardController` (the
+values of the last render). `onCancel` is read from the props of `<Wizard>`, and `onDone` from its props or else from
+the options. A `forwardOnly` prop of `<Wizard>` overrides the option for the buttons.
 :::
 
 ## Dashboard

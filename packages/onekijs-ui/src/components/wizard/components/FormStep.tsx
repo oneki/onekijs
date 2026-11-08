@@ -5,6 +5,7 @@ import {
   FormDisplayerProps,
   useFieldContainer,
   useFormDecorator,
+  useForm,
   useFormMetadata,
 } from 'onekijs-framework';
 import React, { useEffect, useRef } from 'react';
@@ -39,6 +40,9 @@ const FormStep: FCC<FormStepProps> = ({ name, disabled = false, visible = true, 
         </AccordionPanel>
       );
     },
+    // the initial state of the step, then form.show(name), form.disable(name), ...
+    visible,
+    disabled,
   });
   const metadata = useFormMetadata(decorator.name);
   const service = useWizardService();
@@ -54,11 +58,25 @@ const FormStep: FCC<FormStepProps> = ({ name, disabled = false, visible = true, 
 
   const initializedRef = useRef(false);
 
+  // the props follow the metadata of the step in the form when they change
+  const form = useForm();
+  const propsRef = useRef({ visible, disabled });
   useEffect(() => {
-    const visible = metadata.visible ?? true;
-    const disabled = metadata.disabled ?? false;
-    if (!visible) {
-      if (disabled) {
+    if (propsRef.current.visible !== visible) {
+      form.show(name, visible);
+    }
+    if (propsRef.current.disabled !== disabled) {
+      form.disable(name, disabled);
+    }
+    propsRef.current = { visible, disabled };
+  }, [form, name, visible, disabled]);
+
+  useEffect(() => {
+    // the props until the form has set the metadata of the step
+    const _visible = metadata.visible ?? propsRef.current.visible;
+    const _disabled = metadata.disabled ?? propsRef.current.disabled;
+    if (!_visible) {
+      if (_disabled) {
         service.disable(name);
         disable();
       } else {
@@ -76,7 +94,7 @@ const FormStep: FCC<FormStepProps> = ({ name, disabled = false, visible = true, 
         // we only use the show method if this is a change and not a initialization
         show();
       }
-      if (disabled) {
+      if (_disabled) {
         service.disable(name);
         disable();
       } else {
@@ -110,7 +128,7 @@ const FormStep: FCC<FormStepProps> = ({ name, disabled = false, visible = true, 
 
   return (
     <FormContext.Provider value={fieldContainer.context}>
-      <Step {...stepProps} uid={name} onTouch={touchAllFields} />
+      <Step {...stepProps} uid={name} visible={visible} disabled={disabled} onTouch={touchAllFields} />
     </FormContext.Provider>
   );
 };

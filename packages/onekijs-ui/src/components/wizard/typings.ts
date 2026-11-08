@@ -51,7 +51,12 @@ export type StepTitleProps<M extends StepState = StepState> = TabTitleProps<M> &
   TitleContentComponent?: React.FC<StepTitleProps>;
 };
 
-export type UseWizardController = (props: WizardProps) => WizardService;
+export type WizardOptions<M extends StepState = StepState> = Pick<
+  WizardProps<M>,
+  'animate' | 'forwardOnly' | 'onCancel' | 'onDone' | 'onNext' | 'onPrevious'
+>;
+
+export type UseWizardController = (options?: WizardOptions) => WizardService;
 
 export type WizardModalProps<M extends StepState = StepState> = ModalProps & WizardProps<M>;
 
@@ -121,17 +126,16 @@ export type WizardProps<M extends StepState = StepState> = Omit<
    */
   onCancel?: AnyFunction;
   /**
-   * Called when the user clicks on the Submit button of the wizard. Usually `form.submit`
+   * Called when the user clicks on the Submit button of the wizard. Usually `form.submit`. The wizard is submitting
+   * (its button is disabled) until the promise returned is settled
    */
   onDone?: AnyFunction;
   /**
-   * Called when the user clicks on Next. Returns `false` to stay on the current step. Read once, when the wizard is
-   * created
+   * Called when the user clicks on Next. Returns `false` to stay on the current step
    */
   onNext?: (currentStep: M, nextStep: M) => boolean;
   /**
-   * Called when the user clicks on Previous. Returns `false` to stay on the current step. Read once, when the wizard
-   * is created
+   * Called when the user clicks on Previous. Returns `false` to stay on the current step
    */
   onPrevious?: (currentStep: M, previousStep: M) => boolean;
   /**
