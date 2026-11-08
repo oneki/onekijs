@@ -18,7 +18,6 @@
     }
   },
   "module": "dist/index.modern.js",
-  "unpkg": "dist/index.umd.js",
   "scripts": {
     "clean": "rimraf dist",
     "build": "rimraf dist && tsc --emitDeclarationOnly --incremental false && rollup --config rollup.config.js",
