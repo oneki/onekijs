@@ -36,7 +36,8 @@ export type DropdownProps = {
    */
   onUpdate?: AnyFunction<void>;
   /**
-   * Called when the dropdown starts to open, with its DOM node
+   * Called when the dropdown starts to open, with its DOM node. `isAppearing` is `true` when the dropdown is mounted
+   * open
    */
   onDropStart?: (node: HTMLElement, isAppearing: boolean) => void;
   /**

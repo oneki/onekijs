@@ -300,7 +300,7 @@ dropdown with `styled(Dropdown)`.
 | `onCollapsing` | `(node: HTMLElement) => void` |  | Called during the closing animation, with the DOM node of the dropdown |
 | `onDropDone` | `(node: HTMLElement, isAppearing: boolean) => void` |  | Called when the dropdown is open (end of the animation), with its DOM node |
 | `onDropping` | `(node: HTMLElement, isAppearing: boolean) => void` |  | Called during the opening animation, with the DOM node of the dropdown |
-| `onDropStart` | `(node: HTMLElement, isAppearing: boolean) => void` |  | Called when the dropdown starts to open, with its DOM node |
+| `onDropStart` | `(node: HTMLElement, isAppearing: boolean) => void` |  | Called when the dropdown starts to open, with its DOM node. `isAppearing` is `true` when the dropdown is mounted open |
 | `onUpdate` | `AnyFunction<void>` |  | Called each time the position of the dropdown is computed again |
 | `open` | `boolean` |  | Displays the dropdown |
 | `placement` | `DropdownPlacement` | `'auto'` | The side of the trigger where the dropdown opens (`bottom-start`, `top`, `right-end`, ...). `auto`, `auto-start` and `auto-end` choose the side with the most room |
