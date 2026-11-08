@@ -31,7 +31,8 @@ export default abstract class BaseRouter implements Router {
   }
 
   get previousLocation(): Location {
-    return this.history[this.history.length - 2];
+    // the history is stored most recent first
+    return this.history[1];
   }
 
   get hash(): ParsedQuery<string> | null | undefined {
