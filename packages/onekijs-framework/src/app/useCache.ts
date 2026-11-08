@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react';
 import useLazyRef from '../core/useLazyRef';
-import CacheEntryService, { cacheKey } from './CacheEntryService';
+import CacheEntryService, { cacheKey, cacheUrl } from './CacheEntryService';
 import { CacheOptions } from './typings';
 import useGlobalProp from './useGlobalProp';
 import useGlobalService from './useGlobalService';
@@ -27,7 +27,7 @@ const useCache = <T = any>(
     }
   }, [url, optionsRef, service]);
 
-  const result = useGlobalProp(cacheKey(url || '__NOT_DEFINED'), {
+  const result = useGlobalProp(cacheKey(url ? cacheUrl(url, optionsRef.current) : '__NOT_DEFINED'), {
     loading: false,
     fetching: false,
     payload: options.defaultValue,

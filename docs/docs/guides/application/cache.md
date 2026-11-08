@@ -103,7 +103,8 @@ export default Categories;
 const [value, loading, refresh] = useCache<T>(url?: string | null, options?: CacheOptions<T>);
 ```
 
-`url`: the URL of the resource, which is also the key of the cache. `null` or `undefined`: nothing is fetched.
+`url`: the URL of the resource. With the `params` and `query` options, it is the key of the cache: `/api/users/:id` with
+`params: { id: 1 }` and with `params: { id: 2 }` are two entries. `null` or `undefined`: nothing is fetched.
 
 | Option | Type | Description |
 | ------ | ---- | ----------- |
@@ -112,17 +113,12 @@ const [value, loading, refresh] = useCache<T>(url?: string | null, options?: Cac
 | `delayLoading` | `number` | A number of milliseconds to wait before `loading` becomes `true` (avoids a flash of a loading indicator for fast requests). |
 | `onFetchSuccess` | `(result: T) => void` | Called with the result of the request. |
 | `onFetchError` | `(error: BasicError) => void` | Called when the request fails. |
+| `params`, `query` | `AnonymousObject<string>` | Replace the `:name` placeholders of the URL and add query parameters. They are part of the key of the entry. |
 | `headers`, `credentials`, `mode`, ... | | The options of `fetch()`. |
 | `auth` | `AnonymousObject` | Adds an `Authorization` header (`{ token }` or `{ basic: { user, password } }`). |
 | `fetcher` | `Fetcher` | Replaces the function that sends the request. |
 
 The entries are stored in the global state under the key `oneki.cache`.
-
-:::caution
-The key of an entry is the `url` argument. Put the path and query parameters in the URL itself
-(`/api/users/${id}?details=true`): with the `params` or `query` options, different requests would share the same
-entry.
-:::
 
 ## Related
 

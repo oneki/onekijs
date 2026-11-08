@@ -5,6 +5,7 @@ import { formatAsyncResponse, xhr } from '../core/xhr';
 import { BasicError } from '../types/error';
 import { SagaEffect } from '../types/saga';
 import { get, set } from '../utils/object';
+import { urlBuilder } from '../utils/router';
 import DefaultGlobalService from './GlobalService';
 import { CacheEntry, CacheOptions } from './typings';
 import { AnyState } from '../types/state';
@@ -12,6 +13,9 @@ import { AnyState } from '../types/state';
 const now = (): number => Math.floor(Date.now() / 1000);
 export const cacheKey = (key: string): string => `oneki.cache.${key.replaceAll('.', '_')}`;
 export const NO_EXPIRATION = Number.MAX_VALUE;
+/** The URL of a cache entry: the url with the params and the query of the options, which identifies the entry */
+export const cacheUrl = (url: string, options: CacheOptions<any> = {}): string =>
+  urlBuilder(url, options.params, options.query);
 const expirationTime = (response: Response, options: CacheOptions<any>): number => {
   let ttl: number | undefined = undefined;
   if (options.ttl) {
@@ -93,19 +97,21 @@ export default class CacheEntryService<T> extends DefaultGlobalService<AnyState>
   *fetch(url: string, options: CacheOptions<T> = {}, force = false) {
     const { store } = this.context;
     let loadingTask: Task | null = null;
+    // the request (with its params and query) identifies the entry. The fetcher receives the url and the options
+    const key = cacheUrl(url, options);
     try {
-      const cacheEntry = get(store.getState(), cacheKey(url)) as CacheEntry<T>;
+      const cacheEntry = get(store.getState(), cacheKey(key)) as CacheEntry<T>;
       if (cacheEntry && !force) {
         if (cacheEntry.expireAt && cacheEntry.expireAt > now()) return;
         if (cacheEntry.fetching) return;
       }
 
-      loadingTask = yield fork([this, this.delayLoading], url, options.delayLoading);
+      loadingTask = yield fork([this, this.delayLoading], key, options.delayLoading);
       const fetcher = options.fetcher || xhr;
       const response: Response = yield fetcher(url, 'GET', undefined, options);
       const result: T = yield formatAsyncResponse(response);
       yield cancel(loadingTask as Task);
-      yield this.setCache(url, {
+      yield this.setCache(key, {
         payload: result,
         expireAt: expirationTime(response, options),
         loading: false,
@@ -123,7 +129,7 @@ export default class CacheEntryService<T> extends DefaultGlobalService<AnyState>
       if (loadingTask) {
         yield cancel(loadingTask);
       }
-      yield this.setError(url, e as BasicError);
+      yield this.setError(key, e as BasicError);
       const onError = options.onFetchError;
       if (onError) {
         yield call(onError, e as BasicError);
