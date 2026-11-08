@@ -301,8 +301,8 @@ export type SelectConfig<T = any, I extends SelectItem<T> = SelectItem<T>> = Omi
    */
   multiple?: boolean;
   /**
-   * The validation status: `ValidationStatus.Error` and `ValidationStatus.Warning` color the border. In a `FormSelect`, the
-   * status comes from the validation of the field
+   * The validation status: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok` color the
+   * border. In a `FormSelect`, the status comes from the validation of the field
    */
   status?: ValidationStatus;
   name?: string;

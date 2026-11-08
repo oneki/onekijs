@@ -56,8 +56,8 @@ export default function Example() {
 
 ## Status and disabled
 
-`status` colors the border: `ValidationStatus.Error` in red, `ValidationStatus.Warning` in orange. In a
-`FormTextarea`, the status comes from the validation of the field. `disabled` grays the textarea out.
+`status` colors the border: `ValidationStatus.Error` in red, `ValidationStatus.Warning` in orange, `ValidationStatus.Ok`
+in green. In a `FormTextarea`, the status comes from the validation of the field. `disabled` grays the textarea out.
 
 ```tsx live
 import { ValidationStatus } from 'onekijs';
@@ -68,6 +68,7 @@ export default function Example() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 400 }}>
       <Textarea status={ValidationStatus.Error} rows={2} defaultValue="Invalid value" />
       <Textarea status={ValidationStatus.Warning} rows={2} defaultValue="Suspicious value" />
+      <Textarea status={ValidationStatus.Ok} rows={2} defaultValue="Valid value" />
       <Textarea disabled rows={2} defaultValue="Disabled" />
     </div>
   );
@@ -159,9 +160,9 @@ export default function Example() {
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `size` | `TshirtSize` | `'medium'` | The size of the textarea (its padding and font size) |
-| `status` | `ValidationStatus` |  | The validation status of the textarea: `ValidationStatus.Error` and `ValidationStatus.Warning` color the border. In a `FormTextarea`, the status comes from the validation of the field and this prop is ignored |
+| `status` | `ValidationStatus` |  | The validation status of the textarea: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok` color the border. In a `FormTextarea`, the status comes from the validation of the field and this prop is ignored |
 
-Also accepts the attributes of the native element (`DOMAttributes`).
+Also accepts the attributes of the native element (`TextareaHTMLAttributes`).
 <!-- props:end -->
 
 ### FormTextarea

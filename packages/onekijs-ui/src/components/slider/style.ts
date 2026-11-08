@@ -175,7 +175,7 @@ export const sliderStyle: ComponentStyle<SliderProps> = ({
     &.o-slider-status-warning {
       ${colorVar('--o-slider-thumb-border-color', 'warning')}
     }
-    &.o-slider-status-success {
+    &.o-slider-status-ok {
       ${colorVar('--o-slider-thumb-border-color', 'success')}
     }
 

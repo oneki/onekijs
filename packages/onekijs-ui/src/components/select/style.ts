@@ -63,7 +63,7 @@ const selectStyle: ComponentStyle<SelectProps | TreeSelectProps> = ({ theme, cli
         }
       }
     }
-    &.o-select-status-success {
+    &.o-select-status-ok {
       .o-select-input-container,
       .o-select-input-container.o-select-input-focus {
         ${borderColor('success')}

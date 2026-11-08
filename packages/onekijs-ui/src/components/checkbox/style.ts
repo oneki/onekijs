@@ -111,7 +111,7 @@ const checkboxStyle: ComponentStyle<CheckboxProps> = ({
       }
     }
 
-    &.o-checkbox-status-success {
+    &.o-checkbox-status-ok {
       .o-checkbox-container {
         ${borderColor('success')}
       }

@@ -4,7 +4,7 @@ import { FieldLayoutProps } from '../field/typings';
 
 export type TextareaProps = Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'size'> & {
   /**
-   * The validation status of the textarea: `ValidationStatus.Error` and `ValidationStatus.Warning` color the border. In a `FormTextarea`, the status comes from the validation of the field and this prop is ignored
+   * The validation status of the textarea: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok` color the border. In a `FormTextarea`, the status comes from the validation of the field and this prop is ignored
    */
   status?: ValidationStatus;
   /**

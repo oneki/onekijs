@@ -56,8 +56,8 @@ export default function Example() {
 
 ## Status and disabled
 
-`status` colors the box: `ValidationStatus.Error` in red, `ValidationStatus.Warning` in orange. In a `FormCheckbox`,
-the status comes from the validation of the field. `disabled` prevents the clicks.
+`status` colors the box: `ValidationStatus.Error` in red, `ValidationStatus.Warning` in orange, `ValidationStatus.Ok` in
+green. In a `FormCheckbox`, the status comes from the validation of the field. `disabled` prevents the clicks.
 
 ```tsx live
 import { ValidationStatus } from 'onekijs';
@@ -68,6 +68,7 @@ export default function Example() {
     <div style={{ display: 'flex', gap: 24 }}>
       <Checkbox label="Error" status={ValidationStatus.Error} value={true} />
       <Checkbox label="Warning" status={ValidationStatus.Warning} value={true} />
+      <Checkbox label="Ok" status={ValidationStatus.Ok} value={true} />
       <Checkbox label="Disabled" disabled value={true} />
       <Checkbox label="Disabled" disabled value={false} />
     </div>
@@ -160,10 +161,10 @@ export default function Example() {
 | `bordered` | `boolean` | `true` | Draws a border around the box. Without border, only the check mark is visible |
 | `label` | `ReactNode` |  | The text displayed next to the box. Clicking on it toggles the checkbox |
 | `onChange` | `(checked: boolean) => void` |  | Called with the new state (`true` when checked) each time the user clicks on the checkbox |
-| `status` | `ValidationStatus` |  | The validation status of the checkbox: `ValidationStatus.Error` and `ValidationStatus.Warning` color the box. In a `FormCheckbox`, the status comes from the validation of the field and this prop is ignored |
+| `status` | `ValidationStatus` |  | The validation status of the checkbox: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok` color the box. In a `FormCheckbox`, the status comes from the validation of the field and this prop is ignored |
 | `value` | `boolean` | `false` | `true` if the checkbox is checked. The checkbox is controlled: update this value in `onChange` |
 
-Also accepts the attributes of the native element (`DOMAttributes`).
+Also accepts the attributes of the native element (`InputHTMLAttributes`).
 <!-- props:end -->
 
 ### FormCheckbox

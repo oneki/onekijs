@@ -76,7 +76,7 @@ const inputStyle: ComponentStyle<InputProps> = ({ theme, disabled }) => {
       ${borderColor('warning')}
     }
 
-    &.o-input-status-success {
+    &.o-input-status-ok {
       ${borderColor('success')}
     }
   `;

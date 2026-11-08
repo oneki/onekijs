@@ -104,8 +104,8 @@ In a form, `Form` and the settings of the application can give a default size to
 
 ## Status and disabled
 
-`status` colors the border: `ValidationStatus.Error` in red, `ValidationStatus.Warning` in orange. In a `FormInput`,
-the status comes from the validation of the field. `disabled` grays the input out.
+`status` colors the border: `ValidationStatus.Error` in red, `ValidationStatus.Warning` in orange, `ValidationStatus.Ok`
+in green. In a `FormInput`, the status comes from the validation of the field. `disabled` grays the input out.
 
 ```tsx live
 import { ValidationStatus } from 'onekijs';
@@ -116,6 +116,7 @@ export default function Example() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 320 }}>
       <Input status={ValidationStatus.Error} defaultValue="Invalid value" />
       <Input status={ValidationStatus.Warning} defaultValue="Suspicious value" />
+      <Input status={ValidationStatus.Ok} defaultValue="Valid value" />
       <Input disabled defaultValue="Disabled" />
     </div>
   );
@@ -332,10 +333,10 @@ export default function Example() {
 | `PrefixComponent` | `React.FC<InputProps>` |  | A component displayed before the text, inside the border of the input (an icon, a unit, ...). It receives the props of the input and the class name `o-input-prefix` |
 | `selectOnFocus` | `boolean` | `false` | Selects the whole text when the input gets the focus |
 | `size` | `TshirtSize` | `'medium'` | The size of the input (its height and font size) |
-| `status` | `ValidationStatus` |  | The validation status of the input: `ValidationStatus.Error` and `ValidationStatus.Warning` color the border. In a `FormInput`, the status comes from the validation of the field and this prop is ignored |
+| `status` | `ValidationStatus` |  | The validation status of the input: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok` color the border. In a `FormInput`, the status comes from the validation of the field and this prop is ignored |
 | `SuffixComponent` | `React.FC<InputProps>` |  | A component displayed after the text, inside the border of the input. It receives the props of the input and the class name `o-input-suffix` |
 
-Also accepts the attributes of the native element (`DOMAttributes`).
+Also accepts the attributes of the native element (`InputHTMLAttributes`).
 <!-- props:end -->
 
 ### FormInput

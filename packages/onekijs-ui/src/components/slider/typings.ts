@@ -74,7 +74,7 @@ export type SliderProps = Omit<
    */
   size?: TshirtSize;
   /**
-   * The validation status of the slider: `ValidationStatus.Error` and `ValidationStatus.Warning` color the border of the thumb. In a `FormSlider`, the status comes from the validation of the field and this prop is ignored
+   * The validation status of the slider: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok` color the border of the thumb. In a `FormSlider`, the status comes from the validation of the field and this prop is ignored
    */
   status?: ValidationStatus;
   /**

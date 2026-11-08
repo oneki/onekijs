@@ -28,7 +28,7 @@ export interface CheckboxProps
    */
   bordered?: boolean;
   /**
-   * The validation status of the checkbox: `ValidationStatus.Error` and `ValidationStatus.Warning` color the box. In a `FormCheckbox`, the status comes from the validation of the field and this prop is ignored
+   * The validation status of the checkbox: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok` color the box. In a `FormCheckbox`, the status comes from the validation of the field and this prop is ignored
    */
   status?: ValidationStatus;
 }

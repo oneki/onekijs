@@ -246,12 +246,12 @@ export default function Example() {
 | `onChange` | `(value: number) => void` |  | Called with the new numeric value each time the user moves the thumb |
 | `showValue` | `boolean` | `false` | Displays the current value next to the slider |
 | `size` | `TshirtSize` | `'medium'` | The size of the slider |
-| `status` | `ValidationStatus` |  | The validation status of the slider: `ValidationStatus.Error` and `ValidationStatus.Warning` color the border of the thumb. In a `FormSlider`, the status comes from the validation of the field and this prop is ignored |
+| `status` | `ValidationStatus` |  | The validation status of the slider: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok` color the border of the thumb. In a `FormSlider`, the status comes from the validation of the field and this prop is ignored |
 | `step` | `number` | `1` | The granularity of the slider |
 | `value` | `number` |  | The value of a controlled slider |
 | `width` | `SizePropertyTheme \| Property.Width<TLength>` |  | The width of the slider (overrides theme.slider.width) |
 
-Also accepts the attributes of the native element (`DOMAttributes`).
+Also accepts the attributes of the native element (`InputHTMLAttributes`).
 <!-- props:end -->
 
 ### FormSlider

@@ -527,7 +527,7 @@ export default function Example() {
 | `sameWidth` | `boolean` | `true` | Widens the dropdown when an option is wider than the dropdown |
 | `searchable` | `boolean` | `true` | Lets the user type in the input to search the options. When `false`, the input only displays the selected option |
 | `size` | `TshirtSize` | `'medium'` | The size of the select |
-| `status` | `ValidationStatus` |  | The validation status: `ValidationStatus.Error` and `ValidationStatus.Warning` color the border. In a `FormSelect`, the status comes from the validation of the field |
+| `status` | `ValidationStatus` |  | The validation status: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok` color the border. In a `FormSelect`, the status comes from the validation of the field |
 | `validateValue` | `boolean` | `true` | Checks that the value is one of the options (also after a change of the options, e.g. a filter). An invalid value is replaced by the default value, or `null` |
 | `value` | `T \| T[] \| null` |  | The selected value (the entry of the `dataSource`, or the first element of a `[value, label]` tuple), or an array of values when `multiple` is set |
 <!-- props:end -->

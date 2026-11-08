@@ -19,7 +19,7 @@ export type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size
    */
   SuffixComponent?: React.FC<InputProps>;
   /**
-   * The validation status of the input: `ValidationStatus.Error` and `ValidationStatus.Warning` color the border. In a `FormInput`, the status comes from the validation of the field and this prop is ignored
+   * The validation status of the input: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok` color the border. In a `FormInput`, the status comes from the validation of the field and this prop is ignored
    */
   status?: ValidationStatus;
   /**

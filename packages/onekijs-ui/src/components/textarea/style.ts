@@ -76,7 +76,7 @@ const textareaStyle: ComponentStyle<TextareaProps> = ({ theme, disabled }) => {
       ${borderColor('warning')}
     }
 
-    &.o-textarea-status-success {
+    &.o-textarea-status-ok {
       ${borderColor('success')}
     }
   `;
