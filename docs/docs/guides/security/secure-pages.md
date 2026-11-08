@@ -152,8 +152,7 @@ context is often simpler: see [Security context](./security-context.md#read-one-
 
 ## Routes
 
-There is no secured route component: wrap the component of the page with `secure()`. The `SecureRoute` component found in
-the sources of `onekijs` is not exported.
+There is no secured route component: wrap the component of the page with `secure()`.
 
 ## API
 
