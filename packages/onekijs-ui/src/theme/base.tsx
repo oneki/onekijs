@@ -1,10 +1,29 @@
-import { FCC, get, set, simpleMergeDeep } from 'onekijs-framework';
+import { AnonymousObject, FCC, get, set, simpleMergeDeep } from 'onekijs-framework';
 import React from 'react';
 import { ThemeProvider } from 'styled-components';
-import { ColorKeys, Theme, ThemeProps } from '../styles/typings';
+import { ColorKeys, DeepPartial, Theme, ThemeProps } from '../styles/typings';
 import { darken, lighten } from '../utils/color';
 
-export const baseTheme = (customTheme: Partial<Theme> = {}): Theme => {
+// a copy of the plain objects of a theme (the components, like GlobalStyles, are kept as is)
+const copyTheme = (value: any): any => {
+  if (value && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype && !value.$$typeof) {
+    return Object.keys(value).reduce((result: any, key) => {
+      result[key] = copyTheme(value[key]);
+      return result;
+    }, {});
+  }
+  return value;
+};
+
+/**
+ * Deep-merges the tokens of a theme into the overrides: a token of `customTheme` wins over the same token of `theme`.
+ * Unlike `simpleMergeDeep`, it does not modify `customTheme`
+ */
+export const mergeTheme = <T = DeepPartial<Theme>>(customTheme: DeepPartial<Theme>, theme: AnonymousObject): T => {
+  return simpleMergeDeep(copyTheme(customTheme), theme);
+};
+
+export const baseTheme = (customTheme: DeepPartial<Theme> = {}): Theme => {
   const theme: Partial<Theme> = {
     breakpoints: {
       xs: '576px',
@@ -486,6 +505,9 @@ export const baseTheme = (customTheme: Partial<Theme> = {}): Theme => {
     },
   };
 
+  // the derived tokens are computed from the colors of the custom theme, if any
+  const colors = Object.assign({}, theme.colors, customTheme.colors);
+
   theme.accordion = {
     fontWeight: 'bold',
     fontColor: 'inherit',
@@ -496,7 +518,7 @@ export const baseTheme = (customTheme: Partial<Theme> = {}): Theme => {
     togglerIconHeight: 'md',
     bgColor: 'inherit',
     activeBgColor: 'primary',
-    hoverBgColor: lighten(get<any>(theme.colors, 'primary', ''), 400),
+    hoverBgColor: lighten(get<any>(colors, 'primary', ''), 400),
     borderColor: 'light',
     borderRadius: 'xl',
     borderStyle: 'solid',
@@ -506,7 +528,7 @@ export const baseTheme = (customTheme: Partial<Theme> = {}): Theme => {
   };
 
   // set(theme.table, 'thFilterInputBgColor', lighten(get(theme.colors, 'primary', ''), 400));
-  set<any>(theme.table, 'tdHoverBgColor', lighten(get<any>(theme.colors, 'primary', ''), 400));
+  set<any>(theme.table, 'tdHoverBgColor', lighten(get<any>(colors, 'primary', ''), 400));
 
   Object.keys(ColorKeys).forEach((kind) => {
     set<any>(theme, `buttons.${kind}`, {
@@ -533,12 +555,12 @@ export const baseTheme = (customTheme: Partial<Theme> = {}): Theme => {
       fontSizeLarge: 'lg',
       fontWeight: 'bold',
       hoverColor: ['light', 'lightest', 'lighter', 'white'].includes(kind) ? 'black' : 'white',
-      hoverColorFlat: lighten(get<any>(theme.colors, kind, ''), 100),
+      hoverColorFlat: lighten(get<any>(colors, kind, ''), 100),
       hoverColorOutline: kind,
-      hoverBgColor: darken(get<any>(theme.colors, kind, ''), 100),
+      hoverBgColor: darken(get<any>(colors, kind, ''), 100),
       hoverBgColorFlat: 'transparent',
-      hoverBgColorOutline: lighten(get<any>(theme.colors, kind, ''), 400),
-      hoverBorderColor: darken(get<any>(theme.colors, kind, ''), 100),
+      hoverBgColorOutline: lighten(get<any>(colors, kind, ''), 400),
+      hoverBorderColor: darken(get<any>(colors, kind, ''), 100),
       hoverBorderColorFlat: 'transparent',
       hoverBorderColorOutline: kind,
       letterSpacingMedium: 'normal',
@@ -565,7 +587,7 @@ export const baseTheme = (customTheme: Partial<Theme> = {}): Theme => {
       color: ['light', 'lightest', 'white'].includes(kind) ? 'darkest' : 'white',
       linkColor: ['light', 'lightest', 'white'].includes(kind)
         ? 'primary'
-        : lighten(get<any>(theme.colors, 'primary', ''), 200),
+        : lighten(get<any>(colors, 'primary', ''), 200),
       borderColor: kind,
       borderRadius: 'sm',
       borderStyle: 'solid',
@@ -576,15 +598,15 @@ export const baseTheme = (customTheme: Partial<Theme> = {}): Theme => {
     });
   });
 
-  return simpleMergeDeep(customTheme, theme);
+  return mergeTheme<Theme>(customTheme, theme);
 };
 
-export const BaseTheme: FCC<ThemeProps> = ({ theme, children }) => {
+export const BaseTheme: FCC<ThemeProps> = ({ theme, globalStyles = true, children }) => {
   const t = baseTheme(theme);
   const GlobalStyles = t.GlobalStyles;
   return (
     <>
-      {GlobalStyles && <GlobalStyles theme={t} />}
+      {globalStyles && GlobalStyles && <GlobalStyles theme={t} />}
       <ThemeProvider theme={t}>{children}</ThemeProvider>
     </>
   );

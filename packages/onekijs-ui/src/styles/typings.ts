@@ -676,8 +676,25 @@ export type SizePropertyTheme =
   | 'screen-lg'
   | 'screen-xl';
 
+/**
+ * A theme where every token is optional, at any depth: the overrides given to a theme
+ */
+export type DeepPartial<T> = {
+  [K in keyof T]?: T[K] extends (...args: any[]) => any ? T[K] : T[K] extends object ? DeepPartial<T[K]> : T[K];
+};
+
 export type ThemeProps = {
-  theme?: Partial<Theme>;
+  /**
+   * The tokens that override the tokens of the theme (deep-merged with them)
+   */
+  theme?: DeepPartial<Theme>;
+  /**
+   * Renders the global styles of the theme (`GlobalStyles`). They apply to the whole page: set it to `false` on a
+   * theme nested in another one
+   *
+   * @defaultValue true
+   */
+  globalStyles?: boolean;
 };
 
 export type ColorPropertyTheme = keyof typeof ColorKeys;

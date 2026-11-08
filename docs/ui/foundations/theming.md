@@ -155,24 +155,17 @@ only the tokens you change, the other tokens keep their value.
 
 ```tsx live theme=clarity
 import { ClarityTheme } from 'onekijs-theme-clarity';
-import { Button, Checkbox, Theme } from 'onekijs-ui';
+import { Button, Checkbox, DeepPartial, Theme } from 'onekijs-ui';
 
-const overrides = {
+const overrides: DeepPartial<Theme> = {
   colors: {
     primary: 'purple-600',
   },
-  buttons: {
-    primary: {
-      hoverBgColor: 'purple-700',
-      hoverBorderColor: 'purple-700',
-      hoverBgColorOutline: 'purple-100',
-    },
-  },
-} as Partial<Theme>;
+};
 
 export default function Example() {
   return (
-    <ClarityTheme theme={overrides}>
+    <ClarityTheme theme={overrides} globalStyles={false}>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
         <Button>Solid</Button>
         <Button pattern="outline">Outline</Button>
@@ -183,18 +176,19 @@ export default function Example() {
 }
 ```
 
-Everything that uses `primary` (buttons, checkboxes, focused inputs, active tabs, ...) is now purple.
+Everything that uses `primary` (buttons, checkboxes, focused inputs, active tabs, ...) is now purple, including the
+hover colors.
 
-:::caution Derived tokens
-A few tokens are computed from the default colors when the theme is built: the hover colors of the buttons
+A few tokens are **derived** from the colors when the theme is built: the hover colors of the buttons
 (`buttons.<color>.hoverBgColor`, `hoverBorderColor`, `hoverColorFlat`, `hoverBgColorOutline`), the hover color of the
-table rows (`table.tdHoverBgColor`) and of the accordion (`accordion.hoverBgColor`), the link color of the tooltips.
-They do not follow a color you override: set them too, as in the example above.
-:::
+table rows (`table.tdHoverBgColor`), the colors of the accordion (`accordion.hoverBgColor`, `activeBgColor`) and the
+link color of the tooltips. They are lighter or darker shades of the color on its palette scale (`purple-600` gives
+`purple-500`, ...), so they follow a color you override when it is a key of the palette. With a CSS color
+(`'#7c3aed'`), there is no scale: the derived tokens take the color itself, set them to choose a hover color.
 
 :::tip TypeScript
-The type of the `theme` prop is `Partial<Theme>`: TypeScript expects complete blocks (`colors`, `buttons`, ...).
-Declare your overrides with `as Partial<Theme>` to pass only the tokens you change.
+The type of the `theme` prop is `DeepPartial<Theme>` (exported by `onekijs-ui`): every token is optional, at any depth.
+Type your overrides with it to have the completion of the tokens.
 :::
 
 ### Customize a component
@@ -203,9 +197,9 @@ The tokens of a component change all its instances. Here, the cards and the inpu
 
 ```tsx live theme=clarity
 import { ClarityTheme } from 'onekijs-theme-clarity';
-import { Card, Input, Theme } from 'onekijs-ui';
+import { Card, DeepPartial, Input, Theme } from 'onekijs-ui';
 
-const overrides = {
+const overrides: DeepPartial<Theme> = {
   card: {
     bgColor: 'lightest',
     borderColor: 'primary',
@@ -218,11 +212,11 @@ const overrides = {
     borderFocusColor: 'success',
     paddingX: 'lg',
   },
-} as Partial<Theme>;
+};
 
 export default function Example() {
   return (
-    <ClarityTheme theme={overrides}>
+    <ClarityTheme theme={overrides} globalStyles={false}>
       <Card title="Profile">
         <Input placeholder="Your name" />
       </Card>
@@ -238,14 +232,14 @@ Pass the overrides to the theme at the root of your application:
 ```tsx title="src/main.tsx"
 import { App } from 'onekijs';
 import { ClarityTheme } from 'onekijs-theme-clarity';
-import { Theme } from 'onekijs-ui';
+import { DeepPartial, Theme } from 'onekijs-ui';
 import { createRoot } from 'react-dom/client';
 import AppRoutes from './routes';
 
-const overrides = {
+const overrides: DeepPartial<Theme> = {
   colors: { primary: 'purple-600' },
   font: { families: { sans: 'Inter, sans-serif' } },
-} as Partial<Theme>;
+};
 
 createRoot(document.getElementById('root')!).render(
   <App>
@@ -257,8 +251,10 @@ createRoot(document.getElementById('root')!).render(
 ```
 
 A theme can also be nested to restyle one part of the page, as in the examples above. The nested theme replaces the
-theme for its children, but its global styles (if any) apply to the whole page: avoid overriding `colors.background`
-or `GlobalStyles` in a nested theme.
+theme for its children. Its global styles (if any) would apply to the whole page: give `globalStyles={false}` to a
+nested theme, so that only the theme at the root renders them.
+
+The theme does not modify the object of the overrides: the same object can be given to several themes.
 
 ## Global styles
 
@@ -273,7 +269,7 @@ Replace them by your own in the `theme` prop. `preflight()`, exported by `onekij
 import { createGlobalStyle } from 'styled-components';
 import { ClarityTheme } from 'onekijs-theme-clarity';
 import { FCC } from 'onekijs';
-import { fontFamily, preflight, Theme } from 'onekijs-ui';
+import { DeepPartial, fontFamily, preflight, Theme } from 'onekijs-ui';
 
 const GlobalStyles = createGlobalStyle`
   ${preflight()}
@@ -283,7 +279,7 @@ const GlobalStyles = createGlobalStyle`
   }
 `;
 
-const overrides = { GlobalStyles } as Partial<Theme>;
+const overrides: DeepPartial<Theme> = { GlobalStyles };
 
 export const AppTheme: FCC = ({ children }) => <ClarityTheme theme={overrides}>{children}</ClarityTheme>;
 ```
@@ -297,8 +293,18 @@ The base colors reference the keys of the Tailwind palette (`gray-100` ... `gray
 ...): start from `tailwindPalette` and add your colors, or give a palette with the same keys.
 
 ```tsx live
-import { FCC, simpleMergeDeep } from 'onekijs';
-import { BaseTheme, baseTheme, Button, Palette, tailwindPalette, Theme, ThemeProps } from 'onekijs-ui';
+import { FCC } from 'onekijs';
+import {
+  BaseTheme,
+  baseTheme,
+  Button,
+  DeepPartial,
+  mergeTheme,
+  Palette,
+  tailwindPalette,
+  Theme,
+  ThemeProps,
+} from 'onekijs-ui';
 
 const brandPalette: Palette = {
   colors: {
@@ -310,7 +316,7 @@ const brandPalette: Palette = {
   },
 };
 
-export const brandTheme = (customTheme: Partial<Theme> = {}): Theme => {
+export const brandTheme = (customTheme: DeepPartial<Theme> = {}): Theme => {
   const theme = {
     palette: brandPalette,
     colors: { primary: 'brand-600' },
@@ -324,14 +330,14 @@ export const brandTheme = (customTheme: Partial<Theme> = {}): Theme => {
     },
   };
   // the values of customTheme win over the values of the brand theme
-  return baseTheme(simpleMergeDeep(customTheme, theme));
+  return baseTheme(mergeTheme(customTheme, theme));
 };
 
 export const BrandTheme: FCC<ThemeProps> = (props) => <BaseTheme {...props} theme={brandTheme(props.theme)} />;
 
 export default function Example() {
   return (
-    <BrandTheme>
+    <BrandTheme globalStyles={false}>
       <div style={{ display: 'flex', gap: 8 }}>
         <Button>Primary</Button>
         <Button pattern="outline">Outline</Button>
@@ -342,8 +348,9 @@ export default function Example() {
 }
 ```
 
-`simpleMergeDeep(target, source)` (from `onekijs`) copies into `target` the values of `source` that `target` does not
-define: the first argument wins. `baseTheme(theme)` then adds the default tokens that are still missing.
+`mergeTheme(customTheme, theme)` (from `onekijs-ui`) deep-merges the tokens of `theme` with the overrides: the first
+argument wins, and it is not modified. `baseTheme(theme)` then adds the default tokens that are still missing, and
+derives the hover colors from your colors.
 
 To compute the derived tokens of every color, as the provided themes do, loop over `ColorKeys` and use the helpers
 `lighten(paletteKey, gap)` and `darken(paletteKey, gap)` (from `onekijs-ui`): `lighten('blue-600', 100)` returns
@@ -435,10 +442,11 @@ declare module 'styled-components' {
 
 | Export | Package | Description |
 | ------ | ------- | ----------- |
-| `ClarityTheme`, `TailwindTheme`, `BaseTheme` | `onekijs-theme-clarity`, `onekijs-ui` | Theme components. Prop: `theme?: Partial<Theme>`, deep-merged with the tokens of the theme. |
+| `ClarityTheme`, `TailwindTheme`, `BaseTheme` | `onekijs-theme-clarity`, `onekijs-ui` | Theme components. Props: `theme?: DeepPartial<Theme>`, deep-merged with the tokens of the theme, and `globalStyles` (`true` by default: renders the global styles of the theme). |
 | `clarityTheme(overrides?)`, `tailwindTheme(overrides?)`, `baseTheme(overrides?)` | idem | Build the theme object. |
 | `clarityPalette`, `tailwindPalette` | idem | The palettes (`{ colors: { 'blue-500': '...' } }`). |
-| `Theme`, `ThemeProps`, `Palette`, `ColorKeys` | `onekijs-ui` | The types of a theme. |
+| `mergeTheme(customTheme, theme)` | `onekijs-ui` | Deep-merges `theme` with the overrides (`customTheme` wins), without modifying them. |
+| `Theme`, `DeepPartial`, `ThemeProps`, `Palette`, `ColorKeys` | `onekijs-ui` | The types of a theme. `DeepPartial<Theme>` is the type of the overrides. |
 | `lighten(color, gap)`, `darken(color, gap)` | `onekijs-ui` | Move a palette key on its scale (`blue-500` → `blue-400` / `blue-600`). |
 | `preflight()` | `onekijs-ui` | The CSS reset of the box model, for your global styles. |
 

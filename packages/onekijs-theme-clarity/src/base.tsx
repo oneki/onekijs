@@ -1,10 +1,12 @@
-import { FCC, get, set, simpleMergeDeep } from 'onekijs-framework';
+import { FCC, get, set } from 'onekijs-framework';
 import {
   BaseTheme,
   baseTheme,
   colorFormatter,
   ColorKeys,
+  DeepPartial,
   lighten,
+  mergeTheme,
   Palette,
   preflight,
   Theme,
@@ -158,7 +160,7 @@ export const clarityPalette: Palette = {
   },
 };
 
-export const clarityTheme = (customTheme: Partial<Theme> = {}): Theme => {
+export const clarityTheme = (customTheme: DeepPartial<Theme> = {}): Theme => {
   const clarityTheme = {
     palette: clarityPalette,
     colors: {
@@ -335,12 +337,18 @@ export const clarityTheme = (customTheme: Partial<Theme> = {}): Theme => {
     GlobalStyles,
   };
 
-  clarityTheme.accordion.activeBgColor = lighten(get<any>(clarityTheme.colors, 'primary', ''), 500);
+  // the derived tokens are computed from the colors of the custom theme, if any
+  const colors = Object.assign({}, clarityTheme.colors, customTheme.colors);
+
+  clarityTheme.accordion.activeBgColor = lighten(get<any>(colors, 'primary', ''), 500);
+  // the same tints as the base theme gives to its own (lighter) primary color
+  set<any>(clarityTheme, 'table.tdHoverBgColor', lighten(get<any>(colors, 'primary', ''), 500));
 
   Object.keys(ColorKeys).forEach((kind) => {
     set<any>(clarityTheme, `buttons.${kind}.fontWeight`, 'medium');
-    set<any>(clarityTheme, `buttons.${kind}.hoverBgColor`, lighten(get<any>(clarityTheme.colors, kind, ''), 100));
-    set<any>(clarityTheme, `buttons.${kind}.hoverBorderColor`, lighten(get<any>(clarityTheme.colors, kind, ''), 100));
+    set<any>(clarityTheme, `buttons.${kind}.hoverBgColor`, lighten(get<any>(colors, kind, ''), 100));
+    set<any>(clarityTheme, `buttons.${kind}.hoverBorderColor`, lighten(get<any>(colors, kind, ''), 100));
+    set<any>(clarityTheme, `buttons.${kind}.hoverColorFlat`, lighten(get<any>(colors, kind, ''), 200));
     set<any>(clarityTheme, `buttons.${kind}.textTransform`, 'uppercase');
     set<any>(clarityTheme, `buttons.${kind}.letterSpacingSmall`, '3xl');
     set<any>(clarityTheme, `buttons.${kind}.letterSpacingMedium`, '3xl');
@@ -360,8 +368,11 @@ export const clarityTheme = (customTheme: Partial<Theme> = {}): Theme => {
     set<any>(
       clarityTheme,
       `buttons.${kind}.hoverBgColorOutline`,
-      lighten(get<any>(clarityTheme.colors, kind, ''), 700),
+      lighten(get<any>(colors, kind, ''), 700),
     );
+    if (!['light', 'lightest', 'white'].includes(kind)) {
+      set<any>(clarityTheme, `tooltip.${kind}.linkColor`, lighten(get<any>(colors, 'primary', ''), 300));
+    }
     set<any>(
       clarityTheme,
       `tooltip.${kind}.color`,
@@ -369,7 +380,7 @@ export const clarityTheme = (customTheme: Partial<Theme> = {}): Theme => {
     );
   });
 
-  return baseTheme(simpleMergeDeep(customTheme, clarityTheme)) as Theme;
+  return baseTheme(mergeTheme(customTheme, clarityTheme)) as Theme;
 };
 
 export const ClarityTheme: FCC<ThemeProps> = (props) => {

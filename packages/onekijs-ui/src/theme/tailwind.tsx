@@ -1,7 +1,7 @@
-import { FCC, simpleMergeDeep } from 'onekijs-framework';
+import { FCC } from 'onekijs-framework';
 import React from 'react';
-import { Palette, Theme, ThemeProps } from '../styles/typings';
-import { BaseTheme, baseTheme } from './base';
+import { DeepPartial, Palette, Theme, ThemeProps } from '../styles/typings';
+import { BaseTheme, baseTheme, mergeTheme } from './base';
 
 export const tailwindPalette: Palette = {
   colors: {
@@ -102,8 +102,8 @@ export const tailwindPalette: Palette = {
   },
 };
 
-export const tailwindTheme = (customTheme: Partial<Theme> = {}): Theme => {
-  const theme = simpleMergeDeep(customTheme, { palette: tailwindPalette });
+export const tailwindTheme = (customTheme: DeepPartial<Theme> = {}): Theme => {
+  const theme = mergeTheme(customTheme, { palette: tailwindPalette });
   return baseTheme(theme) as Theme;
 };
 

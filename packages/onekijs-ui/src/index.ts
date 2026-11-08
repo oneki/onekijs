@@ -467,7 +467,7 @@ export * from './styles/transform';
 export * from './styles/transition';
 export * from './styles/typings';
 export * from './styles/typography';
-export { BaseTheme, baseTheme } from './theme/base';
+export { BaseTheme, baseTheme, mergeTheme } from './theme/base';
 export { tailwindPalette, TailwindTheme, tailwindTheme } from './theme/tailwind';
 export * from './utils/color';
 export * from './utils/event';
