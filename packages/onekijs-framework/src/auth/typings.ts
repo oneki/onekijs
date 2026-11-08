@@ -214,7 +214,7 @@ export interface IdpSettings extends AnonymousObject {
   /**
    * The MFA step, instead of reading it from the login response. A function receives the response.
    */
-  mfa?: Mfa | ((response: any, Idp: Idp, context: AppContext) => Mfa);
+  mfa?: Mfa | ((response: any, Idp: Idp, context: AppContext) => Mfa | Promise<Mfa>);
   /** Set by Oneki.js: the name of the IDP (its key in `settings.idp`). Don't set it. */
   name?: string;
   /**

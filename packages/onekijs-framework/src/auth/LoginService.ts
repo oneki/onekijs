@@ -325,7 +325,7 @@ export default class LoginService extends DefaultLocalService<LoginState> {
 
       let mfa: Mfa = { required: false };
       if (typeof idp.mfa === 'function') {
-        yield idp.mfa(response, idp, this.context);
+        mfa = yield idp.mfa(response, idp, this.context);
       } else if (idp.mfa) {
         mfa = idp.mfa;
       } else {
@@ -449,7 +449,7 @@ export default class LoginService extends DefaultLocalService<LoginState> {
       // We first check if an additional step is required to ask the user a TOTP
       let mfa: Mfa = { required: false };
       if (typeof idp.mfa === 'function') {
-        yield idp.mfa(response, idp, this.context);
+        mfa = yield idp.mfa(response, idp, this.context);
       } else if (idp.mfa) {
         mfa = idp.mfa;
       } else {

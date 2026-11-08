@@ -58,7 +58,7 @@ and the application context (`router`, `settings`, `store`, `i18n`); it can be a
 | `logoutEndpoint` | `string \| ((idp: Idp, context: AppContext) => string)` |  | `form` type: the endpoint called (with the token, if any) to log out. A function replaces the request. Without it, the logout only clears the local data. |
 | `logoutMethod` | `IdpMethod` | `'GET'` | `form` type: the HTTP method of the logout request. |
 | `logoutRoute` | `string` | `settings.routes.logout ('/logout')` | The route displayed when the user logs out, or logs in again, in another tab of the browser. |
-| `mfa` | `Mfa \| ((response: any, Idp: Idp, context: AppContext) => Mfa)` |  | The MFA step, instead of reading it from the login response. A function receives the response. |
+| `mfa` | `Mfa \| ((response: any, Idp: Idp, context: AppContext) => Mfa \| Promise<Mfa>)` |  | The MFA step, instead of reading it from the login response. A function receives the response. |
 | `name` | `string` |  | Set by Oneki.js: the name of the IDP (its key in `settings.idp`). Don't set it. |
 | `nonce` | `boolean` |  | OAuth2 / OIDC: send a `nonce` to the authorization endpoint and check it in the ID token. Always sent when the `responseType` contains `id_token`. |
 | `oauth2` | `boolean` |  | Set by the `type`: `true` for an OAuth2 or OIDC IDP. Don't set it. |

@@ -226,6 +226,9 @@ If the response of the login contains `"mfa_required": true`, the login is not f
 | `mfa_token`, `token_type` | A temporary token, sent to the `totpEndpoint` as `Authorization: <token_type> <mfa_token>`. |
 | `totp_secret` | Optional: the secret to register in an authenticator application, when the user has not configured MFA yet. |
 
+If your server returns the MFA step in another format, set the `mfa` option of the IDP to a function: it receives the
+response of the login and returns (or resolves to) the step, an object `{ required, token, token_type, totpSecret }`.
+
 ```tsx title="src/pages/login.tsx"
 import { Form, Input, SubmitButton, useFormController, useLogin } from 'onekijs';
 
