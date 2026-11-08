@@ -239,7 +239,7 @@ The API answers with the items of the page and the total number of items (all th
 ```
 
 - The total lets the component know how many rows to display (scroll bar) and when to stop loading. Instead of the
-  total, the API can answer `has_more: true` while there are more items.
+  total, the API can answer `has_more: true` while there are more items (and `has_more: false` on the last page).
 - A plain array is also accepted: the collection stops loading when the array is shorter than `limit`.
 - The names of the keys are options: `dataKey` (default `'data'`), `totalKey` (default `'total'`), `hasMoreKey`
   (default `'has_more'`).
