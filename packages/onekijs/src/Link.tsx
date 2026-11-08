@@ -15,6 +15,8 @@ const Link: ForwardRefExoticComponent<PropsWithoutRef<LinkProps> & RefAttributes
       prefetch,
       locale,
       shallow,
+      exact,
+      strict,
       children,
       Component,
       isActive,
@@ -41,18 +43,28 @@ const Link: ForwardRefExoticComponent<PropsWithoutRef<LinkProps> & RefAttributes
     }
 
     if (isActive || activeClassName || activeStyle) {
+      // isActive replaces the default matching of NavLink
+      const active = (props: { isActive: boolean }) => (isActive ? isActive(location) : props.isActive);
       const className = (props: { isActive: boolean }) =>
-        isActive || props.isActive ? activeClassName || anchorProps.className : anchorProps.className;
+        active(props) ? [anchorProps.className, activeClassName].filter((c) => c).join(' ') : anchorProps.className;
       const style = (props: { isActive: boolean }) =>
-        isActive || props.isActive ? activeStyle || {} : anchorProps.style || {};
+        active(props) ? { ...anchorProps.style, ...activeStyle } : anchorProps.style || {};
       return (
-        <NavLink {...anchorProps} className={className} style={style} to={toRelativeUrl(nextLocation)} ref={ref}>
+        <NavLink
+          {...anchorProps}
+          className={className}
+          style={style}
+          to={toRelativeUrl(nextLocation)}
+          replace={replace}
+          end={exact}
+          ref={ref}
+        >
           {children as ReactNode}
         </NavLink>
       );
     } else {
       return (
-        <ReactRouterLink {...anchorProps} to={toRelativeUrl(nextLocation)} ref={ref}>
+        <ReactRouterLink {...anchorProps} to={toRelativeUrl(nextLocation)} replace={replace} ref={ref}>
           {children}
         </ReactRouterLink>
       );

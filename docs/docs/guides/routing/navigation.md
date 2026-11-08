@@ -33,8 +33,22 @@ export default function Navbar() {
 }
 ```
 
-With `onekijs`, `Link` renders a React Router `Link` (or a `NavLink` when `activeClassName` or `activeStyle` is set). With `onekijs-next`, it renders the `Link` of Next.js and forwards `replace`, `scroll` and `prefetch`. The
-other props are passed to the `<a>` element.
+With `onekijs`, `Link` renders a React Router `Link` (or a `NavLink` when `activeClassName`, `activeStyle` or
+`isActive` is set). With `onekijs-next`, it renders the `Link` of Next.js and forwards `replace`, `scroll` and
+`prefetch`. With both, the prefix of the locale is added to `href` when the locales are in the path. The other props
+are passed to the `<a>` element.
+
+A link is active when the current path is the path of the link or one of its sub-paths (`/products` is active on
+`/products/1`, `/` only on `/`). Set `exact` to exclude the sub-paths, or give an `isActive` function to decide yourself:
+
+```tsx
+<Link href="/products" className="nav-link" activeClassName="active" exact>
+  Products
+</Link>
+<Link href="/admin" activeClassName="active" isActive={(location) => location.pathname.startsWith('/admin')}>
+  Admin
+</Link>
+```
 
 ## Navigate from the code
 
@@ -136,11 +150,14 @@ The location returned by `useLocation()`:
 | Prop | Type | Description |
 | ---- | ---- | ----------- |
 | `href` | `string \| Location` | The target: a URL or a location object. Required. |
-| `activeClassName` | `string` | `onekijs` only. The class name applied when the current URL matches the link (it replaces `className`). |
-| `activeStyle` | `CSSProperties` | `onekijs` only. The style applied when the current URL matches the link. |
-| `locale` | `string` | `onekijs` only. The locale of the target page. |
-| `state` | `object` | `onekijs` only. A state attached to the target location (serialized in the URL). |
-| `replace`, `scroll`, `prefetch` | `boolean` | `onekijs-next` only. Forwarded to the `Link` of Next.js. |
+| `activeClassName` | `string` | A class name added to `className` when the link is active. |
+| `activeStyle` | `CSSProperties` | A style merged into `style` when the link is active. |
+| `exact` | `boolean` | The link is active only on its own path, not on its sub-paths. |
+| `isActive` | `(location: Location) => boolean` | Replaces the default matching: receives the current location and returns whether the link is active. |
+| `locale` | `string` | The locale of the target page. |
+| `state` | `object` | A state attached to the target location (serialized in the URL). |
+| `replace` | `boolean` | Replaces the current entry of the history instead of adding one. |
+| `scroll`, `prefetch` | `boolean` | `onekijs-next` only. Forwarded to the `Link` of Next.js. |
 | ... | | The other attributes of an `<a>` element (`className`, `target`, `onClick`, ...). |
 
 ### Router

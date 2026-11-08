@@ -24,13 +24,18 @@ export type LinkComponentProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorEleme
 export type LinkProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> &
   RouterPushOptions & {
     href: string | Location;
+    /** Replaces the current entry of the history instead of adding one */
     replace?: boolean;
     scroll?: boolean;
     prefetch?: boolean;
+    /** Added to `className` when the link is active */
     activeClassName?: string;
+    /** Merged into `style` when the link is active */
     activeStyle?: React.CSSProperties;
+    /** The link is active only when the current path is the path of the link, not one of its sub-paths */
     exact?: boolean;
     strict?: boolean;
+    /** Replaces the default matching: receives the current location and returns whether the link is active */
     isActive?: (location: Location) => boolean;
     Component?: React.ForwardRefRenderFunction<HTMLAnchorElement, LinkComponentProps>;
   };
