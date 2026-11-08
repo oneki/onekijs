@@ -108,9 +108,9 @@ The layout must be rendered inside the providers component that renders `<App>` 
 
 ## layout() and withLayout()
 
-`layout(Layout, ParentLayout?)` and `withLayout(Page, Layout)` come from the Pages Router of Next.js: they attach a
-`getLayout(page)` function to a component, for an `_app` that calls it. Neither React Router nor the App Router call
-`getLayout`: with the current versions, use layout routes or `layout.tsx` files instead.
+`layout(Layout, ParentLayout?)` and `withLayout(Page, Layout)` are deprecated. They come from the Pages Router of
+Next.js: they attach a `getLayout(page)` function to a component, for an `_app` that calls it. Neither React Router nor
+the App Router call `getLayout`: use layout routes or `layout.tsx` files instead.
 
 ## Related
 
