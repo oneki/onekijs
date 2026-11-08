@@ -33,8 +33,8 @@ export default function Welcome() {
 }
 ```
 
-While the translation files are loading, `<T>` and `t()` return `null` and `loading` is `true`. They also return `null`
-when a key has no translation (see [Set up internationalization](./setup.md#write-the-translation-files)).
+While the translation files are loading, `<T>` and `t()` return `null` and `loading` is `true`. When a key has no
+translation, they return the text itself (see [Set up internationalization](./setup.md#write-the-translation-files)).
 
 ## Variables
 
@@ -176,7 +176,7 @@ t(content, alias?, count?)
 
 `t` translates a string or a JSX element:
 
-- `t('Search')` returns a string (or `null`): use it for the attributes (`placeholder`, `title`, `aria-label`...), the
+- `t('Search')` returns a string (or `null` while loading): use it for the attributes (`placeholder`, `title`, `aria-label`...), the
   notifications, the titles of the pages... A string has no variables: a `{{name}}` in the translation stays as is.
 - `t(<>Hello {{ name }}</>)` returns a React element, like `<T>`: use it to pass a translated content to a prop that
   accepts JSX.
@@ -250,7 +250,7 @@ const [T, t, locale, loading] = useTranslation(namespaces?);
 | Returned value | Description |
 | -------------- | ----------- |
 | `T` | A component that translates its content. Props: `alias`, `count` (see below). |
-| `t` | `(content: string \| JSX.Element, alias?: string, count?: number)`: returns the translation (a string for a string, a React element for JSX), or `null`. |
+| `t` | `(content: string \| JSX.Element, alias?: string, count?: number)`: returns the translation (a string for a string, a React element for JSX), the content itself if there is no translation, or `null` while loading. |
 | `locale` | The current locale. |
 | `loading` | `true` while the translation files of the namespaces are loading. |
 

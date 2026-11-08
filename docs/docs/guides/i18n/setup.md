@@ -71,21 +71,17 @@ By default, the key is the text in the language of your source code, so a compon
 `<T>Welcome</T>`. A key can also be a short identifier (an alias), see
 [Translate the components](./translate.md#aliases).
 
-:::caution
-A text without translation is not displayed: `<T>` and `t()` return `null` when the key is not found. The file of the
-default locale must contain every key, even when the value is the same as the key:
+A text without translation is displayed as it is written in the code, with its variables: `<T>Welcome</T>` displays
+`Welcome` when no file contains the key. The file of the language of your source code can therefore be empty (`{}`): it
+only needs the keys whose text differs from the key, such as the plurals:
 
 ```json title="public/locales/en/common.json"
 {
-  "Welcome": "Welcome",
-  "Log out": "Log out",
-  "Hello {{name}}": "Hello {{name}}",
-  "plural::You have {{count}} message": "You have {{count}} messages",
-  "You have {{count}} message": "You have {{count}} message"
+  "plural::You have {{count}} message": "You have {{count}} messages"
 }
 ```
 
-:::
+With an alias, the fallback is the content of `<T>` (or the first parameter of `t`), not the alias.
 
 The files are flat: a value is a string, not a nested object.
 
