@@ -58,9 +58,10 @@ export default function Example() {
 
 The menu has no style of its own: style its content. It is rendered with a `z-index` of 9999.
 
-:::caution
-The menu listens to the element when it is mounted: the element must exist at that time. Declare the element before
-the `ContextMenu`, and pass the ref object itself (`refElement={ref}`), not `ref.current`.
+:::note
+Pass the ref object itself (`refElement={ref}`), not `ref.current`. Its element must be rendered with the menu. For an
+element rendered later (conditionally), keep it in a state with a ref callback (`ref={setElement}`) and pass the state
+(`refElement={element}`): the menu listens to the element as soon as it exists.
 :::
 
 ## Offset
@@ -114,7 +115,7 @@ const AppContextMenu = styled(ContextMenu)`
 | `className` | `string` |  | A class added to the root element of the menu |
 | `offsetX` | `number` | `0` | Moves the menu horizontally from the position of the mouse, in pixels |
 | `offsetY` | `number` | `0` | Moves the menu vertically from the position of the mouse, in pixels |
-| `refElement` | `HTMLElement \| React.RefObject<HTMLDivElement \| null>` |  | **Required.** The element that opens the menu on a right click: a ref object (`useRef`) or an element. It must exist when the menu is mounted |
+| `refElement` | `HTMLElement \| null \| React.RefObject<HTMLElement \| null>` |  | **Required.** The element that opens the menu on a right click: a ref object (`useRef`), whose element must be rendered with the menu, or an element, for example kept in a state by a ref callback (`null` until the element is rendered) |
 <!-- props:end -->
 
 ## Related

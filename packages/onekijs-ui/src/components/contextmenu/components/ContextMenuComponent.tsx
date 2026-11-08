@@ -46,22 +46,21 @@ const ContextMenuComponent: FCC<ContextMenuProps> = ({ refElement, className, ch
     window.addEventListener('click', closeMenu);
     window.addEventListener('scroll', closeMenu);
 
-    if (refElement instanceof HTMLElement) {
-      refElement.addEventListener('contextmenu', handleContextMenu);
-    } else if (refElement.current !== null) {
-      refElement.current.addEventListener('contextmenu', handleContextMenu);
-    }
-
     return () => {
       window.removeEventListener('click', closeMenu);
       window.removeEventListener('scroll', closeMenu);
-      if (refElement instanceof HTMLElement) {
-        refElement.removeEventListener('contextmenu', handleContextMenu);
-      } else if (refElement.current !== null) {
-        refElement.current.removeEventListener('contextmenu', handleContextMenu);
-      }
     };
   }, []);
+
+  // Open the menu on right click. The element can be null at the first render (a ref callback stored in a state)
+  useEffect(() => {
+    const element = refElement instanceof HTMLElement ? refElement : refElement?.current;
+    if (!element) return;
+    element.addEventListener('contextmenu', handleContextMenu);
+    return () => {
+      element.removeEventListener('contextmenu', handleContextMenu);
+    };
+  }, [refElement, handleContextMenu]);
 
   if (visible) {
     return (
