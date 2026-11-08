@@ -21,10 +21,8 @@ export function detectLocale(
       if (location.pathlocale && locales[location.pathlocale]) {
         return locales[location.pathlocale];
       }
-      if (!location.pathlocale) {
-        return locales[localeNoPathSymbol];
-      }
-      return defaultLocale;
+      // no prefix of a locale in the URL: the locale without path, if any
+      return (!location.pathlocale && locales[localeNoPathSymbol]) || defaultLocale;
     } else if (location.hostname && isLocaleDomain(settings)) {
       return locales[location.hostname] || defaultLocale;
     }

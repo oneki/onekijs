@@ -2,7 +2,6 @@ import qs from 'query-string';
 import { AppSettings } from '../types/app';
 import { AnonymousObject } from '../types/object';
 import { Location } from '../types/router';
-import { localeNoPathSymbol } from '../types/symbol';
 import { isNull } from '../utils/object';
 import { indexedLocales, isLocalePath } from '../utils/settings';
 
@@ -33,13 +32,12 @@ export function toLocation(url: string, settings: AppSettings): Location {
       pathname = pathname.substring(contextPath.length);
     }
     const tokens = pathname.split('/');
-    const locale = tokens[1];
-    if (settings.i18n && locale && isLocalePath(settings)) {
-      if (indexedLocales(settings)[locale] !== localeNoPathSymbol) {
-        location.pathlocale = indexedLocales(settings)[locale];
-      }
-      if (location.pathlocale) {
-        pathname = pathname.substring(location.pathlocale.length);
+    if (settings.i18n && tokens[1] && isLocalePath(settings)) {
+      // the first segment is the path of a locale (any path: /fr, /francais...)
+      const localePath = `/${tokens[1]}`;
+      if (indexedLocales(settings)[localePath]) {
+        location.pathlocale = localePath;
+        pathname = pathname.substring(localePath.length);
       }
     }
     location.pathroute = pathname;

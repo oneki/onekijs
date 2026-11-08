@@ -109,9 +109,9 @@ const settings: AppSettings = {
 export default settings;
 ```
 
-The `path` of a locale must be `/` followed by the locale (`{ locale: 'fr', path: '/fr' }`). The locale is the one of
-the prefix of the URL, else the locale without `path`. Declare one locale without `path`: otherwise the URLs without
-prefix have no locale (and `useLocale()` returns `'en'`).
+The `path` of a locale is any prefix: `{ locale: 'fr', path: '/francais' }` gives `/francais/products`. The locale is
+the one of the prefix of the URL, else the locale without `path`, else the `initialLocale` of `<App>` or
+`defaultLocale`.
 
 Oneki.js adds the prefix of the current locale to the URLs it builds: `<Link href="/products">` and
 `router.push('/products')` go to `/fr/products` when the locale is `fr`. Give the `locale` prop to a link to target
