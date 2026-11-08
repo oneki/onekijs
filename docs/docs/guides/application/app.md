@@ -91,8 +91,7 @@ The settings are merged with the default settings of Oneki.js and you read them 
 `useSetting(key)`. The [settings page](./settings.md) explains how to use them and how to have different values per
 environment, the [settings reference](./settings-reference.md) lists the keys read by Oneki.js.
 
-`settings` also accepts a `Promise`: `<App>` renders a loading component until it resolves (see the note in
-[loading component](#loading-component)). This lets you load the
+`settings` also accepts a `Promise`: `<App>` renders its [loading component](#loading-component) until it resolves. This lets you load the
 settings at runtime (see [settings per environment](./settings.md#load-the-settings-at-runtime)).
 
 :::caution
@@ -184,10 +183,7 @@ createRoot(document.getElementById('root')!).render(
 );
 ```
 
-:::note
-With `onekijs`, the component displayed while a `settings` or `initialState` promise is pending is the default one
-(`LOADING ...`), not your `LoadingComponent`. With `onekijs-next`, it is your `LoadingComponent`.
-:::
+It is also displayed while a `settings` or `initialState` promise is pending.
 
 ## Error boundary
 
@@ -283,7 +279,7 @@ With Next.js, use the `basePath` option of `next.config.js`.
 | `i18nNs` | `string[]` |  | The namespaces of the translations passed in `translations`. |
 | `initialLocale` | `string` |  | The locale used when the application starts. It has priority over the locale detected in the URL, the global state or the browser. By default, the locale is detected. |
 | `initialState` | `AnyState \| Promise<AnyState>` | `{}` | The initial global state, used to create the Redux store (ignored if `store` is set). A Promise is accepted: the application is rendered once it resolves. |
-| `LoadingComponent` | `ElementType` | `DefaultLoadingComponent` | The component displayed while a lazy component is loading (the fallback of the `<Suspense>` of `<App>`). With `onekijs-next`, it is also displayed while the `settings` or `initialState` promises are pending. The default component displays "LOADING ...". |
+| `LoadingComponent` | `ElementType` | `DefaultLoadingComponent` | The component displayed while a lazy component is loading (the fallback of the `<Suspense>` of `<App>` of `onekijs`), and while the `settings` or `initialState` promises are pending. The default component displays "LOADING ...". |
 | `services` | `Class<DefaultService>[]` |  | Classes of services registered in the dependency injection container. A class registered here replaces, everywhere, the service class it extends (a subclass decorated with `@service` keeps the identifier of its parent). |
 | `settings` | `AppSettings \| Promise<AppSettings>` | `{}` | The configuration of the application, usually defined in `src/settings.ts`. It is merged with the default settings of Oneki.js and is available everywhere with `useSettings()` / `useSetting(key)`, and in the services with `this.context.settings`. A Promise is accepted: the application is rendered once it resolves. |
 | `store` | `AppStore` |  | A Redux store created with `createReduxStore`, to add your own Redux middlewares. The store must be created with this helper: Oneki.js injects the reducers and runs the sagas of the global services in it. By default (recommended), `<App>` creates the store. |

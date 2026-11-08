@@ -41,7 +41,7 @@ const FCCApp: FCC<AppProps> = ({ LoadingComponent = DefaultLoadingComponent, chi
     return new ReactRouter();
   });
   return (
-    <AppState {...props} router={router.current}>
+    <AppState {...props} LoadingComponent={LoadingComponent} router={router.current}>
       {/* look for the DataRouterProvider in the children of <App>, before they are wrapped in the Suspense */}
       <AppRouter basename={props.basename} dataRouter={hasDataRouterProvider(children)}>
         <Suspense fallback={<LoadingComponent />}>{children}</Suspense>
