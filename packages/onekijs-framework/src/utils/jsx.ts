@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import React from 'react';
 import { AnonymousObject } from '../types/object';
 import { set } from './object';

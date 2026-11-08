@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { produce } from 'immer';
 import { MutableRefObject } from 'react';
 import { AppSettings } from '../types/app';

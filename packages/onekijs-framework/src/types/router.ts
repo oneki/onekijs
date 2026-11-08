@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import React, { MutableRefObject } from 'react';
 import { AppSettings } from './app';
 import { I18n } from './i18n';

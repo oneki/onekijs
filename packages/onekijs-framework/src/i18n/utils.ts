@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import React from 'react';
 import DefaultBasicError from '../core/BasicError';
 import { rebuildLocation, toLocation } from '../router/utils';

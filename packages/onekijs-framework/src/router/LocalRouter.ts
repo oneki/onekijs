@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { Location, LocationChangeCallback, UnregisterCallback } from '../types/router';
 import Router from './Router';
 import { toLocation } from './utils';

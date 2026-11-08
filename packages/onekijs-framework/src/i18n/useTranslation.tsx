@@ -1,8 +1,8 @@
-import React, { useCallback, useEffect, useMemo } from 'react';
+import type { JSX } from 'react';
+import React, { FC, useCallback, useEffect, useMemo } from 'react';
 import useAppContext from '../app/useAppContext';
 import useGlobalProp from '../app/useGlobalProp';
 import DefaultBasicError from '../core/BasicError';
-import { FCC } from '../types/core';
 import { AnonymousObject } from '../types/object';
 import { stringifyJsx } from '../utils/jsx';
 import { get } from '../utils/object';
@@ -21,13 +21,14 @@ import { buildJsx } from './utils';
  * ```
  *
  * `T` translates its JSX content, `t(content, alias?, count?)` translates a string or a JSX element. Both
- * return `null` while the translations are loading and when no translation is found.
+ * return `null` while the translations are loading, and the content itself (with its variables) when no
+ * translation is found.
  *
  * @param namespaces the namespaces (translation files) used by the component
  */
 const useTranslation = (
   namespaces: string | string[] = [],
-): [FCC<TranslationProps>, (content: string | JSX.Element, alias?: string, count?: number) => any, string, boolean] => {
+): [FC<TranslationProps>, (content: string | JSX.Element, alias?: string, count?: number) => any, string, boolean] => {
   const locale: string = useLocale();
   const appContextTranslations = get(useAppContext(), 'i18n.translations');
   const reduxTranslations = useGlobalProp(`i18n.translations.${locale}`);
@@ -85,17 +86,17 @@ const useTranslation = (
 
       const ctx = {};
       let jsx = null;
+      // the text of the content: the key when there is no alias, and the fallback when no translation is found
+      let source: string;
       const candidateKeys: string[] = [];
       if (typeof content !== 'string') {
         jsx = content;
-        const [jsxKey] = stringifyJsx(content, ctx);
-        if (!alias) {
-          key = jsxKey;
-        }
+        [source] = stringifyJsx(content, ctx);
       } else {
-        if (!alias) {
-          key = content;
-        }
+        source = content;
+      }
+      if (!alias) {
+        key = source;
       }
       if (count >= 1) {
         const prefix = count > 1 ? 'plural' : 'singular';
@@ -120,12 +121,13 @@ const useTranslation = (
           return result;
         }
       }
-      return null;
+      // no translation: display the content in the language of the source code
+      return buildJsx(source, ctx, jsx, i18nService, locale);
     },
     [fetching, translations, nsRequired, i18nService, locale],
   );
 
-  const T = useCallback<FCC<TranslationProps>>(
+  const T = useCallback<FC<TranslationProps>>(
     ({ alias, count, children }) => {
       return t(<React.Fragment>{children}</React.Fragment>, alias, count) as any;
     },
