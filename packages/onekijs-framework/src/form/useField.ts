@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useReducer, useRef } from 'react';
 import { AnonymousObject, NestedKeyOf } from '../types/object';
 import { FieldOptions, FieldProps, Validator } from './typings';
 import useForm from './useForm';
@@ -18,7 +18,20 @@ const useField = <T extends object = any>(
 ): FieldProps => {
   const form = useForm<T>();
   const field = form.initField(fieldName, validators, options);
-  const value = useValue(fieldName);
+  // re-renders the component when the value is changed elsewhere (another component, a rule, setValue, ...)
+  useValue(fieldName);
+  // the listeners of the form are notified in an effect, after the event: a controlled input would show its previous
+  // value until then and the next keystroke would be lost. The field is rendered again in the same event instead,
+  // with the value of the form (always up to date)
+  const [, refresh] = useReducer((x: number) => x + 1, 0);
+  const onChange = useCallback(
+    (value: any) => {
+      field.onChange(value);
+      refresh();
+    },
+    [field],
+  );
+  const value = form.getValue(fieldName);
   const isUndefined = options.isUndefined ?? defaultIsUndefined;
   field.value = isUndefined(value) ? (options.defaultValue === undefined ? '' : options.defaultValue) : value;
   const optionsRef = useRef<FieldOptions>(options);
@@ -41,7 +54,7 @@ const useField = <T extends object = any>(
     }
   }, [form, initialized]);
 
-  return field;
+  return Object.assign({}, field, { onChange });
 };
 
 export default useField;
