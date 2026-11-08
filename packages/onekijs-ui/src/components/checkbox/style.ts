@@ -23,7 +23,7 @@ const checkboxStyle: ComponentStyle<CheckboxProps> = ({
   const t = theme.checkbox;
   const checkboxColor = cssColor ?? t.color;
   const checkboxHeight = isNaN(cssHeight as any) ? `${cssHeight}` : `${cssHeight}px`;
-  const checkboxWidth = isNaN(cssHeight as any) ? `${cssWidth}` : `${cssWidth}px`;
+  const checkboxWidth = isNaN(cssWidth as any) ? `${cssWidth}` : `${cssWidth}px`;
 
   return css`
     ${display('inline-flex')}
