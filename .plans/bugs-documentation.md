@@ -10,7 +10,6 @@ Les chemins sont relatifs à `packages/`.
 
 | # | Où | Problème |
 | - | -- | -------- |
-| 4 | `onekijs-framework/src/form/useFieldContainer.ts:~68` | `initField` appelle `forceRender()` pendant le rendu du champ enfant : warning React « Cannot update a component (FormCard/FormStep/FormTable) while rendering FormInput » dès qu'un champ est dans un `FormCard`, `FormBlock`, `FormStep` ou `FormTable`. |
 
 ## Importants
 

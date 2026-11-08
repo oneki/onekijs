@@ -41,6 +41,7 @@ const useFieldContainer = ({
   const validationListenersRef = useRef<AnonymousObject<FormListenerProps>>({});
   const form = useForm();
   const [, forceRender] = useReducer((s) => s + 1, 0);
+  const renderScheduledRef = useRef(false);
 
   // when a field container is hidden, all inner field are also hidden
   // when the field container is shown again, we need to know which field were already hidden before the step were hidden
@@ -65,8 +66,16 @@ const useFieldContainer = ({
             if (!fieldsRef.current.includes(name)) {
               fieldsRef.current.push(name);
               set(valueRef.current, name, clone(field.value));
+              // the effect below registers the listeners of the new field: render the container again (the field
+              // can be mounted without it), but not now, React forbids to update it while the field is rendering
+              if (!renderScheduledRef.current) {
+                renderScheduledRef.current = true;
+                queueMicrotask(() => {
+                  renderScheduledRef.current = false;
+                  forceRender();
+                });
+              }
             }
-            forceRender();
             return field;
           };
         } else if (prop === 'remove') {
