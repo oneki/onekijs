@@ -618,6 +618,42 @@ export default class FormService<T extends object = any> extends DefaultService<
     return this.decorators[name];
   }
 
+  // the props given to the input of a field
+  protected _getFieldContext(name: NestedKeyOf<T>): FieldProps<T> {
+    return {
+      name,
+      onChange: (value: any): void => {
+        if (value && value.nativeEvent && value.nativeEvent instanceof Event) {
+          const target = value.target;
+          // a number for the numeric inputs only: valueAsNumber is a timestamp for the date and time inputs
+          if ((target.type === 'number' || target.type === 'range') && !isNaN(target.valueAsNumber)) {
+            value = target.valueAsNumber;
+          } else {
+            value = target.value;
+          }
+        }
+        this.setValue(name, value);
+        // touched when the user changes the value (not when the form sets the initial values)
+        const field = this.fields[name];
+        if (field !== undefined && field.touchOn === TouchOn.Change && !field.touched) {
+          this.touch(name);
+        }
+      },
+      onFocus: (): void => {
+        const field = this.fields[name];
+        if (field !== undefined && field.touchOn === TouchOn.Focus && !field.touched) {
+          this.touch(name);
+        }
+      },
+      onBlur: (): void => {
+        const field = this.fields[name];
+        if (field !== undefined && field.touchOn === TouchOn.Blur && !field.touched) {
+          this.touch(name);
+        }
+      },
+    };
+  }
+
   /**
    *  Register a field and return three listeners
    *   - onChange
@@ -680,31 +716,7 @@ export default class FormService<T extends object = any> extends DefaultService<
               touched: options.touchOn === TouchOn.Load,
               touchOn: options.touchOn,
               initialized: this.initializing, // if form is initializing, it means the form will initialize the field otherwise the field must be initialized by itself
-              context: {
-                name,
-                onChange: (value: any): void => {
-                  if (value && value.nativeEvent && value.nativeEvent instanceof Event) {
-                    if (!isNaN(value.target.valueAsNumber)) {
-                      value = value.target.valueAsNumber;
-                    } else {
-                      value = value.target.value;
-                    }
-                  }
-                  this.setValue(name, value);
-                },
-                onFocus: (): void => {
-                  const field = this.fields[name];
-                  if (field !== undefined && field.touchOn === 'focus' && !field.touched) {
-                    this.touch(name);
-                  }
-                },
-                onBlur: (): void => {
-                  const field = this.fields[name];
-                  if (field !== undefined && field.touchOn === 'blur' && !field.touched) {
-                    this.touch(name);
-                  }
-                },
-              },
+              context: this._getFieldContext(name),
             },
             this.placeholderFields[name] || {},
           ),
@@ -755,27 +767,7 @@ export default class FormService<T extends object = any> extends DefaultService<
               this.addField(
                 Object.assign({}, this.fields[`${fieldArrayName}.${i}.${fieldName}` as NestedKeyOf<T>], {
                   name,
-                  context: {
-                    name,
-                    onChange: (value: any): void => {
-                      if (value && value.nativeEvent && value.nativeEvent instanceof Event) {
-                        value = value.target.value;
-                      }
-                      this.setValue(name, value);
-                    },
-                    onFocus: (): void => {
-                      const field = this.fields[name];
-                      if (field !== undefined && field.touchOn === 'focus' && !field.touched) {
-                        this.touch(name);
-                      }
-                    },
-                    onBlur: (): void => {
-                      const field = this.fields[name];
-                      if (field !== undefined && field.touchOn === 'blur' && !field.touched) {
-                        this.touch(name);
-                      }
-                    },
-                  },
+                  context: this._getFieldContext(name),
                 }),
               );
             }
@@ -1292,11 +1284,6 @@ export default class FormService<T extends object = any> extends DefaultService<
   setValues(values: AnonymousPathObject<T>): void {
     const validations = this.validateAll(values);
     Object.keys(values).forEach((key) => {
-      const field = this.fields[key as NestedKeyOf<T>];
-      if (field && field.touchOn === 'change' && !field.touched) {
-        field.touched = true;
-      }
-
       const currentValue = get(this.state.values, key as NestedKeyOf<T>);
       const nextValue = values[key as NestedKeyOf<T>] as PathType<T, NestedKeyOf<T>>;
 

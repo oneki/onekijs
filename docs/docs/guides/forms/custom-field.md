@@ -90,7 +90,7 @@ export default function Example() {
   re-rendered when it changes.
 - `onChange` accepts a value or a change event (it reads `event.target.value`, or `valueAsNumber` for a number input).
   The value is stored and validated.
-- `onFocus` and `onBlur` touch the field when its `touchOn` is `focus` or `blur`.
+- `onChange`, `onFocus` and `onBlur` touch the field when its `touchOn` is `change`, `focus` or `blur`.
 
 You can spread the result on an input: `<input {...useField('email', { email: email() })} />`.
 

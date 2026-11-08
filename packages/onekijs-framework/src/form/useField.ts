@@ -35,12 +35,13 @@ const useField = <T extends object = any>(
   const isUndefined = options.isUndefined ?? defaultIsUndefined;
   field.value = isUndefined(value) ? (options.defaultValue === undefined ? '' : options.defaultValue) : value;
   const optionsRef = useRef<FieldOptions>(options);
-  const nameRef = useRef<string>(fieldName);
+  const nameRef = useRef<NestedKeyOf<T>>(fieldName);
   const initialized = form.fields[fieldName]?.initialized ?? false;
 
   useEffect(() => {
     if (!initialized) {
-      field.onChange(field.value);
+      // the initial value (not a change of the user: the field is not touched)
+      form.setValue(nameRef.current, field.value);
       const disabled = form.config.reconfigure && !optionsRef.current.editable ? true : optionsRef.current.disabled;
       if (disabled) {
         form.setMetadata(nameRef.current, 'disabled', disabled, false);

@@ -51,18 +51,12 @@ export default function Example() {
 
 | Field | Value |
 | ----- | ----- |
-| `<Input>` | A string. With `type="number"` (or `range`), a number (an empty input gives `''`). |
+| `<Input>` | A string. With `type="number"` (or `range`), a number (an empty input gives `''`). The date and time types (`date`, `time`, `datetime-local`, ...) give the string of the input (`'2024-05-17'`, `'13:45'`). |
 | `<Input type="checkbox">` | A boolean (`false` by default). |
 | `<Select>` | The `value` of the selected `<option>`, a string. |
 | `<Textarea>` | A string. |
 
 `defaultValue` is the value of the field when the initial values of the form don't have one (`''` by default).
-
-:::caution Dates
-In the current version, `<Input type="date">` (and the other date and time types) stores the date as a timestamp
-(a number) and can no longer display it. Use the [date pickers of Oneki UI](/ui/components/date-time-pickers) (`FormDatePicker`, ...) or a
-[custom field](./custom-field.md).
-:::
 
 The framework fields render a bare element: no label, no error message. The `o-input-error` class is added to an
 `Input` in error. To display the messages, use `useValidation` (see [Validation](./validation.md)) or the fields of

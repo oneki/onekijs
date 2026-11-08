@@ -58,7 +58,7 @@ decides when a field becomes touched:
 | `touchOn` | The error is shown |
 | --------- | ------------------ |
 | `blur` (default) | when the user leaves the field |
-| `change` | as soon as the user changes the value (in the current version, the field is also touched when the form initializes its values: the error is visible immediately, as with `load`) |
+| `change` | as soon as the user changes the value (setting the value from the code, `form.setValue`, doesn't touch the field) |
 | `focus` | as soon as the user enters the field |
 | `load` | immediately |
 | `submit` | when the user submits |
