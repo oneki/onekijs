@@ -1087,6 +1087,8 @@ export default class CollectionService<
         hasMore = false;
       } else if (result[this.state.hasMoreKey] === true) {
         hasMore = true;
+      } else if (result[this.state.hasMoreKey] === false) {
+        hasMore = false;
       } else if (Object.keys(result).includes(this.state.totalKey)) {
         hasMore = total > limit + offset;
       } else {

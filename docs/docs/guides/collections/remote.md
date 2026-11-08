@@ -102,7 +102,7 @@ The server can answer with an array of entries, or with an object:
 The collection decides whether more entries are available (`hasMore`):
 
 - without `limit`, never: the response is the whole result;
-- if `has_more` is `true`;
+- if `has_more` is `true`; never if it is `false`;
 - else, if `total` is present: when `total > offset + limit`;
 - else (and for an array): when the page is full (`data.length >= limit`).
 
