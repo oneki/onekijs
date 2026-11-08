@@ -419,7 +419,10 @@ export default class AuthService extends DefaultGlobalService {
         // the refreshing of the token
         const clockSkew = idp.clockSkew || 60;
         const expires_at = parseInt(token.expires_at);
-        const to_delay = expires_at - clockSkew * 1000 - Date.now();
+        // a token that lives less than the clock skew would be refreshed immediately, and its successor too
+        // (in a loop): such a token is refreshed at the half of its lifetime instead
+        const lifetime = token.expires_in ? parseInt(token.expires_in) * 1000 : expires_at - Date.now();
+        const to_delay = expires_at - Math.min(clockSkew * 1000, lifetime / 2) - Date.now();
 
         if (to_delay > 0) {
           // we don't need to refresh yet the token => sleep the saga until then
@@ -540,14 +543,14 @@ export default class AuthService extends DefaultGlobalService {
           }
         }
       }
+      if (typeof token !== 'string' && !token.hasOwnProperty('expires_at') && token.hasOwnProperty('expires_in')) {
+        // add a expires_at property to the token for convenience (before saving it: the saved token is frozen)
+        token = { ...token, expires_at: Date.now() + parseInt(token.expires_in) * 1000 };
+      }
       yield this.setIdp(idp);
       yield this.setToken(token, identity, idp.name);
 
       if (!(token instanceof String) && (token as AnonymousObject).refresh_token) {
-        if (!token.hasOwnProperty('expires_at') && token.hasOwnProperty('expires_in')) {
-          // add a expires_at property to the token for convenience
-          (token as AnonymousObject).expires_at = Date.now() + parseInt((token as AnonymousObject).expires_in) * 1000;
-        }
         yield spawn([this, this.refreshToken], token as AnonymousObject, idp, false, onError);
       }
       return token;

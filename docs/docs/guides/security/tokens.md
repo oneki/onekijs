@@ -51,7 +51,8 @@ minus `clockSkew` is in the future) is used as is; an expired one is refreshed i
 ## Refresh
 
 When a token has a `refresh_token`, Oneki.js refreshes it automatically `clockSkew` seconds (60 by default) before it
-expires: it sends a `POST` to the `tokenEndpoint` (`application/x-www-form-urlencoded`) with:
+expires, or at the half of its lifetime if it lives less than twice the `clockSkew` (a token with `expires_in: 30` is
+refreshed every 15 seconds): it sends a `POST` to the `tokenEndpoint` (`application/x-www-form-urlencoded`) with:
 
 | Field | Value |
 | ----- | ----- |
