@@ -82,12 +82,6 @@ export default function Example() {
 The values are URL-encoded. On the server, `deserializeFilterOrCriteria` (exported by Oneki.js, and usable in Node.js)
 parses the `filter` parameter back into a filter object.
 
-:::note
-Some requests also contain `noCache=true` or `noLoading=true`: they are internal flags of the collection (a refresh
-that bypasses the cache, an auto-refresh without loading state). In the current version they reach the server: ignore
-these parameters in your API.
-:::
-
 ## The response expected
 
 The server can answer with an array of entries, or with an object:

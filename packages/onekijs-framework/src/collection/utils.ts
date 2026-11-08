@@ -542,7 +542,7 @@ export const shouldResetData = (query: Query, nextQuery: Query): boolean => {
   return false;
 };
 
-const removeSystemParams = (params: AnonymousObject | undefined | null): AnonymousObject | null => {
+export const removeSystemParams = (params: AnonymousObject | undefined | null): AnonymousObject | null => {
   if (!params) return null;
   const p = Object.assign({}, params);
   delete p.noCache;

@@ -229,10 +229,6 @@ GET /api/users?filter=or(role eq "admin";and(role eq "editor";active eq true))&s
 
 `in` sends its values as one quoted list: `role in "admin,editor"`.
 
-:::note
-The first request and `reload()` add the parameter `noCache=true`. Ignore the parameters your API does not know.
-:::
-
 The API answers with the items of the page and the total number of items (all the pages):
 
 ```json

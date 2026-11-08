@@ -53,6 +53,7 @@ import {
   isSameQuery,
   isSameSortBy,
   parseQuery,
+  removeSystemParams,
   rootFilterId,
   shouldResetData,
   toQuerySortBy,
@@ -1004,6 +1005,9 @@ export default class CollectionService<
       const noCache = get(query, 'params.noCache', false);
       const noLoading = get(query, 'params.noLoading', false);
       const oQuery = this.serializeQuery(query);
+      // noCache and noLoading are internal parameters: they are not sent to the server
+      const params = removeSystemParams(query.params);
+      query = Object.assign({}, query, { params: params && Object.keys(params).length > 0 ? params : undefined });
       const sQuery = Object.keys(oQuery)
         .map((k) => `${k}=${oQuery[k]}`)
         .join('&');
