@@ -31,7 +31,8 @@ export const handler = {
     prop: string | number | symbol,
     receiver?: T,
   ): any {
-    const alias = target[types][prop];
+    // own properties only: the inherited names of Object.prototype (constructor, hasOwnProperty, ...) are not aliases
+    const alias = Object.prototype.hasOwnProperty.call(target[types], prop) ? target[types][prop] : undefined;
     if (alias) {
       if (alias.type === 'reducer') {
         return function (...args: any[]) {
