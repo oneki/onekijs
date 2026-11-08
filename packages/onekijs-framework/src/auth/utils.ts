@@ -57,12 +57,10 @@ export function getIdp(settings: AppSettings, name?: string): Idp {
   if (!idp) {
     throw new DefaultBasicError(`Cannot find a valid IDP named ${type} in the settings`);
   }
-  if (identity) {
-    idp.identity = identity;
-  } else if (!idp.identity) {
-    idp.identity = 'default';
-  }
-  return Object.assign({ name }, defaultIdpSettings[idp.type], idp);
+  // the identity given with the name (google:admin) wins over the identity of the IDP. The settings are not modified
+  return Object.assign({ name }, defaultIdpSettings[idp.type], idp, {
+    identity: identity || idp.identity || 'default',
+  });
 }
 
 export function idpForm(idpConfig: IdpSettings): Idp {
