@@ -89,7 +89,7 @@ const ModalComponent: FCC<ModalProps> = ({
   };
 
   useClickOutside(ref, () => {
-    if (closeOnClickOutside) {
+    if (closeOnClickOutside && open) {
       onClose && onClose();
     }
   });
