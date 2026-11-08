@@ -77,9 +77,9 @@ export default function Example() {
 | `offset`, `limit` | The page: index of the first entry and number of entries. Not sent when `0` / undefined. | `offset=40&limit=20` |
 | `fields` | The properties to return, separated by `,`. | `id,firstname` |
 | `sort` | `asc` or `desc`, for a collection of strings or numbers. | `desc` |
-| any other | The parameters of `setParam` / `initialParams`. | `archived=true` |
+| any other | The parameters of `setParam` / `initialParams`. An array is sent as its values separated by `,`. | `archived=true` |
 
-The values are URL-encoded. On the server, `deserializeFilterOrCriteria` (exported by Oneki.js, and usable in Node.js)
+The values are URL-encoded once. On the server, `deserializeFilterOrCriteria` (exported by Oneki.js, and usable in Node.js)
 parses the `filter` parameter back into a filter object.
 
 ## The response expected

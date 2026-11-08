@@ -278,16 +278,8 @@ const _serializer = (query: Query, url: boolean) => {
     sort: serializeSort(query.sort),
   };
 
-  const params = query.params;
-  if (params) {
-    Object.keys(params).forEach((key) => {
-      result[key] = `${
-        Array.isArray(params[key])
-          ? params[key].map((p: any) => encodeURIComponent(p)).join(',')
-          : encodeURIComponent(String(params[key]))
-      }`;
-    });
-  }
+  // the values are not encoded here: the URL builder (urlBuilder) encodes them
+  Object.assign(result, serializeParams(query.params));
 
   return Object.fromEntries(Object.entries(result).filter(([, v]) => v !== undefined)) as QuerySerializerResult;
 };
@@ -551,7 +543,7 @@ export const removeSystemParams = (params: AnonymousObject | undefined | null): 
 };
 
 const handleQueryEntry = (key: string, value: string, result: Query): void => {
-  value = decodeURIComponent(value);
+  // the value is already decoded (by URLSearchParams or the router)
   switch (key.toLowerCase()) {
     case 'filter':
       result.filter = parseQueryFilter(value);
@@ -655,20 +647,15 @@ export const serializeCriteria = (criteria: QueryFilterCriteria): string => {
 
 export const serializeFields = (fields: string[] | undefined): string | void => {
   if (fields && fields.length > 0) {
-    // return `${encodeURIComponent(fields.join(','))}`;
-    return `${fields.map((f) => encodeURIComponent(f)).join(',')}`;
+    return fields.join(',');
   }
 };
 
 export const serializeParams = (params: AnonymousObject | undefined): AnonymousObject<string> | void => {
-  if (params && params.length > 0) {
+  if (params && Object.keys(params).length > 0) {
     const result: AnonymousObject<string> = {};
     Object.keys(params).forEach((key) => {
-      result[key] = `${
-        Array.isArray(params[key])
-          ? params[key].map((p: any) => encodeURIComponent(p)).join(',')
-          : encodeURIComponent(String(params[key]))
-      }`;
+      result[key] = Array.isArray(params[key]) ? params[key].join(',') : String(params[key]);
     });
     return result;
   }
@@ -764,7 +751,7 @@ export const serializeValue = (value: QueryFilterCriteriaValue | QueryFilterCrit
 
 export const serializePrimitiveValue = (value: QueryFilterCriteriaValue): string => {
   if (typeof value === 'string') {
-    return `"${value.replace('"', '\\"')}"`;
+    return `"${value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
   }
   return String(value);
 };
