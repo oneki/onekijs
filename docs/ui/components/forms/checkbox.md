@@ -164,7 +164,7 @@ export default function Example() {
 | `status` | `ValidationStatus` |  | The validation status of the checkbox: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok` color the box. In a `FormCheckbox`, the status comes from the validation of the field and this prop is ignored |
 | `value` | `boolean` | `false` | `true` if the checkbox is checked. The checkbox is controlled: update this value in `onChange` |
 
-Also accepts the attributes of the native element (`InputHTMLAttributes`).
+Also accepts the attributes of the native element (`HTMLAttributes`).
 <!-- props:end -->
 
 ### FormCheckbox

@@ -251,7 +251,7 @@ export default function Example() {
 | `value` | `number` |  | The value of a controlled slider |
 | `width` | `SizePropertyTheme \| Property.Width<TLength>` |  | The width of the slider (overrides theme.slider.width) |
 
-Also accepts the attributes of the native element (`InputHTMLAttributes`).
+Also accepts the attributes of the native element (`HTMLAttributes`).
 <!-- props:end -->
 
 ### FormSlider

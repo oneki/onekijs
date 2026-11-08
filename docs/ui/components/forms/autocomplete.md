@@ -223,7 +223,7 @@ export default function Example() {
 
 ### AutoComplete
 
-<!-- props:start AutoCompleteProps exclude=autoRefresh,defaultValue,defaultValueLoading,maxDisplayTokens,MultiOptionsComponent,multiple,follow,ItemContentComponent,ItemLoadingComponent,itemHeight,keyboardNavigable,LoadingComponent,multiSelect,name,onItemActivate,onItemDeactivate,onItemHighlight,onItemSelect,onItemUnhighlight,onItemUnselect,OptionGroupComponent,overscan,paddingEnd,paddingStart,parentRef,style,tail,virtual -->
+<!-- props:start AutoCompleteProps exclude=autoRefresh,defaultValue,defaultValueLoading,maxDisplayTokens,MultiOptionsComponent,multiple,follow,ItemContentComponent,ItemLoadingComponent,itemHeight,keyboardNavigable,LoadingComponent,multiSelect,onItemActivate,onItemDeactivate,onItemHighlight,onItemSelect,onItemUnhighlight,onItemUnselect,OptionGroupComponent,paddingEnd,paddingStart,parentRef,tail,virtual -->
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `adapter` | `SelectItemAdapter<T>` |  | Converts an entry of the `dataSource` into an option: `{ id, text, group, disabled, ... }`. By default, the `id` and the `text` are the entry itself (string or number) or its `id` and `text` properties (object) |
@@ -243,6 +243,7 @@ export default function Example() {
 | `InputComponent` | `React.ForwardRefExoticComponent< React.PropsWithoutRef<SelectInputProps<T, I>> & React.RefAttributes<HTMLDivElement> >` | `SelectInputComponent` | Replaces the input of the select (the field that displays the value, the tokens and the icon). It receives `SelectInputProps` |
 | `ListComponent` | `React.FC<SelectListComponentProps<T, I>>` |  | Replaces the list of options displayed in the dropdown |
 | `minChars` | `number` | `0` | The number of characters to type before the options are searched and displayed |
+| `name` | `string` |  | The `name` attribute of the input of the select. In a `FormSelect`, the name of the field |
 | `NotFoundComponent` | `FC<ListNotFoundProps> \| null` |  | Displayed when there is no item |
 | `nullable` | `boolean` | `true` | Displays a cross that clears the value. When `false` and the value is empty, the select selects the default value, or the first option. `false` by default when `required` is set |
 | `onBlur` | `() => void` |  | Called when the select loses the focus |
@@ -253,12 +254,14 @@ export default function Example() {
 | `OptionComponent` | `FC<SelectOptionProps<T, I>>` | `SelectOptionComponent` | Replaces the component that renders an option (single select) |
 | `OptionContentComponent` | `FC<SelectOptionProps<T, I>>` | `SelectOptionContent` | Replaces the content of an option (by default, its text) |
 | `OptionLoadingComponent` | `FC` | `LoadingItem` | Displayed in place of an option that is loading |
+| `overscan` | `number` | `1` | Virtual scrolling: the number of items rendered (but not visible) above and below the visible items |
 | `placeholder` | `string` |  | The text displayed when the select is empty |
 | `preload` | `number` | `50` | Virtual scrolling: the number of items loaded by the first request |
 | `required` | `boolean` | `false` | Marks the select as mandatory. A required select is not `nullable` by default |
 | `sameWidth` | `boolean` | `true` | Widens the dropdown when an option is wider than the dropdown |
 | `size` | `TshirtSize` | `'medium'` | The size of the select |
-| `status` | `ValidationStatus` |  | The validation status: `ValidationStatus.Error` and `ValidationStatus.Warning` color the border. In a `FormSelect`, the status comes from the validation of the field |
+| `status` | `ValidationStatus` |  | The validation status: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok` color the border. In a `FormSelect`, the status comes from the validation of the field |
+| `style` | `React.CSSProperties` |  | The inline style of the box of the select (the input with the tokens and the icon) |
 | `type` | `'text' \| 'number'` | `'text'` | The type of the value: `text` (the typed text, `null` when it is empty) or `number` (the typed text converted to a number, `null` when it is not a number) |
 | `value` | `T \| T[] \| null` |  | The selected value (the entry of the `dataSource`, or the first element of a `[value, label]` tuple), or an array of values when `multiple` is set |
 <!-- props:end -->

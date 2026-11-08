@@ -162,7 +162,7 @@ export default function Example() {
 | `size` | `TshirtSize` | `'medium'` | The size of the textarea (its padding and font size) |
 | `status` | `ValidationStatus` |  | The validation status of the textarea: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok` color the border. In a `FormTextarea`, the status comes from the validation of the field and this prop is ignored |
 
-Also accepts the attributes of the native element (`TextareaHTMLAttributes`).
+Also accepts the attributes of the native element (`HTMLAttributes`).
 <!-- props:end -->
 
 ### FormTextarea

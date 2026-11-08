@@ -245,7 +245,7 @@ export default function Example() {
 | `xl` | `Property.Width<TLength>` |  | The width of the row when the window is at least as wide as the `xl` breakpoint of the theme (1850px) |
 | `xs` | `Property.Width<TLength>` |  | The width of the row when the window is at least as wide as the `xs` breakpoint of the theme (576px) |
 
-Also accepts the attributes of the native element (`InputHTMLAttributes`).
+Also accepts the attributes of the native element (`HTMLAttributes`).
 <!-- props:end -->
 
 ### Col
@@ -261,7 +261,7 @@ Also accepts the attributes of the native element (`InputHTMLAttributes`).
 | `xl` | `GridSize` |  | The number of columns taken when the window is at least 1850px wide (the `xl` breakpoint of the theme) |
 | `xs` | `GridSize` |  | The number of columns taken when the window is at least 576px wide (the `xs` breakpoint of the theme) |
 
-Also accepts the attributes of the native element (`InputHTMLAttributes`).
+Also accepts the attributes of the native element (`HTMLAttributes`).
 <!-- props:end -->
 
 ## Related

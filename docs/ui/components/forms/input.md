@@ -336,7 +336,7 @@ export default function Example() {
 | `status` | `ValidationStatus` |  | The validation status of the input: `ValidationStatus.Error`, `ValidationStatus.Warning` and `ValidationStatus.Ok` color the border. In a `FormInput`, the status comes from the validation of the field and this prop is ignored |
 | `SuffixComponent` | `React.FC<InputProps>` |  | A component displayed after the text, inside the border of the input. It receives the props of the input and the class name `o-input-suffix` |
 
-Also accepts the attributes of the native element (`InputHTMLAttributes`).
+Also accepts the attributes of the native element (`HTMLAttributes`).
 <!-- props:end -->
 
 ### FormInput
