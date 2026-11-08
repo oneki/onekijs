@@ -1,4 +1,4 @@
-export { default as useHistory } from './app//useHistory';
+export { default as useHistory } from './app/useHistory';
 export { default as BasicAppContext } from './app/AppContext';
 export { default as AppErrorBoundary } from './app/AppErrorBoundary';
 export { default as AppProvider } from './app/AppProvider';
