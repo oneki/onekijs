@@ -94,7 +94,9 @@ The types `Hash`, `Pathname` and `Search` are no longer exported by `onekijs`.
 ### Data routers (new)
 
 `onekijs` now exports the data routers of React Router (`createBrowserRouter`, `createHashRouter`,
-`createMemoryRouter`, `RouterProvider`, the loader and action types) and `DataRouterProvider`. To use a data router,
+`createMemoryRouter`, `RouterProvider`, the loader and action types, the hooks such as `useLoaderData`, `useFetcher`
+or `useNavigation`, and the `Form` and `useSubmit` of React Router renamed `RouterForm` and `useRouterSubmit`) and
+`DataRouterProvider`. To use a data router,
 render `DataRouterProvider` as the direct child of `<App>`; it keeps `useRouter()` of Oneki.js in sync:
 
 ```tsx title="src/main.tsx"

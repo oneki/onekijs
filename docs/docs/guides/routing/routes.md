@@ -161,6 +161,31 @@ Rules:
 - Don't render JSX `<Routes>` next to a `DataRouterProvider`: choose one style per application.
 - The `basename` prop of `<App>` is ignored: pass it to `createBrowserRouter(routes, { basename: '/admin' })`.
 
+The hooks and components of the data routers are exported by `onekijs`: `useLoaderData`, `useActionData`,
+`useNavigation`, `useRouteError`, `useFetcher`, `useRevalidator`, `Await`, `ScrollRestoration`, `redirect`, ... Two of
+them have the name of an API of Oneki.js and are exported under another name: the `Form` of React Router is
+`RouterForm` (`Form` is the form of Oneki.js) and its `useSubmit` is `useRouterSubmit`.
+
+```tsx title="src/pages/product.tsx"
+import { RouterForm, useActionData, useLoaderData, useNavigation } from 'onekijs';
+
+export default function ProductPage() {
+  const product = useLoaderData() as { name: string };
+  const result = useActionData() as { saved?: boolean } | undefined;
+  const navigation = useNavigation();
+  return (
+    // submitted to the action of the route
+    <RouterForm method="post">
+      <input name="name" defaultValue={product.name} />
+      <button type="submit" disabled={navigation.state === 'submitting'}>
+        Save
+      </button>
+      {result?.saved && <p>Saved</p>}
+    </RouterForm>
+  );
+}
+```
+
 ## Next.js
 
 With `onekijs-next`, Next.js routes the application: a page is a `page.tsx` file in a folder of `src/app`, a layout is a
@@ -198,6 +223,8 @@ To make a page accessible only to logged-in users, wrap it with `secure()`. The
 | ------ | ---- | ----------- |
 | `Routes`, `Route`, `Navigate`, `Outlet`, `useParams`, `useSearchParams`, `useNavigate`, `NavLink`, `matchPath`, ... | `onekijs` | The API of React Router 8, re-exported. |
 | `createBrowserRouter`, `createHashRouter`, `createMemoryRouter`, `RouteObject`, `LoaderFunction`, `ActionFunction` | `onekijs` | The data routers of React Router. |
+| `useLoaderData`, `useActionData`, `useNavigation`, `useRouteError`, `useFetcher`, `useFetchers`, `useRevalidator`, `useRouteLoaderData`, `useMatches`, `useBlocker`, `useAsyncValue`, `useAsyncError`, `useBeforeUnload`, `useFormAction`, `Await`, `ScrollRestoration`, `redirect`, `redirectDocument`, `data`, `isRouteErrorResponse`, `createRoutesFromElements` | `onekijs` | The hooks and components of the data routers of React Router. |
+| `RouterForm`, `useRouterSubmit` | `onekijs` | The `Form` and the `useSubmit` of React Router, renamed (`Form` and `useSubmit` are the forms of Oneki.js). |
 | `DataRouterProvider` | `onekijs` | Renders a data router and synchronizes the router of Oneki.js with it. Props: `router` and the other props of React Router's `RouterProvider`. |
 
 ## Related
