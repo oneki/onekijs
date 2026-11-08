@@ -12,6 +12,8 @@ const config = [
       'immer',
       'query-string',
       'react',
+      'react/jsx-runtime',
+      'react/jsx-dev-runtime',
       'react-dom',
       'react-redux',
       'react-transition-group',

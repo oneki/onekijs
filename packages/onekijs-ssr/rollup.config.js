@@ -7,7 +7,7 @@ import packageJson from './package.json' with { type: 'json' };
 const config = [
   {
     input: 'src/index.ts',
-    external: ['onekijs-framework', 'fs', 'path'],
+    external: ['onekijs-framework', 'fs', 'path', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
     output: [
       {
         file: packageJson.main,

@@ -11,6 +11,8 @@ const config = [
     input: 'src/index.ts',
     external: [
       'react',
+      'react/jsx-runtime',
+      'react/jsx-dev-runtime',
       'react-dom',
       'onekijs-framework',
       'react-router',
