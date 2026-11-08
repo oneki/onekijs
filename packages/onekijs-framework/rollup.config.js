@@ -3,6 +3,8 @@ import resolve from '@rollup/plugin-node-resolve';
 import terser from '@rollup/plugin-terser';
 import typescript from '@rollup/plugin-typescript';
 
+import { dtsBundles, typescriptOptions } from '../../rollup.helpers.mjs';
+
 import packageJson from './package.json' with { type: 'json' };
 const config = [
   {
@@ -38,8 +40,9 @@ const config = [
         sourcemap: true,
       },
     ],
-    plugins: [resolve(), commonjs(), typescript({ tsconfig: './tsconfig.json' }), terser()],
+    plugins: [resolve(), commonjs(), typescript(typescriptOptions()), terser()],
   },
+  ...dtsBundles(['index']),
 ];
 
 export default config;
