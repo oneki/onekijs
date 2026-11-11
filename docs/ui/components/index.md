@@ -46,6 +46,8 @@ the collections and the forms.
 | [Properties](./data-display/properties.md) | A list of name / value pairs. |
 | [Tag](./data-display/tag.md) | A small colored label. |
 | [Timer](./data-display/timer.md) | A circular countdown. |
+| [Chat](./data-display/chat.md) | A conversation with an assistant: reasoning, tool calls and Markdown answers. |
+| [Markdown](./data-display/markdown.md) | Renders a Markdown text safely, also while it is received. |
 
 ## Navigation and overlays
 

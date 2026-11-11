@@ -30,7 +30,8 @@
   "scripts": {
     "clean": "rimraf dist",
     "build": "rimraf dist && tsc --emitDeclarationOnly --incremental false --declarationDir dist/dts && rollup --config rollup.config.js && rimraf dist/dts",
-    "start": "rollup -w --config rollup.config.js"
+    "start": "rollup -w --config rollup.config.js",
+    "test": "vitest run"
   },
   "author": "Oneki",
   "license": "MIT",
@@ -43,7 +44,8 @@
   },
   "devDependencies": {
     "@types/node": "^26.1.1",
-    "rollup": "^4.62.2"
+    "rollup": "^4.62.2",
+    "vitest": "5.0.5"
   },
   "peerDependencies": {
     "react": "^19.2.7",

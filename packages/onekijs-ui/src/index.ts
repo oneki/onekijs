@@ -98,6 +98,7 @@ export { default as Col } from './components/grid/Col';
 export { default as Row } from './components/grid/Row';
 export { colStyle, rowStyle } from './components/grid/style';
 export { ColProps, GridSize, RowProps } from './components/grid/typings';
+export { default as AssistantIcon } from './components/icon/AssistantIcon';
 export { default as CalendarIcon } from './components/icon/CalendarIcon';
 export { default as CloseAllIcon } from './components/icon/CloseAllIcon';
 export { default as CloseIcon } from './components/icon/CloseIcon';
@@ -112,12 +113,17 @@ export { default as HideIcon } from './components/icon/HideIcon';
 export { default as InfoIcon } from './components/icon/InfoIcon';
 export { default as LoadingIcon } from './components/icon/LoadingIcon';
 export { default as MenuIcon } from './components/icon/MenuIcon';
+export { default as NewConversationIcon } from './components/icon/NewConversationIcon';
 export { default as RefreshIcon } from './components/icon/RefreshIcon';
 export { default as RemoveIcon } from './components/icon/RemoveIcon';
 export { default as SearchIcon } from './components/icon/SearchIcon';
+export { default as SendIcon } from './components/icon/SendIcon';
 export { default as ShowIcon } from './components/icon/ShowIcon';
+export { default as StopIcon } from './components/icon/StopIcon';
 export { default as SuccessIcon } from './components/icon/SuccessIcon';
+export { default as ThinkingIcon } from './components/icon/ThinkingIcon';
 export { default as TogglerIcon } from './components/icon/TogglerIcon';
+export { default as ToolIcon } from './components/icon/ToolIcon';
 export { default as WarningIcon } from './components/icon/WarningIcon';
 export { IconProps, TogglerIconProps } from './components/icon/typings';
 export { default as Input } from './components/input';
@@ -377,6 +383,109 @@ export { timerStyle } from './components/timer/style';
 export { TimerService } from './components/timer/TimerService';
 export { default as useTimerController } from './components/timer/hooks/useTimerController';
 export { TimerOptions, TimerProps, TimerState, UseTimerController } from './components/timer/typings';
+export { default as Markdown } from './components/markdown';
+export { default as MarkdownComponent } from './components/markdown/components/MarkdownComponent';
+export { default as DefaultMarkdownLink } from './components/markdown/components/DefaultMarkdownLink';
+export { parseMarkdown } from './components/markdown/parser';
+export { markdownStyle } from './components/markdown/style';
+export {
+  MarkdownProps,
+  MarkdownLinkProps,
+  MarkdownParseOptions,
+  MarkdownAlign,
+  MarkdownText,
+  MarkdownStrong,
+  MarkdownEmphasis,
+  MarkdownDelete,
+  MarkdownInlineCode,
+  MarkdownBreak,
+  MarkdownLink,
+  MarkdownInline,
+  MarkdownParagraph,
+  MarkdownHeading,
+  MarkdownCode,
+  MarkdownListItem,
+  MarkdownList,
+  MarkdownBlockquote,
+  MarkdownThematicBreak,
+  MarkdownTable,
+  MarkdownBlock,
+} from './components/markdown/typings';
+export { ChatContext, resolveChatConfig, useChatConfig } from './components/chat/ChatContext';
+export { ChatConfig } from './components/chat/ChatContext';
+export { openAIAdapter } from './components/chat/adapters/openAIAdapter';
+export { scriptAdapter } from './components/chat/adapters/scriptAdapter';
+export { sseAdapter } from './components/chat/adapters/sseAdapter';
+export { default as useChatController } from './components/chat/hooks/useChatController';
+export { default as Chat } from './components/chat';
+export { default as ChatComponent } from './components/chat/components/ChatComponent';
+export { default as ControlledChatComponent } from './components/chat/components/ControlledChatComponent';
+export { default as UncontrolledChatComponent } from './components/chat/components/UncontrolledChatComponent';
+export { default as ChatHeaderComponent } from './components/chat/components/ChatHeaderComponent';
+export { default as ChatMessageComponent } from './components/chat/components/ChatMessageComponent';
+export { default as ChatAnswerComponent } from './components/chat/components/ChatAnswerComponent';
+export { default as ChatEmptyStateComponent } from './components/chat/components/ChatEmptyStateComponent';
+export { default as ChatSuggestionComponent } from './components/chat/components/ChatSuggestionComponent';
+export { default as ChatComposerComponent } from './components/chat/components/ChatComposerComponent';
+export { default as ChatStepComponent } from './components/chat/components/ChatStepComponent';
+export { default as ChatActivity } from './components/chat/activity';
+export { default as ChatActivityComponent } from './components/chat/components/ActivityComponent';
+export { ChatActivityProps } from './components/chat/components/ActivityComponent';
+export { chatActivityStyle } from './components/chat/activityStyle';
+export { chatStyle, chatIconButtonStyle } from './components/chat/style';
+export { useNow as useChatNow } from './components/chat/hooks/useNow';
+export { useSmoothText } from './components/chat/hooks/useSmoothText';
+export { ChatService } from './components/chat/ChatService';
+export { defaultChatLabels, humanizeToolName } from './components/chat/util';
+export { parseRetryAfter } from './components/chat/adapters/http';
+export {
+  ChatStartEvent,
+  ChatReasoningEvent,
+  ChatToolStartEvent,
+  ChatToolResultEvent,
+  ChatToolRequestEvent,
+  ChatDeltaEvent,
+  ChatUsage,
+  ChatDoneEvent,
+  ChatErrorEvent,
+  ChatError,
+  ChatCustomEvent,
+  ChatEvent,
+  ChatUserMessage,
+  ChatStepStatus,
+  ChatStep,
+  ChatAssistantStatus,
+  ChatAssistantMessage,
+  ChatMessage,
+  ChatState,
+  ChatRequest,
+  ChatHeaders,
+  SseAdapterOptions,
+  ChatScriptEvent,
+  ScriptAdapterOptions,
+  ChatScript,
+  OpenAIAdapterOptions,
+  ChatOptions,
+  ChatSendOptions,
+  ChatEventListener,
+  UseChatController,
+  ChatIcon,
+  ChatToolPresentation,
+  ChatReasoningMode,
+  ChatReassure,
+  ChatActivityOptions,
+  ChatSmoothTextOptions,
+  ChatSuggestion,
+  ChatLabels,
+  ChatMarkdownProps,
+  ChatMessageProps,
+  ChatStepProps,
+  ChatSuggestionProps,
+  ChatComposerProps,
+  ChatEmptyStateProps,
+  ChatToolResultProps,
+  ChatProps,
+} from './components/chat/typings';
 export { default as Tooltip } from './components/tooltip';
 export { TooltipProps } from './components/tooltip/typings';
 export { default as Tree } from './components/tree';

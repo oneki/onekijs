@@ -78,12 +78,18 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 - **onekijs-ui:** implement `Slider` (native range input: controlled/uncontrolled `value`, `onChange(value)`, `min`, `max`, `step`, `disabled`, `size`, `showValue`, `formatValue`, `marks`) with a new `theme.slider` token block, and add `FormSlider`.
 - **onekijs-ui:** add `FormTimePicker`, `FormTimeRangePicker` and `FormTreeSelect`.
 - **onekijs-ui:** export `CalendarIcon`, `CloseIcon`, `DebugIcon`, `FilterIcon`, `HideIcon`, `InfoIcon`, `RemoveIcon`, `ShowIcon`, `WarningIcon`, `FormBlockDisplayer` and the `IconProps`, `TogglerIconProps`, `LabelProps`, `TooltipProps`, `FormBlockProps`, `SliderMark`, `FormSliderProps`, `FormTimePickerProps`, `FormTimeRangePickerProps`, `TimeRangePickerProps`, `FormTreeSelectProps` types.
+- **onekijs-ui:** add the `Chat` component, a ready-to-use assistant chat: `<Chat url="/api/chat" />` displays the reasoning, the tool calls and the Markdown answer of a backend that sends server-sent events (or one JSON response), with suggestions, a context, labels, slots and callbacks. `useChatController` and `ChatService` drive the conversation from code (`send`, `stop`, `reset`, `load`, `setContext`), and `sseAdapter`, `openAIAdapter` (OpenAI-compatible `/chat/completions` endpoints) and `scriptAdapter` (replays timed events) connect the chat to a backend. Also exports `ChatContext`, `useChatConfig`, `defaultChatLabels` and the chat types.
+  - `headerActions` (nodes before the header buttons; `o-chat-icon-button` and `chatIconButtonStyle` give them the look of the chat buttons), `autoFocus` (also given to `ComposerComponent`), `LinkComponent` (renders the links of the answers, also given to a custom `MarkdownComponent`), the draft in the controller (`state.draft`, `setDraft`: chats sharing a controller share the half-typed text; a message sent from code or by a suggestion keeps a draft with another text) and `retryAfter` on errors (read from the `Retry-After` header, else from the JSON body; `message.error.retryAt` keeps the time of the new try, and the remaining delay is shown with `labels.retryAfter` until that time, also after `load()`; `parseRetryAfter` is exported).
+- **onekijs-ui:** add `Markdown`, a safe Markdown renderer without dependency (headings, emphasis, code, lists, quotes, links, GFM tables; never injects HTML; supports a text received token by token) and its parser `parseMarkdown`. `LinkComponent` renders the links (default `DefaultMarkdownLink`), with the class `o-markdown-link`.
+- **onekijs-ui:** add `AssistantIcon`, `ThinkingIcon`, `ToolIcon`, `SendIcon`, `StopIcon` and `NewConversationIcon`.
 
 ### Chores
 
 - **onekijs-ssr:** deprecated (Pages Router helpers only); removed from the Next.js getting-started steps.
 - **onekijs-ui:** remove the unused `react-window`, `react-window-infinite-loader`, `react-virtualized-auto-sizer` and `@clr/city` dependencies.
 - Fix copy-pasted package descriptions and remove the stale `onekijs-theme-clarity/next/package.json`.
+- **onekijs-ui:** add vitest and the `npm test` script (unit tests of the chat and Markdown modules).
+- Fix the `overrides` of the root `package.json`: `brace-expansion` 5.0.12 (5.0.8 has known denial-of-service advisories) and `minimatch@^3` resolves `brace-expansion` 1.1.21, which makes ESLint run again.
 
 ## [1.0.6](https://github.com/oneki/onekijs/compare/v1.0.5...v1.0.6) (2026-10-29)
 

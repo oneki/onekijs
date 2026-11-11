@@ -4,6 +4,10 @@
  *
  * Collections (`GET /api/users`, `/api/products`, `/api/countries`) understand the query parameters sent by
  * the Oneki.js collections (filter, search, sortBy, offset, limit) and answer `{ data, total }`.
+ *
+ * Two routes answer the `Chat` component, which sends `{ content, conversationId? }` with a POST:
+ * - `/api/chat` streams the answer as server-sent events (the default format of the chat);
+ * - `/api/chat-json` answers the whole message at once (`content`, `steps`, `usage`).
  */
 import { defaultComparator, defaultQueryEngine, parseQuery } from 'onekijs-framework';
 
@@ -67,9 +71,127 @@ const queryCollection = (rows: Row[], params: URLSearchParams) => {
   return { data, total: result.length };
 };
 
+// Waits `ms`, or less when the request is aborted (the user clicks Stop)
+const wait = (ms: number, signal?: AbortSignal | null): Promise<void> =>
+  new Promise((resolve) => {
+    if (signal?.aborted) return resolve();
+    const done = () => {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', done);
+      resolve();
+    };
+    const timer = setTimeout(done, ms);
+    signal?.addEventListener('abort', done);
+  });
+
+const readChatBody = (init?: RequestInit): { content: string; conversationId: string } => {
+  let body: { content?: unknown; conversationId?: unknown } = {};
+  try {
+    body = JSON.parse(String(init?.body ?? '{}'));
+  } catch {
+    // an invalid body is treated as an empty message
+  }
+  const content = String(body.content ?? '')
+    .replace(/\s+/g, ' ')
+    .replace(/`/g, "'")
+    .trim();
+  return {
+    content: content.length > 60 ? `${content.slice(0, 57)}...` : content,
+    conversationId: typeof body.conversationId === 'string' ? body.conversationId : 'c_demo',
+  };
+};
+
+// The answer of the assistant, in Markdown: a list and a table
+const chatAnswer = (content: string): string =>
+  [
+    `You asked: \`${content}\`. Here is what the documentation says about sending a message.`,
+    '',
+    'The `Chat` component reaches a backend in three ways:',
+    '',
+    '- `url`: an endpoint of the **default REST format**',
+    '- `adapter`: your own transport, such as `sseAdapter` or `openAIAdapter`',
+    '- `controller`: a conversation created with `useChatController`',
+    '',
+    '| Event | Effect |',
+    '| ----- | ------ |',
+    '| `reasoning` | Appends to the reasoning of the model |',
+    '| `tool-start` | Starts a step for a tool |',
+    '| `delta` | Appends to the answer |',
+    '| `done` | Ends the answer |',
+  ].join('\n');
+
+// Cuts a text into chunks of a few words, like the tokens of a model
+const chunksOf = (text: string, words = 3): string[] => {
+  const parts = text.split(/(?<=\s)/);
+  const chunks: string[] = [];
+  for (let i = 0; i < parts.length; i += words) chunks.push(parts.slice(i, i + words).join(''));
+  return chunks;
+};
+
+const sseEvent = (name: string, data: unknown) => `event: ${name}\ndata: ${JSON.stringify(data)}\n\n`;
+
+// POST /api/chat: the answer as a stream of server-sent events (`text/event-stream`)
+const chatStream = (init?: RequestInit): Response => {
+  const { content, conversationId } = readChatBody(init);
+  const signal = init?.signal;
+  const encoder = new TextEncoder();
+  let cancelled = false;
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const aborted = () => cancelled || signal?.aborted === true;
+      // Stops quietly when the reader is gone or the request is aborted
+      const send = async (ms: number, name: string, data: unknown) => {
+        await wait(ms, signal);
+        if (aborted()) return false;
+        controller.enqueue(encoder.encode(sseEvent(name, data)));
+        return true;
+      };
+      const events: [number, string, unknown][] = [
+        [400, 'start', { conversationId, messageId: 'm_1' }],
+        [300, 'reasoning', { content: 'The user asks about sending a message. ' }],
+        [300, 'reasoning', { content: 'I search the documentation first.' }],
+        [500, 'tool-start', { toolCallId: 'call_1', tool: 'search_docs', subject: content || 'chat' }],
+        [900, 'tool-result', { toolCallId: 'call_1', status: 'ok', summary: '3 pages found', durationMs: 900 }],
+        ...chunksOf(chatAnswer(content)).map((chunk): [number, string, unknown] => [60, 'delta', { content: chunk }]),
+        [100, 'done', { usage: { inputTokens: 1240, outputTokens: 118 } }],
+      ];
+      for (const [ms, name, data] of events) {
+        if (!(await send(ms, name, data))) break;
+      }
+      try {
+        controller.close();
+      } catch {
+        // the stream is already cancelled
+      }
+    },
+    cancel() {
+      cancelled = true;
+    },
+  });
+  return new Response(stream, { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
+};
+
+// POST /api/chat-json: the whole answer at once, with the steps that produced it
+const chatJson = async (init?: RequestInit): Promise<Response> => {
+  const { content, conversationId } = readChatBody(init);
+  await wait(1500, init?.signal);
+  return json({
+    conversationId,
+    content: chatAnswer(content),
+    steps: [
+      { tool: 'search_docs', subject: content || 'chat', status: 'ok', summary: '3 pages found', durationMs: 900 },
+    ],
+    usage: { inputTokens: 1240, outputTokens: 118 },
+  });
+};
+
 const handle = async (url: URL, init?: RequestInit): Promise<Response> => {
-  await delay(300);
   const [, , name, id] = url.pathname.split('/'); // /api/<name>/<id>
+  if (name === 'chat' || name === 'chat-json') {
+    if ((init?.method ?? 'GET').toUpperCase() !== 'POST') return json({ message: 'Method not allowed' }, 405);
+    return name === 'chat' ? chatStream(init) : chatJson(init);
+  }
+  await delay(300);
   const rows = collections[name];
   if (!rows) return json({ message: `Unknown resource ${url.pathname}` }, 404);
   const method = (init?.method ?? 'GET').toUpperCase();
@@ -101,7 +223,14 @@ export const installMockApi = (): void => {
   window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
     const url = new URL(input instanceof Request ? input.url : String(input), window.location.href);
     if (url.origin === window.location.origin && url.pathname.startsWith('/api/')) {
-      return handle(url, init ?? (input instanceof Request ? { method: input.method } : undefined));
+      if (!init && input instanceof Request) {
+        // a Request carries its own body
+        return input
+          .clone()
+          .text()
+          .then((body) => handle(url, { method: input.method, signal: input.signal, body: body || undefined }));
+      }
+      return handle(url, init);
     }
     return nativeFetch(input, init);
   };

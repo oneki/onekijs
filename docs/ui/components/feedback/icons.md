@@ -1,7 +1,7 @@
 ---
 slug: /components/icons
 title: Icons
-description: The SVG icons of Oneki UI, their size and color, the animated toggler icon, and how to use an icon in a button.
+description: The SVG icons of Oneki UI (including the icons of the chat), their size and color, the animated toggler icon, and how to use an icon in a button.
 sidebar_position: 5
 ---
 
@@ -35,6 +35,7 @@ export default function Example() {
 
 ```tsx live
 import {
+  AssistantIcon,
   CalendarIcon,
   CloseAllIcon,
   CloseIcon,
@@ -49,16 +50,22 @@ import {
   InfoIcon,
   LoadingIcon,
   MenuIcon,
+  NewConversationIcon,
   RefreshIcon,
   RemoveIcon,
   SearchIcon,
+  SendIcon,
   ShowIcon,
+  StopIcon,
   SuccessIcon,
+  ThinkingIcon,
   TogglerIcon,
+  ToolIcon,
   WarningIcon,
 } from 'onekijs-ui';
 
 const icons = {
+  AssistantIcon,
   CalendarIcon,
   CloseAllIcon,
   CloseIcon,
@@ -73,12 +80,17 @@ const icons = {
   InfoIcon,
   LoadingIcon,
   MenuIcon,
+  NewConversationIcon,
   RefreshIcon,
   RemoveIcon,
   SearchIcon,
+  SendIcon,
   ShowIcon,
+  StopIcon,
   SuccessIcon,
+  ThinkingIcon,
   TogglerIcon,
+  ToolIcon,
   WarningIcon,
 };
 
@@ -95,6 +107,10 @@ export default function Example() {
   );
 }
 ```
+
+The chat icons (`AssistantIcon`, `ThinkingIcon`, `ToolIcon`, `SendIcon`, `StopIcon` and `NewConversationIcon`) are the
+default icons of the [`Chat`](../data-display/chat.md) component: the assistant, the reasoning, a tool call, the send and
+stop buttons, and the button of a new conversation. They follow the same props as the other icons.
 
 ## Size and color
 
@@ -252,5 +268,7 @@ is 24px by default.
 ## Related
 
 - [`Button`](./button.md): `IconComponent` displays an icon in a button.
+- [`Chat`](../data-display/chat.md): the chat displays `AssistantIcon`, `ThinkingIcon`, `ToolIcon`, `SendIcon`, `StopIcon`
+  and `NewConversationIcon`.
 - [`Alert`](./alert.md): an alert displays the icon of its kind.
 - [Notifications](./notifications.md): a notification displays the icon of its level.
