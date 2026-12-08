@@ -200,9 +200,16 @@ const DashboardContainer = styled(DashboardContainerComponent)`
   }
 
 
+  /*
+   * clip, not auto: a collapsed floating right panel waits just past the right edge of this layer, which would then
+   * scroll horizontally by the width of the panel. The body scrolls by itself. A clipped flex item is not a scroll
+   * container, so its minimum sizes are set to 0, else it would grow with its content.
+   */
   .o-dashboard-horizontal-layer:has(.o-dashboard-body) {
     flex-grow: 1;
-    overflow: auto;
+    overflow: clip;
+    min-width: 0;
+    min-height: 0;
   }
 
   .o-dashboard-vertical-layer:has(.o-dashboard-body) {
