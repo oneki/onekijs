@@ -53,6 +53,9 @@ const Form: FCC<FormProps> = (props) => {
     (e?: SyntheticEvent) => {
       if (e) {
         e.preventDefault();
+        // A React event crosses portals: a Form rendered in a modal attached to the body would otherwise also
+        // submit the Form that renders the modal. A submit belongs to its own form only.
+        e.stopPropagation();
       }
       controller.submit();
     },
