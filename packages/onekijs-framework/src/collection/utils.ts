@@ -82,6 +82,15 @@ export const applyFilter = <T, I extends DataObject<T>>(item: I, filter?: QueryF
   return result;
 };
 
+/** The text compared by the operators `i_*`: without its case nor its accents (`liege` finds `Liège`). */
+export const foldText = (text: unknown): string =>
+  String(text)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/œ/g, 'oe')
+    .replace(/æ/g, 'ae');
+
 export const applyOperator = (
   operator: QueryFilterCriteriaOperator,
   left: any,
@@ -97,19 +106,19 @@ export const applyOperator = (
     case 'ew':
       return String(left).endsWith(String(right));
     case 'i_ew':
-      return String(left).toUpperCase().endsWith(String(right).toUpperCase());
+      return foldText(left).endsWith(foldText(right));
     case 'like':
       return String(left).includes(String(right));
     case 'i_like':
-      return String(left).toUpperCase().includes(String(right).toUpperCase());
+      return foldText(left).includes(foldText(right));
     case 'sw':
       return String(left).startsWith(String(right));
     case 'i_sw':
-      return String(left).toUpperCase().startsWith(String(right).toUpperCase());
+      return foldText(left).startsWith(foldText(right));
     case 'eq':
       return String(left) === String(right);
     case 'i_eq':
-      return String(left).toUpperCase() === String(right).toUpperCase();
+      return foldText(left) === foldText(right);
     case 'regex':
       return new RegExp(String(right)).test(String(left));
     case 'i_regex':

@@ -174,7 +174,7 @@ A filter is a criteria, or a group of criterias combined with `and` (default) or
 | `eq` | equals the value (compared as strings) |
 | `like`, `sw`, `ew` | contains, starts with, ends with the value |
 | `regex` | matches the regular expression |
-| `i_eq`, `i_like`, `i_sw`, `i_ew`, `i_regex` | the same, case-insensitive |
+| `i_eq`, `i_like`, `i_sw`, `i_ew`, `i_regex` | the same, case-insensitive (all but `i_regex` also ignore the accents) |
 | `gt`, `gte`, `lt`, `lte` | is greater, greater or equal, lower, lower or equal |
 | `in` | is one of the values (the value is an array) |
 | `contains` | (an array) contains the value |

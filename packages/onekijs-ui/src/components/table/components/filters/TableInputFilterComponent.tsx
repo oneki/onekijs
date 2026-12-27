@@ -2,7 +2,7 @@ import React, { ChangeEvent, useState } from 'react';
 import Input from '../../../input';
 import useTableService from '../../hooks/useTableService';
 import { TableFilterOperator, TableHeaderCellProps } from '../../typings';
-import { getValueFromFilter } from '../../util';
+import { findFilterOperator, getValueFromFilter } from '../../util';
 import TableFilterOperatorComponent from './TableFilterOperatorComponent';
 
 const TableInputFilterComponent: React.FC<TableHeaderCellProps & { operators: TableFilterOperator[] }> = ({
@@ -13,7 +13,9 @@ const TableInputFilterComponent: React.FC<TableHeaderCellProps & { operators: Ta
   const filter = controller.getFilterById(column.id);
   const filterValue = `${getValueFromFilter(filter) || ''}`;
   const [value, setValue] = useState(filterValue);
-  const [currentOperator, setCurrentOperator] = useState<TableFilterOperator>(operators[0]);
+  const [currentOperator, setCurrentOperator] = useState<TableFilterOperator>(
+    () => findFilterOperator(operators, filter) ?? operators[0],
+  );
   const onValueChange = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.value) {
       if (controller.state.local) {
@@ -41,7 +43,8 @@ const TableInputFilterComponent: React.FC<TableHeaderCellProps & { operators: Ta
   };
 
   const onKeyUp = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (!controller.state.local && e.key === 'Enter') {
+    // an empty field has already removed its filter: sent, it would hide the rows without a value
+    if (!controller.state.local && e.key === 'Enter' && value) {
       controller.addFilterCriteria(column.id, currentOperator.operator, value, currentOperator.not, column.id);
     }
   };

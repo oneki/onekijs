@@ -25,7 +25,7 @@ A **criteria** is a condition on a field:
 | `like` | contains the value |
 | `sw`, `ew` | starts with, ends with the value |
 | `regex` | matches the regular expression |
-| `i_eq`, `i_like`, `i_sw`, `i_ew`, `i_regex` | same, case-insensitive |
+| `i_eq`, `i_like`, `i_sw`, `i_ew`, `i_regex` | same, case-insensitive (all but `i_regex` also ignore the accents) |
 | `gt`, `gte`, `lt`, `lte` | is greater (or equal), lower (or equal) than the value |
 | `in` | is one of the values (`value` is an array) |
 | `is` | is strictly equal (`===`) to the value; `null` matches `null` and `undefined` |

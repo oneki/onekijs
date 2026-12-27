@@ -279,6 +279,7 @@ export {
   first,
   flattenTranslations,
   formatAsyncResponse,
+  foldText,
   formatFilter,
   formatSettings,
   formatSortBy,

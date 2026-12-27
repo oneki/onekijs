@@ -1,4 +1,4 @@
-import { CollectionProxy, isSameFilter, Query, shallowEqual } from 'onekijs-framework';
+import { CollectionProxy, foldText, isSameFilter, Query, shallowEqual } from 'onekijs-framework';
 import { SelectController, SelectItem, SelectState } from './typings';
 
 export const defaultAutocompleteAdapter = <T>(value: string | null): T | null => {
@@ -32,14 +32,15 @@ export const findSelectItem = <
   if (controller.items === undefined) {
     return undefined;
   }
+  const folded = foldText(pattern);
   for (const item of controller.items) {
     if (item === undefined || item.text === undefined || item.selectable === false) {
       continue;
     }
-    if (item.text.toLowerCase().startsWith(pattern.toLowerCase())) {
+    if (foldText(item.text).startsWith(folded)) {
       return item;
     }
-    if (result === undefined && item.text.toLowerCase().includes(pattern.toLowerCase())) {
+    if (result === undefined && foldText(item.text).includes(folded)) {
       result = item;
     }
   }

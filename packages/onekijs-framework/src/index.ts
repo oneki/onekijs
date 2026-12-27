@@ -161,6 +161,7 @@ export {
   defaultQueryEngine,
   defaultSerializer,
   dummyLogMetadata,
+  foldText,
   formatFilter,
   formatSortBy,
   generateFilterId,

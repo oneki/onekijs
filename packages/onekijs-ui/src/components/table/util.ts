@@ -1,6 +1,6 @@
 import { isQueryFilterCriteria, QueryFilterOrCriteria } from 'onekijs-framework';
 import { CSSProperties } from 'react';
-import { TableColumn, TableItem } from './typings';
+import { TableColumn, TableFilterOperator, TableItem } from './typings';
 
 export const getCellWidth = (column: TableColumn<any, TableItem<any>>, fit?: boolean, grow?: string): CSSProperties => {
   const style = getCellBaseWidth(column, fit, grow);
@@ -42,6 +42,15 @@ const getCellBaseWidth = (column: TableColumn<any, TableItem<any>>, fit?: boolea
     return style;
   }
 };
+
+/** The operator of a filter already set (restored from the URL, for example), undefined when it is none of these. */
+export const findFilterOperator = (
+  operators: TableFilterOperator[],
+  filter?: QueryFilterOrCriteria,
+): TableFilterOperator | undefined =>
+  filter && isQueryFilterCriteria(filter)
+    ? operators.find((o) => o.operator === (filter.operator ?? 'eq') && !!o.not === !!filter.not)
+    : undefined;
 
 export const getValueFromFilter = (filter?: QueryFilterOrCriteria): unknown => {
   if (filter === undefined) {
