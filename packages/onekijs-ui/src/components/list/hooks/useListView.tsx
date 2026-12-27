@@ -81,7 +81,11 @@ const useListView: <T = any, I extends Item<T> = Item<T>>(
         if (controller.status === LoadingStatus.NotInitialized) {
           scrollToOffset(0);
           controller.load(preload, undefined, true);
-        } else {
+        } else if (
+          // the first page was refused: the next one is not asked, it would be refused too
+          controller.status !== LoadingStatus.Error ||
+          state.items?.some((item) => item?.data !== undefined)
+        ) {
           const lastVirtualItem = virtualItems[virtualItems.length - 1];
           const lastVirtualItemIndex = lastVirtualItem ? lastVirtualItem.index : 0;
 
