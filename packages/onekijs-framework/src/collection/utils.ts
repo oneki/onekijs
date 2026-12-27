@@ -549,7 +549,8 @@ export const removeSystemParams = (params: AnonymousObject | undefined | null): 
   const p = Object.assign({}, params);
   delete p.noCache;
   delete p.noLoading;
-  return p;
+  // none left: the same as no params, so that the next page of a list without params is not taken for another query
+  return Object.keys(p).length > 0 ? p : null;
 };
 
 const handleQueryEntry = (key: string, value: string, result: Query): void => {

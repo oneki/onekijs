@@ -1,4 +1,4 @@
-import { applyOperator } from 'onekijs-framework';
+import { applyOperator, shouldResetData } from 'onekijs-framework';
 import { describe, expect, it } from 'vitest';
 import { TableFilterOperator } from './typings';
 import { findFilterOperator } from './util';
@@ -16,6 +16,16 @@ describe('findFilterOperator', () => {
     );
     expect(findFilterOperator(operators, { field: 'label', operator: 'sw', value: 'x' })).toBeUndefined();
     expect(findFilterOperator(operators)).toBeUndefined();
+  });
+});
+
+describe('shouldResetData', () => {
+  it('keeps the rows when only the page changes, with or without params', () => {
+    const sortBy = [{ id: 'date', field: 'date', dir: 'asc' as const }];
+    expect(shouldResetData({ sortBy, limit: 50 }, { sortBy, limit: 50, offset: 50, params: { noCache: 'true' } })).toBe(false);
+    expect(shouldResetData({ params: { tenant: 'a' } }, { params: { tenant: 'a', noCache: 'true' } })).toBe(false);
+    expect(shouldResetData({}, { params: { tenant: 'a' } })).toBe(true);
+    expect(shouldResetData({ params: { tenant: 'a' } }, {})).toBe(true);
   });
 });
 
